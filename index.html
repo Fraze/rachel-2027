@@ -639,17 +639,39 @@
 
     .room-speech {
       position: relative;
+      width: 100%;
       max-width: 460px;
+      height: 92px;
       background: rgba(255, 253, 249, 0.96);
       color: #2D213B;
       border: 2.5px solid #F0DFCB;
       box-shadow: 0 5px 0 rgba(45, 33, 59, 0.18);
       border-radius: 22px;
-      padding: 11px 16px;
-      font-size: 0.9rem;
+      padding: 10px 16px;
+      font-size: 0.88rem;
       font-weight: 700;
-      line-height: 1.42;
-      animation: popIn 0.3s var(--ease-bounce);
+      line-height: 1.38;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .room-speech-inner {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .room-speech.is-pop {
+      animation: speechPulse 0.28s var(--ease-bounce);
+    }
+
+    @keyframes speechPulse {
+      0% { transform: scale(0.97); }
+      55% { transform: scale(1.02); }
+      100% { transform: scale(1); }
     }
 
     .room-speech::after {
@@ -690,6 +712,57 @@
       100% { transform: scale(1, 1); }
     }
 
+    @keyframes superHappy {
+      0% { transform: scale(1) rotate(0deg); box-shadow: 0 7px 0 rgba(45, 33, 59, 0.28), 0 0 0 0 rgba(242, 172, 59, 0.85); }
+      25% { transform: scale(1.18, 0.86) rotate(-8deg); }
+      50% { transform: scale(1.14) translateY(-14px) rotate(12deg); box-shadow: 0 12px 0 rgba(196, 128, 25, 0.35), 0 0 36px 10px rgba(245, 188, 82, 0.85); }
+      75% { transform: scale(1.06) translateY(-6px) rotate(-6deg); }
+      100% { transform: scale(1) rotate(0deg); box-shadow: 0 7px 0 rgba(45, 33, 59, 0.28), 0 16px 28px rgba(0, 0, 0, 0.28); }
+    }
+
+    @keyframes tapSparkle {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+      50% { opacity: 1; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(24deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty) - 24px)) scale(0.7) rotate(48deg); }
+    }
+
+    .tap-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 220;
+      font-family: var(--font-bubble);
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(45, 33, 59, 0.22);
+      animation: tapSparkle 0.85s var(--ease-out) forwards;
+    }
+
+    @keyframes shootStar {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+      18% { opacity: 1; }
+      100% { opacity: 0; transform: translate(120px, 68px) scale(1.1); }
+    }
+
+    .room-shooting-star {
+      position: absolute;
+      left: 36%;
+      top: 14%;
+      width: 56px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), #FFF6CC 70%, #FFFFFF 100%);
+      box-shadow: 0 0 14px #FCE19C;
+      pointer-events: none;
+      z-index: 6;
+      transform: rotate(28deg);
+      animation: shootStar 0.9s var(--ease-out) forwards;
+    }
+
+    .room-svg-stage [data-room-magic],
+    .room-svg-stage [data-room-item] {
+      cursor: pointer;
+    }
+
     .pet-wrap {
       position: relative;
       display: inline-flex;
@@ -711,7 +784,8 @@
       overflow: hidden;
     }
 
-    .pet-avatar-btn.is-squishing { animation: petSquish 0.48s var(--ease-bounce); }
+    .pet-avatar-btn.is-squishing { animation: petSquish 0.46s var(--ease-bounce); }
+    .pet-avatar-btn.is-super-happy { animation: superHappy 0.72s var(--ease-bounce); }
     .pet-avatar-btn img { width: 100%; height: 100%; border-radius: 28px; object-fit: cover; }
 
     .pet-hint-tag {
@@ -1641,18 +1715,6 @@
       cursor: pointer;
     }
 
-    .omikuji-slip {
-      background: #FFFDF8;
-      border: 2.5px solid #E5D4BE;
-      border-radius: 20px;
-      padding: 18px 16px;
-      margin-bottom: 16px;
-      box-shadow: inset 0 0 0 4px #FAF4EB;
-    }
-    .omikuji-header { padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px dashed #E5D4BE; }
-    .omikuji-jp { margin: 0; font-family: var(--font-jp); font-size: 1.55rem; font-weight: 700; color: #C84444; }
-    .omikuji-sub { margin: 3px 0 0; font-family: var(--font-bubble); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #99600E; }
-
     .toast-stack {
       position: fixed;
       bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 18px);
@@ -1789,8 +1851,10 @@
 
           <div class="companion-center">
             <div id="room-speech" class="room-speech" role="status" aria-live="polite">
-              <span id="room-speaker" class="speech-speaker">Teddy</span>
-              <span id="room-speech-text">All 24 surprises are yours for 2027, my love. Tap how you're feeling below or spin the golden capsule!</span>
+              <div class="room-speech-inner">
+                <span id="room-speaker" class="speech-speaker">Teddy</span>
+                <span id="room-speech-text">All 24 surprises are yours for 2027, my love. Pick a mood below or spin the golden capsule!</span>
+              </div>
             </div>
 
             <div class="pet-wrap" id="pet-stage">
@@ -1902,10 +1966,6 @@
 
       <!-- Quiet Keepsake Utilities tucked cleanly at bottom of My Room -->
       <div class="room-extras-row">
-        <button id="btn-room-omikuji" type="button" class="btn btn-cream btn-sm">
-          <span data-icon="scroll"></span>
-          <span>2027 Fortune</span>
-        </button>
         <button id="btn-replay-unwrap" type="button" class="btn btn-cream btn-sm">
           <span data-icon="gift"></span>
           <span>Replay Unwrap</span>
@@ -2110,26 +2170,6 @@
     </div>
   </div>
 
-  <!-- MODAL: OMIKUJI FORTUNE -->
-  <div id="modal-omikuji" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="2027 Fortune">
-    <div class="modal-panel" style="max-width:410px; padding:22px 22px 26px; text-align:center;">
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <button data-close-modal="modal-omikuji" type="button" class="modal-close" aria-label="Close fortune">✕</button>
-      <img src="assets/caterpillar-family.jpg" alt="The Caterpillar Family" style="width:76px; height:76px; border-radius:24px; object-fit:cover; margin:0 auto 14px; border:2.5px solid var(--honey); box-shadow:0 4px 0 var(--honey-lip);" />
-      <div class="omikuji-slip">
-        <div class="omikuji-header">
-          <p id="omikuji-rank" class="omikuji-jp"></p>
-          <p id="omikuji-sub" class="omikuji-sub"></p>
-        </div>
-        <p id="omikuji-text" style="margin:0; font-size:0.95rem; font-weight:700; color:#2D213B; line-height:1.58;"></p>
-      </div>
-      <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-        <button id="btn-omikuji-open-pass" type="button" class="btn btn-meadow btn-sm">Open Surprise</button>
-        <button id="btn-repull-omikuji" type="button" class="btn btn-honey btn-sm">Draw Another</button>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL: RESET CONFIRM -->
   <div id="modal-reset" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Reset confirmation">
     <div class="modal-panel" style="max-width:400px; padding:22px 22px 24px;">
@@ -2261,9 +2301,10 @@
         { id: 'lavender', name: 'Starry Dusk', wall: '#EAE5F9', stripe: '#DDD5F5', floor: '#C9A98D', floorLine: '#B49174', rug: '#F6B8CA', rugRing: '#D95D84', trim: '#FBF9FF' }
       ];
 
-      /* 1 Starter item + 10 Pass-Unlocked Room Decorations! */
+      /* 1 Starter item + 10 Pass-Unlocked + 1 Secret 5-Squish Room Decoration! */
       const ROOM_DECOR = [
         { id: 'decor-lights', passId: null, name: 'Fairy Lights', icon: '✨', starter: true },
+        { id: 'decor-heart-pillow', passId: null, name: 'Heart Cushion', icon: '💖', secret: true },
         { id: 'decor-sewing', passId: 'sewing-sanctuary-4hr', name: 'Sewing Machine', icon: '🧵' },
         { id: 'decor-fabric', passId: 'project-finish-sprint', name: 'Fabric Basket', icon: '🧶' },
         { id: 'decor-spools', passId: 'eastside-fabric-run', name: 'Thread Shelf', icon: '🎀' },
@@ -2274,6 +2315,13 @@
         { id: 'decor-anime', passId: 'curated-anime-night', name: 'Star Projector', icon: '🌙' },
         { id: 'decor-ghibli', passId: 'kinokuniya-uwajimaya', name: 'Moss Terrarium', icon: '🌿' },
         { id: 'decor-lanterns', passId: 'wildcard-pass', name: 'Paper Lanterns', icon: '🏮' }
+      ];
+
+      const SQUISH_SECRETS = [
+        "Secret Cheer unlocked! Teddy decrees extra blankets and hot herbal tea tonight, my love.",
+        "10 squishes! The whole stuffie crew is doing a happy dance for you right now.",
+        "15 squishes! Official reminder: you are deeply, endlessly loved.",
+        "20 squishes! Devin says go pick a surprise — zero guilt allowed."
       ];
 
       const CATEGORY_META = {
@@ -2289,14 +2337,14 @@
           title: 'Matched for a Wiped-Out Day',
           sub: 'Zero planning, zero cooking — just rest, my love',
           buddy: 'longdog',
-          speech: "Sounds like a long day, my love. You're officially off duty — pick one of these and sit back.",
+          speech: "Long day, my love? You're officially off duty — pick one of these and sit back.",
           ids: ['emergency-dinner-takeover', 'sunday-sleep-in', 'yuan-spa-escape', 'rainy-day-solo-cafe']
         },
         sew: {
           title: 'Matched for Sewing Mode',
           sub: 'Leave your pins and pattern right where they are',
           buddy: 'teddy',
-          speech: "Let's clear the table and steep a pot of herbal tea. Here's what fits right now.",
+          speech: "Let's clear the table and steep some herbal tea. Here's what fits right now.",
           ids: ['sewing-sanctuary-4hr', 'project-finish-sprint', 'eastside-fabric-run']
         },
         out: {
@@ -2314,15 +2362,6 @@
           ids: ['curated-anime-night', 'emergency-dinner-takeover', 'sewing-sanctuary-4hr', 'sunday-sleep-in']
         }
       };
-
-      const FORTUNES = [
-        { rank: '大吉 · Dai-kichi', sub: 'Great Luck', passId: 'sewing-sanctuary-4hr', text: 'An afternoon opens up where the table is already clear, the herbal tea is hot, and nobody interrupts you mid-seam.' },
-        { rank: '中吉 · Chū-kichi', sub: 'Good Luck', passId: 'curated-anime-night', text: 'A weeknight turns into ramen, three solid anime picks ready to go, and zero dishes waiting in the sink.' },
-        { rank: '吉 · Kichi', sub: 'Quiet Blessing', passId: 'yuan-spa-escape', text: 'Lucky items this week: sharp shears, a hot cedar sauna, and a morning with no alarm set.' },
-        { rank: '小吉 · Shō-kichi', sub: 'Small Joy', passId: 'kinokuniya-uwajimaya', text: 'A slow loop through Kinokuniya and Uwajimaya ends with an art book you actually wanted and a bag of good snacks.' },
-        { rank: '大吉 · Teddy-kichi', sub: 'House Rule', passId: 'emergency-dinner-takeover', text: 'Teddy and Long Dog have voted unanimously: you are off dinner duty tonight. No justification required.' },
-        { rank: '中吉 · Amber-kichi', sub: 'Cozy Omen', passId: 'sunday-sleep-in', text: 'Rain on the window, extra blankets, and two extra hours of sleep before anyone asks you for anything.' }
-      ];
 
       const DEFAULT_WEBHOOK = [
         'https://dis',
@@ -2541,39 +2580,90 @@
         claims: []
       };
 
+      /* Full multi-section cozy compositions (~40 seconds before Sakura Lo-Fi loops!) */
       const BGM_TRACKS = [
         {
           name: 'Sakura Lo-Fi',
-          bpm: 96,
+          bpm: 92,
+          hasShaker: true,
           chords: [
-            [349.23, 440.0, 523.25, 659.25],
-            [329.63, 392.0, 493.88, 587.33],
-            [293.66, 349.23, 440.0, 523.25],
-            [261.63, 329.63, 392.0, 493.88]
+            // Section A (Sunroom Morning)
+            [349.23, 440.0, 523.25, 659.25],   // Fmaj7
+            [329.63, 392.0, 493.88, 587.33],   // Em7
+            [293.66, 349.23, 440.0, 523.25],   // Dm7
+            [261.63, 329.63, 392.0, 493.88],   // Cmaj7
+            // Section A' (Gentle Lift)
+            [349.23, 440.0, 523.25, 659.25],   // Fmaj7
+            [329.63, 392.0, 493.88, 587.33],   // Em7
+            [220.0, 261.63, 329.63, 392.0],    // Am7
+            [196.0, 246.94, 293.66, 329.63],   // G6
+            // Section B (Dreamy Ghibli Bridge)
+            [233.08, 293.66, 349.23, 440.0],   // Bbmaj7
+            [220.0, 261.63, 329.63, 392.0],    // Am7
+            [293.66, 349.23, 440.0, 659.25],   // Dm9
+            [196.0, 246.94, 349.23, 440.0],    // G9
+            // Section C (Warm Turnaround Resolution)
+            [349.23, 440.0, 523.25, 659.25],   // Fmaj7
+            [349.23, 415.30, 523.25, 587.33],  // Fm6
+            [329.63, 392.0, 493.88, 659.25],   // Em7
+            [261.63, 329.63, 392.0, 587.33]    // Cmaj9
           ],
-          melody: [659.25, 0, 783.99, 880.0, 783.99, 0, 659.25, 587.33, 523.25, 0, 587.33, 659.25, 783.99, 0, 659.25, 523.25]
+          melody: [
+            // A
+            659.25, 0, 783.99, 880.0,    783.99, 0, 659.25, 587.33,
+            523.25, 0, 587.33, 659.25,   783.99, 0, 659.25, 523.25,
+            // A'
+            659.25, 783.99, 880.0, 0,    987.77, 880.0, 783.99, 659.25,
+            523.25, 659.25, 783.99, 0,   587.33, 0, 659.25, 0,
+            // B (Bridge)
+            698.46, 0, 880.0, 1046.5,    987.77, 0, 880.0, 783.99,
+            659.25, 587.33, 523.25, 0,   587.33, 659.25, 783.99, 880.0,
+            // C (Resolution)
+            1046.5, 0, 880.0, 783.99,    830.61, 0, 783.99, 659.25,
+            587.33, 659.25, 783.99, 0,   659.25, 587.33, 523.25, 0
+          ]
         },
         {
           name: 'Kawaii Gacha Pop',
-          bpm: 126,
+          bpm: 122,
+          hasShaker: true,
           chords: [
             [261.63, 329.63, 392.0, 523.25],
             [293.66, 369.99, 440.0, 587.33],
             [329.63, 392.0, 493.88, 659.25],
-            [392.0, 493.88, 587.33, 783.99]
+            [392.0, 493.88, 587.33, 783.99],
+            [349.23, 440.0, 523.25, 659.25],
+            [329.63, 392.0, 493.88, 587.33],
+            [293.66, 349.23, 440.0, 523.25],
+            [392.0, 493.88, 587.33, 659.25]
           ],
-          melody: [523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 783.99, 880.0, 987.77, 1046.5, 783.99, 659.25, 587.33, 659.25, 523.25]
+          melody: [
+            523.25, 659.25, 783.99, 1046.5,  880.0, 783.99, 659.25, 783.99,
+            880.0, 987.77, 1046.5, 783.99,   659.25, 587.33, 659.25, 523.25,
+            698.46, 880.0, 1046.5, 880.0,    783.99, 659.25, 587.33, 659.25,
+            523.25, 587.33, 659.25, 783.99,  880.0, 783.99, 659.25, 0
+          ]
         },
         {
           name: 'Starlight Music Box',
-          bpm: 84,
+          bpm: 82,
+          hasShaker: false,
           chords: [
             [220.0, 261.63, 329.63, 392.0],
             [174.61, 220.0, 261.63, 329.63],
             [261.63, 329.63, 392.0, 493.88],
-            [196.0, 246.94, 293.66, 392.0]
+            [196.0, 246.94, 293.66, 392.0],
+            [220.0, 261.63, 329.63, 493.88],
+            [293.66, 349.23, 440.0, 523.25],
+            [174.61, 220.0, 261.63, 349.23],
+            [196.0, 246.94, 293.66, 440.0]
           ],
-          melody: [880.0, 1046.5, 987.77, 783.99, 659.25, 783.99, 880.0, 0, 1046.5, 1174.66, 1046.5, 987.77, 783.99, 659.25, 523.25, 0]
+          melody: [
+            880.0, 1046.5, 987.77, 783.99,   659.25, 783.99, 880.0, 0,
+            1046.5, 1174.66, 1046.5, 987.77, 783.99, 659.25, 523.25, 0,
+            659.25, 783.99, 987.77, 880.0,   1046.5, 880.0, 783.99, 0,
+            698.46, 659.25, 587.33, 659.25,  783.99, 0, 523.25, 0
+          ]
         }
       ];
 
@@ -2585,7 +2675,7 @@
           try {
             const baked = JSON.parse(bakedEl.textContent);
             if (baked && Array.isArray(baked.passes) && baked.settings) {
-              if (!baked.room) baked.room = { palette: 'sunroom', placed: ['decor-lights'] };
+              if (!baked.room) baked.room = { palette: 'sunroom', placed: ['decor-lights'], secretUnlocked: [] };
               return baked;
             }
           } catch (e) {}
@@ -2600,7 +2690,8 @@
           const parsed = JSON.parse(raw);
           if (!parsed || !Array.isArray(parsed.passes) || !parsed.settings) return getInitialBaseState();
           if (!parsed.settings.webhookUrl && DEFAULT_WEBHOOK) parsed.settings.webhookUrl = DEFAULT_WEBHOOK;
-          if (!parsed.room) parsed.room = { palette: 'sunroom', placed: ['decor-lights'] };
+          if (!parsed.room) parsed.room = { palette: 'sunroom', placed: ['decor-lights'], secretUnlocked: [] };
+          if (!Array.isArray(parsed.room.secretUnlocked)) parsed.room.secretUnlocked = [];
           return parsed;
         } catch (e) {
           return getInitialBaseState();
@@ -2615,7 +2706,6 @@
       let activeView = 'home';
       let roomBuddyId = 'teddy';
       let activeMood = null;
-      let currentOmikujiPassId = null;
       let soundEnabled = true;
       let bgmPlaying = false;
       let bgmTrackIndex = 0;
@@ -2630,6 +2720,7 @@
       let gachaDeck = [];
       let lastGachaPassId = null;
       let buddyPetIndices = {};
+      let squishTapCount = 0;
       let deferredInstallPrompt = null;
 
       function escapeHtml(str) {
@@ -2678,8 +2769,9 @@
       function getUnlockedDecorIds() {
         const unlocked = new Set(['decor-lights']);
         const claimedPassIds = new Set(state.claims.map(c => c.passId));
+        const secrets = new Set((state.room && state.room.secretUnlocked) || []);
         ROOM_DECOR.forEach(item => {
-          if (item.starter || (item.passId && claimedPassIds.has(item.passId))) {
+          if (item.starter || (item.passId && claimedPassIds.has(item.passId)) || (item.secret && secrets.has(item.id))) {
             unlocked.add(item.id);
           }
         });
@@ -2691,7 +2783,7 @@
       }
 
       /* ============================================================
-         AUDIO ENGINE
+         RICH COZY AUDIO ENGINE & UNIQUE FEEL-GOOD SFX PALETTE
          ============================================================ */
       function ensureAudio() {
         const Ctor = window.AudioContext || window.webkitAudioContext;
@@ -2705,16 +2797,16 @@
         if (bgmBus && bgmBus.context === ctx) return bgmBus;
         const filter = ctx.createBiquadFilter();
         filter.type = 'lowpass';
-        filter.frequency.value = 2400;
+        filter.frequency.value = 2350;
         const delay = ctx.createDelay(1.0);
-        delay.delayTime.value = 0.28;
+        delay.delayTime.value = 0.29;
         const fb = ctx.createGain();
-        fb.gain.value = 0.24;
+        fb.gain.value = 0.26;
         const wet = ctx.createGain();
-        wet.gain.value = 0.26;
+        wet.gain.value = 0.28;
         const wetFilter = ctx.createBiquadFilter();
         wetFilter.type = 'lowpass';
-        wetFilter.frequency.value = 1600;
+        wetFilter.frequency.value = 1550;
         const master = ctx.createGain();
         master.gain.value = bgmVolume;
 
@@ -2732,33 +2824,80 @@
         return bgmBus;
       }
 
-      function playChime(type) {
+      function playChime(type, stepHint) {
         if (!soundEnabled) return;
         try {
           const ctx = ensureAudio();
           if (!ctx) return;
           const now = ctx.currentTime;
-          const notes =
-            type === 'fanfare' ? [523.25, 659.25, 783.99, 1046.5] :
-            type === 'gacha1' ? [392.0, 440.0, 493.88, 523.25] :
-            type === 'gacha2' ? [587.33, 659.25, 783.99] :
-            type === 'pet' ? [659.25, 880, 1046.5] :
-            type === 'pop' ? [587.33, 880] :
-            [523.25, 659.25];
-          notes.forEach((freq, i) => {
+
+          const tone = (freq, delay, dur, vol, wave, slideTo) => {
             const osc = ctx.createOscillator();
             const g = ctx.createGain();
-            osc.type = 'sine';
-            const t = now + i * 0.065;
+            osc.type = wave || 'sine';
+            const t = now + delay;
             osc.frequency.setValueAtTime(freq, t);
+            if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur * 0.75);
             g.gain.setValueAtTime(0.0008, t);
-            g.gain.linearRampToValueAtTime(0.052, t + 0.015);
-            g.gain.exponentialRampToValueAtTime(0.0008, t + 0.28);
+            g.gain.linearRampToValueAtTime(vol || 0.05, t + 0.014);
+            g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
             osc.connect(g);
             g.connect(ctx.destination);
             osc.start(t);
-            osc.stop(t + 0.3);
-          });
+            osc.stop(t + dur + 0.02);
+          };
+
+          if (type === 'unwrap') {
+            [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.51, 1567.98].forEach((f, i) => {
+              tone(f, i * 0.065, 0.55, 0.055, 'triangle');
+              tone(f * 2, i * 0.065 + 0.01, 0.3, 0.018, 'sine');
+            });
+          } else if (type === 'pet') {
+            // Cute rising pentatonic squish bubble on taps 1..4!
+            const scale = [523.25, 587.33, 659.25, 783.99];
+            const base = scale[(stepHint || 0) % scale.length];
+            tone(base * 0.85, 0, 0.14, 0.055, 'sine', base * 1.18);
+            tone(base * 1.5, 0.055, 0.22, 0.04, 'triangle');
+          } else if (type === 'superCheer') {
+            // 5th-tap magical harp cascade + sparkle bells!
+            [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98].forEach((f, i) => {
+              tone(f, i * 0.05, 0.48, 0.055, 'sine');
+              tone(f * 1.5, i * 0.05 + 0.02, 0.28, 0.02, 'triangle');
+            });
+          } else if (type === 'decorPlace') {
+            tone(587.33, 0, 0.14, 0.05, 'triangle', 783.99);
+            tone(880.0, 0.06, 0.26, 0.052, 'sine');
+            tone(1174.66, 0.12, 0.34, 0.036, 'sine');
+          } else if (type === 'decorRemove') {
+            tone(659.25, 0, 0.14, 0.045, 'sine', 440.0);
+          } else if (type === 'palette') {
+            [440.0, 554.37, 659.25, 880.0].forEach((f, i) => tone(f, i * 0.04, 0.34, 0.036, 'triangle'));
+          } else if (type === 'mood') {
+            tone(440.0, 0, 0.26, 0.042, 'triangle');
+            tone(659.25, 0.05, 0.32, 0.046, 'sine');
+          } else if (type === 'tab') {
+            tone(493.88, 0, 0.09, 0.038, 'sine', 659.25);
+          } else if (type === 'windowMagic') {
+            [880.0, 1046.5, 1318.51, 1567.98, 2093.0].forEach((f, i) => tone(f, i * 0.048, 0.42, 0.034, 'sine'));
+          } else if (type === 'bowl') {
+            tone(392.0, 0, 1.15, 0.05, 'sine');
+            tone(784.0, 0.02, 0.9, 0.02, 'sine');
+            tone(1174.66, 0.04, 0.65, 0.012, 'triangle');
+          } else if (type === 'stitch') {
+            [0, 0.08, 0.16, 0.24].forEach((d, i) => tone(700 + i * 95, d, 0.06, 0.038, 'triangle'));
+          } else if (type === 'gacha1') {
+            [392.0, 440.0, 493.88, 523.25].forEach((f, i) => tone(f, i * 0.075, 0.18, 0.05, 'triangle'));
+          } else if (type === 'gacha2') {
+            [523.25, 587.33, 659.25, 783.99].forEach((f, i) => tone(f, i * 0.06, 0.18, 0.052, 'triangle'));
+          } else if (type === 'capsuleDrop') {
+            tone(783.99, 0, 0.16, 0.05, 'sine', 440.0);
+            tone(659.25, 0.18, 0.22, 0.055, 'triangle', 880.0);
+          } else if (type === 'fanfare') {
+            [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => tone(f, i * 0.06, 0.42, 0.054, 'sine'));
+          } else {
+            tone(587.33, 0, 0.18, 0.045, 'sine');
+            tone(880.0, 0.055, 0.22, 0.04, 'sine');
+          }
         } catch (e) {}
       }
 
@@ -2801,6 +2940,12 @@
         const stepMs = Math.round((60 / track.bpm / 2) * 1000);
         const barSec = (stepMs * 4) / 1000;
 
+        // Soft lo-fi brushed hi-hat buffer (created once)
+        const noiseLen = Math.floor(ctx.sampleRate * 0.035);
+        const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        for (let i = 0; i < noiseLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / noiseLen);
+
         const tick = () => {
           if (!bgmPlaying || !audioCtx) return;
           if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -2809,16 +2954,30 @@
           const beat = bgmStep % 4;
           const chord = track.chords[bar];
 
+          // Gentle lo-fi brush pulse on off-beats
+          if (track.hasShaker && (beat === 1 || beat === 3)) {
+            const src = audioCtx.createBufferSource();
+            src.buffer = noiseBuf;
+            const hp = audioCtx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.value = 5200;
+            const sg = audioCtx.createGain();
+            sg.gain.setValueAtTime(0.016, now);
+            sg.gain.exponentialRampToValueAtTime(0.0005, now + 0.032);
+            src.connect(hp); hp.connect(sg); sg.connect(bus);
+            src.start(now);
+          }
+
           if (beat === 0 || beat === 2) {
             const bass = audioCtx.createOscillator();
             const bg = audioCtx.createGain();
             bass.type = 'sine';
             bass.frequency.setValueAtTime(chord[0] / 2, now);
             bg.gain.setValueAtTime(0.001, now);
-            bg.gain.linearRampToValueAtTime(0.18, now + 0.04);
-            bg.gain.exponentialRampToValueAtTime(0.001, now + barSec * 0.56);
+            bg.gain.linearRampToValueAtTime(0.17, now + 0.04);
+            bg.gain.exponentialRampToValueAtTime(0.001, now + barSec * 0.58);
             bass.connect(bg); bg.connect(bus);
-            bass.start(now); bass.stop(now + barSec * 0.6);
+            bass.start(now); bass.stop(now + barSec * 0.62);
           }
 
           if (beat === 0) {
@@ -2826,10 +2985,10 @@
               const osc = audioCtx.createOscillator();
               const g = audioCtx.createGain();
               osc.type = 'triangle';
-              const t = now + idx * 0.025;
+              const t = now + idx * 0.028;
               osc.frequency.setValueAtTime(freq, t);
               g.gain.setValueAtTime(0.001, t);
-              g.gain.linearRampToValueAtTime(0.068, t + 0.09);
+              g.gain.linearRampToValueAtTime(0.064, t + 0.09);
               g.gain.exponentialRampToValueAtTime(0.001, t + barSec * 0.96);
               osc.connect(g); g.connect(bus);
               osc.start(t); osc.stop(t + barSec);
@@ -2843,10 +3002,23 @@
             osc.type = 'sine';
             osc.frequency.setValueAtTime(mel, now);
             g.gain.setValueAtTime(0.001, now);
-            g.gain.linearRampToValueAtTime(0.15, now + 0.018);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+            g.gain.linearRampToValueAtTime(0.145, now + 0.018);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.56);
             osc.connect(g); g.connect(bus);
-            osc.start(now); osc.stop(now + 0.55);
+            osc.start(now); osc.stop(now + 0.58);
+
+            // Delicate music-box octave sparkle on accented steps
+            if (beat === 0 || beat === 2) {
+              const over = audioCtx.createOscillator();
+              const og = audioCtx.createGain();
+              over.type = 'sine';
+              over.frequency.setValueAtTime(mel * 2, now);
+              og.gain.setValueAtTime(0.001, now);
+              og.gain.linearRampToValueAtTime(0.024, now + 0.012);
+              og.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+              over.connect(og); og.connect(bus);
+              over.start(now); over.stop(now + 0.26);
+            }
           }
 
           bgmStep += 1;
@@ -2857,16 +3029,38 @@
       }
 
       /* ============================================================
-         CONFETTI, TOASTS, AMBIENT, PETTING
+         CONFETTI, TOASTS, AMBIENT, SPARKLES & PETTING
          ============================================================ */
       function fireConfetti(style) {
         if (typeof window.confetti !== 'function') return;
-        const colors = ['#45A87D', '#E46489', '#F2AC3B', '#7F6EC8', '#F8B0C6'];
+        const colors = ['#45A87D', '#E46489', '#F2AC3B', '#7F6EC8', '#F8B0C6', '#FCE19C'];
         if (style === 'mega') {
-          window.confetti({ particleCount: 75, spread: 72, origin: { x: 0.25, y: 0.62 }, colors });
-          setTimeout(() => window.confetti({ particleCount: 75, spread: 72, origin: { x: 0.75, y: 0.62 }, colors }), 160);
+          window.confetti({ particleCount: 78, spread: 74, origin: { x: 0.24, y: 0.62 }, colors });
+          setTimeout(() => window.confetti({ particleCount: 78, spread: 74, origin: { x: 0.76, y: 0.62 }, colors }), 160);
+        } else if (style === 'sparkle') {
+          window.confetti({ particleCount: 38, spread: 58, startVelocity: 26, origin: { y: 0.56 }, colors });
         } else {
-          window.confetti({ particleCount: 52, spread: 68, origin: { y: 0.58 }, colors });
+          window.confetti({ particleCount: 54, spread: 68, origin: { y: 0.58 }, colors });
+        }
+      }
+
+      function spawnScreenSparkles(x, y, count) {
+        const glyphs = ['✦', '♥', '★', '✿', '✨'];
+        const colors = ['#E46489', '#F2AC3B', '#45A87D', '#7F6EC8', '#F8B0C6'];
+        const n = count || 6;
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement('span');
+          el.className = 'tap-sparkle';
+          el.textContent = glyphs[i % glyphs.length];
+          el.style.color = colors[i % colors.length];
+          el.style.left = x + 'px';
+          el.style.top = y + 'px';
+          const angle = (Math.PI * 2 * i) / n + (Math.random() * 0.4 - 0.2);
+          const dist = 26 + Math.random() * 34;
+          el.style.setProperty('--tx', Math.round(Math.cos(angle) * dist) + 'px');
+          el.style.setProperty('--ty', Math.round(Math.sin(angle) * dist - 14) + 'px');
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 900);
         }
       }
 
@@ -2900,20 +3094,21 @@
         }
       }
 
-      function spawnPetHearts(containerId) {
+      function spawnPetHearts(containerId, count) {
         const stage = document.getElementById(containerId || 'pet-stage');
         if (!stage) return;
-        const glyphs = ['♥', '✦', '♥', '★'];
-        const colors = ['#E46489', '#F2AC3B', '#45A87D', '#7F6EC8'];
-        for (let i = 0; i < 4; i++) {
+        const glyphs = ['♥', '✦', '♥', '★', '✿'];
+        const colors = ['#E46489', '#F2AC3B', '#45A87D', '#7F6EC8', '#F8B0C6'];
+        const n = count || 4;
+        for (let i = 0; i < n; i++) {
           const h = document.createElement('span');
           h.className = 'float-heart';
           h.textContent = glyphs[i % glyphs.length];
           h.style.color = colors[i % colors.length];
-          h.style.setProperty('--dx', ((i - 1.5) * 26 + (Math.random() * 14 - 7)) + 'px');
-          h.style.animationDelay = (i * 0.05) + 's';
+          h.style.setProperty('--dx', ((i - (n - 1) / 2) * 24 + (Math.random() * 14 - 7)) + 'px');
+          h.style.animationDelay = (i * 0.045) + 's';
           stage.appendChild(h);
-          setTimeout(() => h.remove(), 980);
+          setTimeout(() => h.remove(), 1000);
         }
       }
 
@@ -2977,9 +3172,9 @@
         if (sp) sp.textContent = speaker;
         if (tx) tx.textContent = text;
         if (box) {
-          box.style.animation = 'none';
+          box.classList.remove('is-pop');
           void box.offsetWidth;
-          box.style.animation = '';
+          box.classList.add('is-pop');
         }
       }
 
@@ -3115,28 +3310,29 @@
             <line x1="0" y1="340" x2="640" y2="340" stroke="${pal.floorLine}" stroke-width="2" opacity="0.45" />
             <line x1="0" y1="374" x2="640" y2="374" stroke="${pal.floorLine}" stroke-width="2" opacity="0.45" />
 
-            <!-- Arched Window -->
-            <path d="M236 226 L236 122 A84 84 0 0 1 404 122 L404 226 Z" fill="url(#winSky)" stroke="${pal.trim}" stroke-width="10" />
-            ${isDark
-              ? `<circle cx="352" cy="96" r="16" fill="#FCE5A2" />
-                 <circle cx="358" cy="92" r="14" fill="${skyGradTop}" />
-                 <circle cx="272" cy="94" r="2.5" fill="#FFFDF8" />
-                 <circle cx="298" cy="76" r="2" fill="#FFFDF8" />
-                 <circle cx="374" cy="134" r="2.2" fill="#FFFDF8" />
-                 <circle cx="264" cy="144" r="1.8" fill="#FFFDF8" />`
-              : `<ellipse cx="284" cy="112" rx="28" ry="13" fill="#FFFFFF" opacity="0.88" />
-                 <ellipse cx="300" cy="106" rx="18" ry="11" fill="#FFFFFF" opacity="0.92" />
-                 <ellipse cx="362" cy="138" rx="24" ry="10" fill="#FFFFFF" opacity="0.8" />`}
-            <!-- Window Mullions -->
-            <line x1="320" y1="42" x2="320" y2="226" stroke="${pal.trim}" stroke-width="6" />
-            <line x1="236" y1="152" x2="404" y2="152" stroke="${pal.trim}" stroke-width="6" />
+            <!-- Arched Window (Hidden Easter Egg: Tap for Shooting Star / Sunbeam!) -->
+            <g data-room-magic="window">
+              <path d="M236 226 L236 122 A84 84 0 0 1 404 122 L404 226 Z" fill="url(#winSky)" stroke="${pal.trim}" stroke-width="10" />
+              ${isDark
+                ? `<circle cx="352" cy="96" r="16" fill="#FCE5A2" />
+                   <circle cx="358" cy="92" r="14" fill="${skyGradTop}" />
+                   <circle cx="272" cy="94" r="2.5" fill="#FFFDF8" />
+                   <circle cx="298" cy="76" r="2" fill="#FFFDF8" />
+                   <circle cx="374" cy="134" r="2.2" fill="#FFFDF8" />
+                   <circle cx="264" cy="144" r="1.8" fill="#FFFDF8" />`
+                : `<ellipse cx="284" cy="112" rx="28" ry="13" fill="#FFFFFF" opacity="0.88" />
+                   <ellipse cx="300" cy="106" rx="18" ry="11" fill="#FFFFFF" opacity="0.92" />
+                   <ellipse cx="362" cy="138" rx="24" ry="10" fill="#FFFFFF" opacity="0.8" />`}
+              <line x1="320" y1="42" x2="320" y2="226" stroke="${pal.trim}" stroke-width="6" />
+              <line x1="236" y1="152" x2="404" y2="152" stroke="${pal.trim}" stroke-width="6" />
+            </g>
             <!-- Window Seat Bench -->
             <rect x="218" y="224" width="204" height="16" rx="8" fill="${pal.trim}" stroke="${pal.floorLine}" stroke-width="2" />
             <rect x="226" y="240" width="188" height="34" rx="6" fill="${pal.stripe}" stroke="${pal.floorLine}" stroke-width="2" />
 
             <!-- DECOR: Cloud Quilt & Pillows on Window Bench (Sunday Sleep-In) -->
             ${show('decor-quilt') ? `
-              <g>
+              <g data-room-item="decor-quilt">
                 <rect x="234" y="206" width="172" height="22" rx="11" fill="#FDECF1" stroke="#E46489" stroke-width="2.5" />
                 <ellipse cx="264" cy="204" rx="22" ry="15" fill="#FFFFFF" stroke="#E1CEB8" stroke-width="2.5" />
                 <ellipse cx="378" cy="204" rx="20" ry="14" fill="#FEF5E3" stroke="#F2AC3B" stroke-width="2.5" />
@@ -3146,7 +3342,7 @@
 
             <!-- DECOR: Warm Fairy Lights over Window (Starter) -->
             ${show('decor-lights') ? `
-              <g>
+              <g data-room-item="decor-lights">
                 <path d="M210 56 Q320 92 430 56" fill="none" stroke="#8E7FA2" stroke-width="2" />
                 <circle cx="236" cy="64" r="6" fill="#FCE19C" stroke="#F2AC3B" stroke-width="1.5" />
                 <circle cx="276" cy="73" r="6" fill="#FCE19C" stroke="#F2AC3B" stroke-width="1.5" />
@@ -3158,7 +3354,7 @@
 
             <!-- DECOR: Floating Paper Lanterns across Ceiling (Wildcard) -->
             ${show('decor-lanterns') ? `
-              <g>
+              <g data-room-item="decor-lanterns">
                 <path d="M20 26 Q160 58 320 24 Q480 58 620 26" fill="none" stroke="#B63F64" stroke-width="2" />
                 <ellipse cx="96" cy="48" rx="16" ry="20" fill="#F5BC52" stroke="#C48019" stroke-width="2" />
                 <ellipse cx="184" cy="46" rx="14" ry="18" fill="#F07EA0" stroke="#B63F64" stroke-width="2" />
@@ -3169,7 +3365,7 @@
 
             <!-- DECOR: Starlight Ceiling Projector Glow (Anime Night) -->
             ${show('decor-anime') ? `
-              <g>
+              <g data-room-item="decor-anime">
                 <circle cx="150" cy="78" r="4" fill="#F5BC52" opacity="0.88" />
                 <circle cx="182" cy="96" r="3" fill="#9D8DE3" opacity="0.85" />
                 <circle cx="486" cy="84" r="4" fill="#F5BC52" opacity="0.88" />
@@ -3185,7 +3381,7 @@
 
             <!-- DECOR: Wall Thread Spools Shelf (Local Fabric Run) -->
             ${show('decor-spools') ? `
-              <g>
+              <g data-room-item="decor-spools">
                 <rect x="50" y="144" width="126" height="10" rx="5" fill="#C78E56" stroke="#8E5F32" stroke-width="2" />
                 <rect x="64" y="120" width="14" height="24" rx="4" fill="#E46489" stroke="#B63F64" stroke-width="2" />
                 <rect x="86" y="120" width="14" height="24" rx="4" fill="#F2AC3B" stroke="#C48019" stroke-width="2" />
@@ -3197,12 +3393,11 @@
 
             <!-- DECOR: Mint Vintage Sewing Machine on Craft Desk (4-Hr Sewing Block) -->
             ${show('decor-sewing') ? `
-              <g>
+              <g data-room-item="decor-sewing">
                 <rect x="64" y="228" width="84" height="14" rx="6" fill="#63C79B" stroke="#2E7D5A" stroke-width="2.5" />
                 <path d="M124 228 L124 192 Q124 182 110 182 L78 182 Q70 182 70 192 L70 212 L84 212 L84 198 L108 198 L108 228 Z" fill="#63C79B" stroke="#2E7D5A" stroke-width="2.5" />
                 <circle cx="136" cy="198" r="10" fill="#FFFDF8" stroke="#2E7D5A" stroke-width="2.5" />
                 <rect x="104" y="168" width="10" height="14" rx="3" fill="#E46489" stroke="#B63F64" stroke-width="2" />
-                <!-- Tomato Pincushion -->
                 <circle cx="164" cy="233" r="10" fill="#E46489" stroke="#B63F64" stroke-width="2" />
                 <line x1="164" y1="223" x2="168" y2="213" stroke="#2D213B" stroke-width="2" />
                 <circle cx="169" cy="212" r="2.5" fill="#F2AC3B" />
@@ -3211,7 +3406,7 @@
 
             <!-- DECOR: Woven Fabric Bolt Basket (Weekend Project Sprint) -->
             ${show('decor-fabric') ? `
-              <g>
+              <g data-room-item="decor-fabric">
                 <ellipse cx="140" cy="306" rx="22" ry="12" fill="#E46489" stroke="#B63F64" stroke-width="2" />
                 <ellipse cx="156" cy="302" rx="18" ry="12" fill="#7F6EC8" stroke="#5B4BA0" stroke-width="2" />
                 <ellipse cx="128" cy="300" rx="16" ry="11" fill="#F2AC3B" stroke="#C48019" stroke-width="2" />
@@ -3231,11 +3426,10 @@
 
             <!-- DECOR: Moss Terrarium & Art Books on Right Shelf (Kinokuniya & Uwajimaya) -->
             ${show('decor-ghibli') ? `
-              <g>
+              <g data-room-item="decor-ghibli">
                 <rect x="476" y="114" width="12" height="30" rx="3" fill="#45A87D" stroke="#2E7D5A" stroke-width="2" />
                 <rect x="490" y="118" width="12" height="26" rx="3" fill="#F2AC3B" stroke="#C48019" stroke-width="2" />
                 <rect x="504" y="112" width="12" height="32" rx="3" fill="#E46489" stroke="#B63F64" stroke-width="2" />
-                <!-- Glass Terrarium -->
                 <circle cx="556" cy="126" r="19" fill="#E8F8F0" stroke="#45A87D" stroke-width="2.5" />
                 <path d="M540 134 Q556 122 572 134 A18 18 0 0 1 540 134 Z" fill="#45A87D" />
                 <circle cx="554" cy="124" r="5" fill="#2E7D5A" />
@@ -3244,7 +3438,7 @@
 
             <!-- DECOR: Ramen Bento Paper Lamp (Emergency Dinner Takeover) -->
             ${show('decor-ramen') ? `
-              <g>
+              <g data-room-item="decor-ramen">
                 <ellipse cx="486" cy="236" rx="22" ry="12" fill="#FFFDF8" stroke="#E46489" stroke-width="2.5" />
                 <path d="M466 234 Q486 254 506 234" fill="#E46489" />
                 <line x1="478" y1="226" x2="498" y2="212" stroke="#8E5F32" stroke-width="2.5" stroke-linecap="round" />
@@ -3255,7 +3449,7 @@
 
             <!-- DECOR: Porcelain Chamomile Teapot & Mug (Rainy-Day Tea House) -->
             ${show('decor-tea') ? `
-              <g>
+              <g data-room-item="decor-tea">
                 <circle cx="536" cy="234" r="14" fill="#FCEEF2" stroke="#E46489" stroke-width="2.5" />
                 <path d="M522 232 Q512 228 514 220" fill="none" stroke="#E46489" stroke-width="3" stroke-linecap="round" />
                 <path d="M550 228 Q558 234 550 240" fill="none" stroke="#E46489" stroke-width="2.5" />
@@ -3267,7 +3461,7 @@
 
             <!-- DECOR: Cedar Spa Candles & Eucalyptus (Yuan Spa) -->
             ${show('decor-spa') ? `
-              <g>
+              <g data-room-item="decor-spa">
                 <rect x="502" y="302" width="22" height="30" rx="5" fill="#FFFDF8" stroke="#E1CEB8" stroke-width="2.5" />
                 <ellipse cx="513" cy="296" rx="4" ry="7" fill="#F5BC52" />
                 <rect x="530" y="310" width="18" height="22" rx="5" fill="#E8F8F0" stroke="#45A87D" stroke-width="2.5" />
@@ -3278,6 +3472,14 @@
             <!-- Cozy Braided Oval Rug Centerpiece -->
             <ellipse cx="320" cy="336" rx="142" ry="44" fill="${pal.rug}" stroke="${pal.rugRing}" stroke-width="4" />
             <ellipse cx="320" cy="336" rx="112" ry="32" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.7" />
+
+            <!-- SECRET DECOR: Plump Heart Cushion on Rug (Unlocked at 5 Stuffie Squishes!) -->
+            ${show('decor-heart-pillow') ? `
+              <g data-room-item="decor-heart-pillow">
+                <path d="M236 334 C236 320, 214 316, 214 331 C214 344, 236 356, 236 356 C236 356, 258 344, 258 331 C258 316, 236 320, 236 334 Z" fill="#F07EA0" stroke="#B63F64" stroke-width="2.5" />
+                <circle cx="226" cy="328" r="3.5" fill="#FFFFFF" opacity="0.55" />
+              </g>
+            ` : ''}
           </svg>
         `;
       }
@@ -3286,9 +3488,10 @@
         renderInteractiveRoomSVG();
         const unlocked = getUnlockedDecorIds();
         const placed = new Set((state.room && state.room.placed) || ['decor-lights']);
+        const visibleDecor = ROOM_DECOR.filter(item => !item.secret || unlocked.has(item.id));
 
         const decorPill = document.getElementById('room-decor-pill');
-        if (decorPill) decorPill.textContent = `${unlocked.size} / ${ROOM_DECOR.length} Room Items`;
+        if (decorPill) decorPill.textContent = `${unlocked.size} / ${visibleDecor.length} Room Items`;
 
         const palRow = document.getElementById('room-palette-row');
         if (palRow) {
@@ -3302,7 +3505,7 @@
 
         const tray = document.getElementById('decor-tray-grid');
         if (tray) {
-          const orderedDecor = [...ROOM_DECOR].sort((a, b) => Number(unlocked.has(b.id)) - Number(unlocked.has(a.id)));
+          const orderedDecor = [...visibleDecor].sort((a, b) => Number(unlocked.has(b.id)) - Number(unlocked.has(a.id)));
           tray.innerHTML = orderedDecor.map(item => {
             const isUnlocked = unlocked.has(item.id);
             const isPlaced = isUnlocked && placed.has(item.id);
@@ -3583,7 +3786,7 @@
 
         // Phase 3 (1450ms - 2650ms): Capsule drops & wobbles with glowing suspense!
         gachaTimers.push(setTimeout(() => {
-          playChime('pop');
+          playChime('capsuleDrop');
           stage.innerHTML = `
             <div style="padding:10px 0 6px;">
               <p style="margin:0 0 8px; font-family:var(--font-bubble); font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--berry-ink);">Capsule Dropped!</p>
@@ -3620,7 +3823,7 @@
       }
 
       /* ============================================================
-         MODALS: LETTER, OMIKUJI, PASS CLAIM, REDEEMED KEEPSAKE
+         MODALS: LETTER, PASS CLAIM, REDEEMED KEEPSAKE
          ============================================================ */
       function openLetter() {
         const modal = document.getElementById('modal-letter');
@@ -3642,26 +3845,6 @@
             body.textContent = fullText.slice(0, idx);
           }
         }, 15);
-      }
-
-      let lastFortuneIdx = -1;
-      function openOmikuji() {
-        let idx = Math.floor(Math.random() * FORTUNES.length);
-        if (idx === lastFortuneIdx && FORTUNES.length > 1) idx = (idx + 1) % FORTUNES.length;
-        lastFortuneIdx = idx;
-        const pick = FORTUNES[idx];
-        currentOmikujiPassId = pick.passId || null;
-        document.getElementById('omikuji-rank').textContent = pick.rank;
-        document.getElementById('omikuji-sub').textContent = pick.sub || '2027 Fortune';
-        document.getElementById('omikuji-text').textContent = pick.text;
-        const openBtn = document.getElementById('btn-omikuji-open-pass');
-        const matched = currentOmikujiPassId ? state.passes.find(p => p.id === currentOmikujiPassId && p.remainingUses > 0) : null;
-        if (openBtn) {
-          openBtn.style.display = matched ? 'inline-flex' : 'none';
-          if (matched) openBtn.textContent = 'Open Matching Surprise';
-        }
-        document.getElementById('modal-omikuji').classList.remove('hidden');
-        playChime('pop');
       }
 
       function openClaimKeepsakeModal(claimId) {
@@ -4040,18 +4223,29 @@
       }
 
       /* ============================================================
-         EVENT WIRING
+         EVENT WIRING (WITH 5-TAP SECRETS, ROOM EASTER EGGS & SFX)
          ============================================================ */
       document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
-        btn.addEventListener('click', () => { playChime('pop'); switchView(btn.dataset.tab); });
+        btn.addEventListener('click', () => { playChime('tab'); switchView(btn.dataset.tab); });
       });
 
-      document.getElementById('btn-nav-gacha').addEventListener('click', () => launchGacha());
-      document.getElementById('btn-room-spin').addEventListener('click', () => launchGacha());
-      document.getElementById('btn-exit-studio').addEventListener('click', () => { playChime('pop'); switchView('home'); });
+      document.getElementById('btn-nav-gacha').addEventListener('click', e => {
+        spawnScreenSparkles(e.clientX, e.clientY, 7);
+        launchGacha();
+      });
+      document.getElementById('btn-room-spin').addEventListener('click', e => {
+        spawnScreenSparkles(e.clientX, e.clientY, 7);
+        launchGacha();
+      });
+      document.getElementById('btn-exit-studio').addEventListener('click', () => { playChime('tab'); switchView('home'); });
 
-      document.getElementById('btn-top-letter').addEventListener('click', openLetter);
-      document.getElementById('vn-letter-box').addEventListener('click', () => {
+      document.getElementById('btn-top-letter').addEventListener('click', e => {
+        spawnScreenSparkles(e.clientX, e.clientY, 6);
+        openLetter();
+      });
+      document.getElementById('vn-letter-box').addEventListener('click', e => {
+        spawnScreenSparkles(e.clientX, e.clientY, 6);
+        playChime('pet', 2);
         if (typewriterTimer) {
           clearInterval(typewriterTimer);
           typewriterTimer = null;
@@ -4061,22 +4255,16 @@
 
       document.getElementById('btn-top-install').addEventListener('click', triggerInstallApp);
       document.getElementById('btn-install-app').addEventListener('click', triggerInstallApp);
-      document.getElementById('btn-room-omikuji').addEventListener('click', openOmikuji);
-      document.getElementById('btn-repull-omikuji').addEventListener('click', openOmikuji);
-      document.getElementById('btn-omikuji-open-pass').addEventListener('click', () => {
-        if (!currentOmikujiPassId) return;
-        document.getElementById('modal-omikuji').classList.add('hidden');
-        openPassModal(currentOmikujiPassId);
-      });
 
-      // Theme Toggle
-      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+      // Theme Toggle with Starlight/Sunbeam Sparkles
+      document.getElementById('btn-theme-toggle').addEventListener('click', e => {
         const isDark = document.body.classList.toggle('twilight');
         document.documentElement.classList.toggle('twilight', isDark);
         try { localStorage.setItem(THEME_KEY, isDark ? 'twilight' : 'daylight'); } catch (e) {}
         updateThemeUI();
-        playChime('pop');
-        showToast(isDark ? 'Starlight Twilight mode' : 'Sunroom Daylight mode');
+        playChime('windowMagic');
+        spawnScreenSparkles(e.clientX, e.clientY, 8);
+        showToast(isDark ? 'Starlight Twilight mode ✨' : 'Sunroom Daylight mode ☀️');
       });
 
       // Audio Popover
@@ -4107,40 +4295,117 @@
       document.getElementById('btn-sfx-toggle').addEventListener('click', () => {
         soundEnabled = !soundEnabled;
         updateAudioUI();
-        if (soundEnabled) playChime('pop');
+        if (soundEnabled) playChime('decorPlace');
       });
       document.getElementById('bgm-volume').addEventListener('input', e => {
         bgmVolume = Math.max(0.04, Math.min(0.7, parseFloat(e.target.value) || 0.28));
         if (bgmMasterGain && audioCtx) bgmMasterGain.gain.setTargetAtTime(bgmVolume, audioCtx.currentTime, 0.05);
       });
 
-      // Petting the Stuffie on Home & in My Room
-      document.getElementById('btn-pet-buddy').addEventListener('click', () => {
-        const btn = document.getElementById('btn-pet-buddy');
-        btn.classList.remove('is-squishing');
-        void btn.offsetWidth;
-        btn.classList.add('is-squishing');
+      // 5-Tap Secret Super-Cheer + Hidden Heart Cushion Unlock!
+      function handleStuffieSquish(sourceBtn, heartContainerId, isInRoom) {
+        squishTapCount += 1;
         const buddy = SQUAD.find(s => s.id === roomBuddyId) || SQUAD[0];
-        const lines = buddy.petLines || [buddy.quote];
-        const idx = buddyPetIndices[buddy.id] || 0;
-        buddyPetIndices[buddy.id] = (idx + 1) % lines.length;
-        playChime('pet');
-        spawnPetHearts('pet-stage');
-        setRoomSpeech(buddy.name, lines[idx]);
+        const isSecretMilestone = squishTapCount % 5 === 0;
+
+        if (sourceBtn) {
+          sourceBtn.classList.remove('is-squishing', 'is-super-happy');
+          void sourceBtn.offsetWidth;
+          sourceBtn.classList.add(isSecretMilestone ? 'is-super-happy' : 'is-squishing');
+        }
+
+        if (isSecretMilestone) {
+          playChime('superCheer');
+          fireConfetti('mega');
+          spawnPetHearts(heartContainerId, 10);
+
+          // Unlock hidden Heart Cushion in My Room on first 5-tap secret!
+          if (!state.room) state.room = { palette: 'sunroom', placed: ['decor-lights'], secretUnlocked: [] };
+          if (!Array.isArray(state.room.secretUnlocked)) state.room.secretUnlocked = [];
+          if (!state.room.secretUnlocked.includes('decor-heart-pillow')) {
+            state.room.secretUnlocked.push('decor-heart-pillow');
+            if (!state.room.placed.includes('decor-heart-pillow')) state.room.placed.push('decor-heart-pillow');
+            saveState();
+            renderMyRoomView();
+            showToast('Secret unlocked! 💖 Heart Cushion added to My Room!');
+          } else {
+            showToast(`✨ ${squishTapCount} squishes! ${buddy.name} adores you!`);
+          }
+
+          const secretIdx = Math.floor(squishTapCount / 5 - 1) % SQUISH_SECRETS.length;
+          if (!isInRoom) setRoomSpeech(buddy.name, SQUISH_SECRETS[secretIdx]);
+        } else {
+          playChime('pet', (squishTapCount - 1) % 4);
+          spawnPetHearts(heartContainerId, 4);
+          const lines = buddy.petLines || [buddy.quote];
+          const idx = buddyPetIndices[buddy.id] || 0;
+          buddyPetIndices[buddy.id] = (idx + 1) % lines.length;
+          if (!isInRoom) setRoomSpeech(buddy.name, lines[idx]);
+          else showToast(`${buddy.name} loves your room! ♥`);
+        }
+      }
+
+      document.getElementById('btn-pet-buddy').addEventListener('click', e => {
+        spawnScreenSparkles(e.clientX, e.clientY, 5);
+        handleStuffieSquish(e.currentTarget, 'pet-stage', false);
       });
 
-      document.getElementById('btn-room-pet').addEventListener('click', () => {
-        const buddy = SQUAD.find(s => s.id === roomBuddyId) || SQUAD[0];
-        playChime('pet');
-        spawnPetHearts('interactive-room-stage');
-        showToast(`${buddy.name} loves your room!`);
+      document.getElementById('btn-room-pet').addEventListener('click', e => {
+        spawnScreenSparkles(e.clientX, e.clientY, 5);
+        handleStuffieSquish(e.currentTarget, 'interactive-room-stage', true);
+      });
+
+      // Hidden Easter Egg: Tap anywhere on My Room window or placed furniture!
+      const ROOM_ITEM_REACTIONS = {
+        'decor-lights': { sfx: 'windowMagic', msg: '✨ Fairy lights twinkling softly!' },
+        'decor-heart-pillow': { sfx: 'superCheer', msg: '💖 Secret Heart Cushion — extra cozy!' },
+        'decor-sewing': { sfx: 'stitch', msg: '🧵 Stitch-stitch-stitch! Ready for a sewing day.' },
+        'decor-fabric': { sfx: 'decorPlace', msg: '🧶 Fresh bolts of fabric waiting for your next project.' },
+        'decor-spools': { sfx: 'palette', msg: '🎀 Rainbow thread rack — every color in reach.' },
+        'decor-spa': { sfx: 'bowl', msg: '🕯️ Cedar & eucalyptus spa vibes...' },
+        'decor-tea': { sfx: 'bowl', msg: '🫖 Hot chamomile herbal tea, zero caffeine.' },
+        'decor-quilt': { sfx: 'mood', msg: '☁️ Cloud quilt fluffed for a guilt-free sleep-in.' },
+        'decor-ramen': { sfx: 'decorPlace', msg: '🍜 Long Dog says: no cooking tonight!' },
+        'decor-anime': { sfx: 'windowMagic', msg: '🌙 Starlight projector glowing for anime night!' },
+        'decor-ghibli': { sfx: 'palette', msg: '🌿 Little moss terrarium & art books from Kinokuniya.' },
+        'decor-lanterns': { sfx: 'windowMagic', msg: '🏮 Warm paper lanterns swaying gently.' }
+      };
+
+      document.getElementById('interactive-room-stage').addEventListener('click', e => {
+        if (e.target.closest('#btn-room-pet')) return;
+
+        const itemEl = e.target.closest('[data-room-item]');
+        if (itemEl) {
+          const info = ROOM_ITEM_REACTIONS[itemEl.dataset.roomItem];
+          if (info) {
+            playChime(info.sfx);
+            spawnScreenSparkles(e.clientX, e.clientY, 8);
+            showToast(info.msg);
+            if (itemEl.dataset.roomItem === 'decor-heart-pillow') fireConfetti('sparkle');
+          }
+          return;
+        }
+
+        const winEl = e.target.closest('[data-room-magic="window"]');
+        if (winEl) {
+          playChime('windowMagic');
+          spawnScreenSparkles(e.clientX, e.clientY, 9);
+          const stage = document.getElementById('interactive-room-stage');
+          const star = document.createElement('span');
+          star.className = 'room-shooting-star';
+          stage.appendChild(star);
+          setTimeout(() => star.remove(), 950);
+          const isDark = document.body.classList.contains('twilight');
+          showToast(isDark ? '🌠 Make a wish, my love!' : '🌸 Sunbeams & cherry blossoms drifting by!');
+        }
       });
 
       document.getElementById('room-buddy-bar').addEventListener('click', e => {
         const btn = e.target.closest('[data-room-buddy]');
         if (!btn) return;
         roomBuddyId = btn.dataset.roomBuddy;
-        playChime('pop');
+        playChime('pet', 1);
+        spawnScreenSparkles(e.clientX, e.clientY, 5);
         renderCompanionWindow();
       });
 
@@ -4150,7 +4415,8 @@
         if (!btn) return;
         const mood = btn.dataset.mood;
         activeMood = activeMood === mood ? null : mood;
-        playChime('pop');
+        playChime('mood');
+        spawnScreenSparkles(e.clientX, e.clientY, 7);
         if (activeMood && MOOD_CONFIG[activeMood]) {
           roomBuddyId = MOOD_CONFIG[activeMood].buddy;
           renderCompanionWindow(MOOD_CONFIG[activeMood].speech);
@@ -4162,7 +4428,7 @@
 
       document.getElementById('btn-clear-mood').addEventListener('click', () => {
         activeMood = null;
-        playChime('pop');
+        playChime('tab');
         renderCompanionWindow();
         renderHomeDiscovery();
       });
@@ -4170,7 +4436,7 @@
       document.getElementById('home-discovery-area').addEventListener('click', e => {
         const btn = e.target.closest('[data-open-pass]');
         if (!btn) return;
-        playChime('pop');
+        playChime('decorPlace');
         openPassModal(btn.dataset.openPass);
       });
 
@@ -4178,10 +4444,11 @@
       document.getElementById('room-palette-row').addEventListener('click', e => {
         const btn = e.target.closest('[data-room-palette]');
         if (!btn) return;
-        if (!state.room) state.room = { palette: 'sunroom', placed: ['decor-lights'] };
+        if (!state.room) state.room = { palette: 'sunroom', placed: ['decor-lights'], secretUnlocked: [] };
         state.room.palette = btn.dataset.roomPalette;
         saveState();
-        playChime('pop');
+        playChime('palette');
+        spawnScreenSparkles(e.clientX, e.clientY, 7);
         renderMyRoomView();
       });
 
@@ -4189,24 +4456,30 @@
         const btn = e.target.closest('[data-toggle-decor]');
         if (!btn) return;
         const id = btn.dataset.toggleDecor;
-        if (!state.room) state.room = { palette: 'sunroom', placed: ['decor-lights'] };
+        if (!state.room) state.room = { palette: 'sunroom', placed: ['decor-lights'], secretUnlocked: [] };
         const idx = state.room.placed.indexOf(id);
-        if (idx === -1) state.room.placed.push(id);
-        else state.room.placed.splice(idx, 1);
+        if (idx === -1) {
+          state.room.placed.push(id);
+          playChime('decorPlace');
+          spawnScreenSparkles(e.clientX, e.clientY, 7);
+        } else {
+          state.room.placed.splice(idx, 1);
+          playChime('decorRemove');
+        }
         saveState();
-        playChime('pop');
         renderMyRoomView();
       });
 
       document.getElementById('slots-grid').addEventListener('click', e => {
         const claimBtn = e.target.closest('[data-open-claim]');
         if (claimBtn) {
-          playChime('pop');
+          playChime('decorPlace');
           openClaimKeepsakeModal(claimBtn.dataset.openClaim);
           return;
         }
         const emptyBtn = e.target.closest('[data-empty-slot]');
         if (emptyBtn) {
+          spawnScreenSparkles(e.clientX, e.clientY, 7);
           launchGacha();
         }
       });
@@ -4243,7 +4516,8 @@
             const parsed = JSON.parse(String(reader.result || ''));
             if (parsed && Array.isArray(parsed.passes) && parsed.settings) {
               state = parsed;
-              if (!state.room) state.room = { palette: 'sunroom', placed: ['decor-lights'] };
+              if (!state.room) state.room = { palette: 'sunroom', placed: ['decor-lights'], secretUnlocked: [] };
+              if (!Array.isArray(state.room.secretUnlocked)) state.room.secretUnlocked = [];
               saveState();
               renderAll();
               showToast('Backup restored!');
@@ -4295,7 +4569,7 @@
         docClone.querySelector('#audio-popover')?.classList.add('hidden');
         docClone.querySelector('#unwrap-overlay')?.classList.add('hidden');
         docClone.querySelector('#unwrap-overlay')?.classList.remove('is-unwrapping');
-        ['modal-letter', 'modal-pass', 'modal-reset', 'modal-gacha', 'modal-omikuji'].forEach(id => {
+        ['modal-letter', 'modal-pass', 'modal-reset', 'modal-gacha'].forEach(id => {
           docClone.querySelector('#' + id)?.classList.add('hidden');
         });
         const bakedScript = document.createElement('script');
@@ -4370,7 +4644,7 @@
         }
       });
 
-      // Full-Screen Bow Unwrapping Ceremony
+      // Full-Screen Bow Unwrapping Ceremony — Music starts immediately on tap!
       const unwrapOverlay = document.getElementById('unwrap-overlay');
       let unwrapAnimating = false;
 
@@ -4384,9 +4658,10 @@
         if (unwrapAnimating) return;
         unwrapAnimating = true;
         try { localStorage.setItem(UNWRAP_KEY, '1'); } catch (e) {}
-        playChime('fanfare');
+        playChime('unwrap');
+        if (!bgmPlaying) startBgm();
         unwrapOverlay.classList.add('is-unwrapping');
-        setTimeout(() => { fireConfetti('mega'); }, 360);
+        setTimeout(() => { fireConfetti('mega'); }, 340);
         setTimeout(() => {
           unwrapOverlay.classList.add('hidden');
           unwrapOverlay.classList.remove('is-unwrapping');
@@ -4410,7 +4685,7 @@
           document.getElementById(id).classList.add('hidden');
           return;
         }
-        ['modal-letter', 'modal-pass', 'modal-reset', 'modal-gacha', 'modal-omikuji'].forEach(id => {
+        ['modal-letter', 'modal-pass', 'modal-reset', 'modal-gacha'].forEach(id => {
           if (e.target.id === id) {
             if (id === 'modal-gacha') clearGachaTimers();
             document.getElementById(id).classList.add('hidden');
@@ -4421,7 +4696,7 @@
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           clearGachaTimers();
-          ['modal-letter', 'modal-pass', 'modal-reset', 'modal-gacha', 'modal-omikuji'].forEach(id => {
+          ['modal-letter', 'modal-pass', 'modal-reset', 'modal-gacha'].forEach(id => {
             document.getElementById(id).classList.add('hidden');
           });
         }
