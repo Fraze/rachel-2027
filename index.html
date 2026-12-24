@@ -1,0 +1,4313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rachel's 2027 Sanctuary</title>
+  <meta name="description" content="A private 2027 pass vault crafted for Rachel — sewing days, Bellevue spa trips, Seattle manga runs, and nights off from the kitchen." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23291E35'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23D15276'/%3E%3Cpath d='M32 16l4.2 10.6L47 30.8l-10.8 4.2L32 46l-4.2-11L17 30.8l10.8-4.2z' fill='%23F6CA74'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-base: #FAF4EB;
+      --bg-card: #FFFDF8;
+      --bg-soft: #F3E9DC;
+      --bg-elevated: #FFFFFF;
+      --bg-header: rgba(250, 244, 235, 0.88);
+      --bg-tint-sakura: #FCEEF2;
+      --bg-tint-mint: #EBF5F2;
+      --bg-tint-amber: #FBF3E2;
+      --bg-tint-wisteria: #F2EEFA;
+      --bg-tint-sky: #EAF4FA;
+      --border: #E6D8C7;
+      --border-strong: #D6C1AA;
+      --ink: #291E35;
+      --ink-2: #5A4D6B;
+      --ink-3: #847596;
+      --sakura: #D15276;
+      --sakura-deep: #B03A5D;
+      --gold: #BC8025;
+      --gold-bright: #E2A843;
+      --teal: #2A7D72;
+      --wisteria: #6C529E;
+      --hanko: #BE4242;
+      --shadow-sm: 0 2px 8px rgba(41, 30, 53, 0.05), 0 1px 2px rgba(41, 30, 53, 0.04);
+      --shadow-md: 0 12px 30px -12px rgba(41, 30, 53, 0.14), 0 3px 10px -4px rgba(41, 30, 53, 0.06);
+      --shadow-lg: 0 24px 52px -16px rgba(41, 30, 53, 0.22), 0 6px 18px -6px rgba(41, 30, 53, 0.08);
+      --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+      --font-jp: "Shippori Mincho", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.twilight, body.twilight {
+      color-scheme: dark;
+    }
+
+    body.twilight {
+      --bg-base: #151024;
+      --bg-card: #201933;
+      --bg-soft: #292041;
+      --bg-elevated: #271F3D;
+      --bg-header: rgba(21, 16, 36, 0.86);
+      --bg-tint-sakura: #331F36;
+      --bg-tint-mint: #1A2F35;
+      --bg-tint-amber: #33291F;
+      --bg-tint-wisteria: #2B2145;
+      --bg-tint-sky: #1B2A3E;
+      --border: #362C52;
+      --border-strong: #4C3E72;
+      --ink: #F7F1E7;
+      --ink-2: #C9BEDA;
+      --ink-3: #9687AE;
+      --sakura: #ED7D9C;
+      --sakura-deep: #F5A3B9;
+      --gold: #E8B150;
+      --gold-bright: #F6CA74;
+      --teal: #5CC2B3;
+      --wisteria: #B39CEB;
+      --hanko: #E36B6B;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.26);
+      --shadow-md: 0 14px 34px -10px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 28px 60px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 65% 45% at 10% 0%, rgba(235, 177, 194, 0.28), transparent 60%),
+        radial-gradient(ellipse 60% 45% at 92% 6%, rgba(242, 206, 144, 0.26), transparent 58%),
+        radial-gradient(ellipse 55% 40% at 80% 90%, rgba(176, 152, 224, 0.18), transparent 62%),
+        radial-gradient(ellipse 50% 40% at 15% 88%, rgba(145, 208, 198, 0.16), transparent 60%);
+      background-attachment: fixed;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    body.twilight {
+      background-image:
+        radial-gradient(ellipse 60% 45% at 12% 0%, rgba(124, 82, 185, 0.26), transparent 62%),
+        radial-gradient(ellipse 55% 45% at 88% 8%, rgba(232, 177, 80, 0.14), transparent 58%),
+        radial-gradient(ellipse 55% 45% at 75% 92%, rgba(209, 82, 118, 0.14), transparent 60%);
+    }
+
+    /* Subtle tactile washi paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    body.twilight::before {
+      opacity: 0.045;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sakura);
+      outline-offset: 2px;
+    }
+
+    /* Ambient sakura petals & twilight lanterns/stars */
+    #ambient-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes petalDrift {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.72; }
+      88% { opacity: 0.65; }
+      100% { transform: translate3d(58px, 108vh, 0) rotate(290deg); opacity: 0; }
+    }
+
+    .sakura-petal {
+      position: fixed;
+      top: -8vh;
+      border-radius: 75% 15% 75% 15%;
+      pointer-events: none;
+      animation: petalDrift linear infinite;
+    }
+
+    @keyframes fireflyFloat {
+      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.25; }
+      50% { transform: translateY(-16px) scale(1.2); opacity: 0.85; }
+    }
+
+    .twilight-spark {
+      position: fixed;
+      border-radius: 999px;
+      background: radial-gradient(circle, #F9DC96 0%, rgba(248, 200, 108, 0.25) 60%, transparent 100%);
+      pointer-events: none;
+      animation: fireflyFloat ease-in-out infinite;
+      display: none;
+    }
+
+    body.twilight .twilight-spark {
+      display: block;
+    }
+
+    body.twilight .sakura-petal {
+      opacity: 0.35;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Editorial Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    .header-inner {
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .brand-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 2px 8px rgba(188, 128, 37, 0.24);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.15;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin: 1px 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Segmented Nav */
+    .main-nav {
+      display: flex;
+      align-items: center;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+    }
+
+    .nav-btn.active {
+      background: var(--bg-card);
+      color: var(--sakura-deep);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--sakura);
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 800;
+    }
+
+    .nav-badge.hidden { display: none; }
+
+    /* Icon Utility Buttons */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s var(--ease-spring), border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.active-pill {
+      background: var(--bg-tint-sakura);
+      border-color: var(--sakura);
+      color: var(--sakura-deep);
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Audio Mini Popover */
+    .audio-wrap {
+      position: relative;
+    }
+
+    .audio-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 268px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      z-index: 45;
+    }
+
+    .audio-popover.hidden { display: none; }
+
+    .audio-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .audio-pop-title {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-align: left;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .track-item:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .track-item.is-playing {
+      background: var(--bg-tint-sakura);
+      border-color: var(--sakura);
+      color: var(--sakura-deep);
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    /* Main Stage */
+    main {
+      position: relative;
+      z-index: 2;
+      padding: 24px 0 96px;
+    }
+
+    .view-section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .view-section.hidden {
+      display: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in {
+      animation: fadeUp 0.35s var(--ease-out) forwards;
+    }
+
+    /* Hero Spread (Storybook Magazine Split) */
+    .hero-spread {
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    @media (min-width: 900px) {
+      .hero-spread {
+        grid-template-columns: 5.5fr 6.5fr;
+      }
+    }
+
+    .hero-copy {
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    @media (min-width: 900px) {
+      .hero-copy {
+        padding: 32px 28px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--gold-bright);
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--sakura-deep);
+    }
+
+    .hero-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-2);
+      line-height: 1.62;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .hero-actions .btn {
+      padding: 9px 12px;
+      font-size: 0.79rem;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .hero-art-wrap {
+      position: relative;
+      min-height: 240px;
+      background: #1C152B;
+      overflow: hidden;
+    }
+
+    @media (min-width: 900px) {
+      .hero-art-wrap {
+        min-height: 360px;
+      }
+    }
+
+    .hero-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      transition: transform 0.8s var(--ease-out);
+    }
+
+    .hero-spread:hover .hero-art {
+      transform: scale(1.025);
+    }
+
+    .hero-art-caption {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .hero-float-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(25, 18, 38, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(246, 202, 116, 0.45);
+      color: #FDF7EC;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s var(--ease-spring), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-float-pill:hover {
+      background: rgba(38, 26, 58, 0.92);
+      border-color: #F6CA74;
+      transform: translateY(-2px);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: transform 0.18s var(--ease-spring), box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .btn-primary {
+      background: var(--sakura);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(209, 82, 118, 0.45);
+    }
+
+    .btn-primary:hover {
+      background: var(--sakura-deep);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -6px rgba(176, 58, 93, 0.52);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D99B38 0%, #BD7E22 100%);
+      color: #FFFDF8;
+      box-shadow: 0 6px 16px -4px rgba(188, 128, 37, 0.42);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-soft {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-soft:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink-2);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      color: var(--ink);
+      background: var(--bg-soft);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      border-radius: 11px;
+      font-size: 0.78rem;
+    }
+
+    /* Passport Summary Strip */
+    .passport-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .passport-strip {
+        grid-template-columns: 1.35fr auto;
+      }
+    }
+
+    .passport-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .passport-emblem {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .passport-emblem img {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid var(--gold-bright);
+    }
+
+    .passport-rank-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .passport-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .passport-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sakura), var(--gold-bright), var(--teal));
+      transition: width 0.55s var(--ease-out);
+    }
+
+    .stats-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(84px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-tile {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin: 0;
+    }
+
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 2px 0 0;
+      color: var(--ink);
+    }
+
+    /* Section Header */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .section-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin: 0;
+    }
+
+    /* Squad Bar */
+    .squad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .squad-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .squad-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 8px;
+      border-radius: 18px;
+      border: 1.5px solid transparent;
+      background: var(--bg-soft);
+      transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
+    }
+
+    .squad-btn:hover {
+      transform: translateY(-4px);
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .squad-btn.selected {
+      background: var(--bg-tint-sakura);
+      border-color: var(--sakura);
+      box-shadow: 0 8px 20px -10px rgba(209, 82, 118, 0.35);
+    }
+
+    .squad-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .squad-name {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 8px;
+      line-height: 1.15;
+    }
+
+    .squad-role {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    /* Filter Row */
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 760px) {
+      .filter-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .pill-row::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-2);
+      font-size: 0.79rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: var(--bg-card);
+      border-color: var(--ink);
+    }
+
+    .status-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+
+    .field-select, .field-input, .field-textarea {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-select:focus, .field-input:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--sakura);
+      box-shadow: 0 0 0 3px rgba(209, 82, 118, 0.14);
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+    }
+
+    /* Gilded Ticket Pass Grid */
+    .pass-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 760px) {
+      .pass-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .ticket-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.26s var(--ease-spring), box-shadow 0.26s ease, border-color 0.22s ease;
+      position: relative;
+    }
+
+    .ticket-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .ticket-card.is-depleted {
+      opacity: 0.78;
+    }
+
+    .ticket-art-box {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+      background: #1C152B;
+    }
+
+    .ticket-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .ticket-card:hover .ticket-art {
+      transform: scale(1.055);
+    }
+
+    /* Subtle gold-foil sheen sweep on hover */
+    .ticket-art-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 26%, rgba(255, 246, 224, 0.34) 48%, rgba(246, 202, 116, 0.2) 54%, transparent 74%);
+      transform: translateX(-125%);
+      transition: transform 0.72s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .ticket-card:hover .ticket-art-box::after {
+      transform: translateX(125%);
+    }
+
+    .ticket-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(22, 16, 36, 0.78) 0%, rgba(22, 16, 36, 0.12) 48%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .ticket-top-row {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .tier-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    .tier-gold {
+      background: linear-gradient(135deg, rgba(226, 168, 67, 0.94), rgba(188, 128, 37, 0.94));
+      color: #FFFDF8;
+      border: 1px solid rgba(255, 244, 214, 0.5);
+    }
+
+    .tier-special {
+      background: rgba(108, 82, 158, 0.9);
+      color: #FFFDF8;
+      border: 1px solid rgba(220, 206, 255, 0.4);
+    }
+
+    .tier-anytime {
+      background: rgba(42, 125, 114, 0.9);
+      color: #FFFDF8;
+      border: 1px solid rgba(190, 240, 232, 0.4);
+    }
+
+    .uses-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(255, 253, 248, 0.94);
+      color: #291E35;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .uses-pill.depleted {
+      background: rgba(41, 30, 53, 0.8);
+      color: #E2D9EE;
+    }
+
+    .ticket-bottom-row {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(255, 253, 248, 0.92);
+      color: #291E35;
+    }
+
+    .host-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(22, 16, 36, 0.7);
+      backdrop-filter: blur(6px);
+      color: #FBF4E9;
+    }
+
+    /* Stitched Ticket Perforation Seam */
+    .ticket-seam {
+      position: relative;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+    }
+
+    .ticket-seam::before,
+    .ticket-seam::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      top: 0;
+    }
+
+    .ticket-seam::before { left: -10px; }
+    .ticket-seam::after { right: -10px; }
+
+    .ticket-stitch {
+      width: 100%;
+      margin: 0 18px;
+      border-top: 1.5px dashed var(--border-strong);
+      opacity: 0.8;
+    }
+
+    .ticket-body {
+      padding: 6px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .ticket-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.24;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .ticket-meta {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 4px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ticket-meta svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .ticket-tagline {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--ink-2);
+      line-height: 1.56;
+    }
+
+    .handled-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .handled-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .handled-check {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    .ticket-footer {
+      padding: 12px 20px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(to bottom, transparent, var(--bg-soft));
+    }
+
+    .note-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-3);
+    }
+
+    .note-hint svg {
+      width: 14px;
+      height: 14px;
+      color: var(--sakura);
+    }
+
+    /* Claimed / Passport View */
+    .claimed-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .claimed-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .claimed-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .claimed-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .status-scheduled {
+      background: var(--bg-tint-amber);
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+    }
+
+    .status-done {
+      background: var(--bg-tint-mint);
+      color: var(--teal);
+      border: 1px solid var(--border-strong);
+    }
+
+    .claimed-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Studio Layout */
+    .studio-banner {
+      background: linear-gradient(135deg, #2B1F3F 0%, #4E274A 58%, #3B3054 100%);
+      color: #FAF4EB;
+      border-radius: 26px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 820px) {
+      .studio-banner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .studio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Printable Keepsake Reveal Card */
+    .keepsake-card {
+      background: #FFFDF8;
+      color: #291E35;
+      border: 2px solid #D6B98C;
+      border-radius: 20px;
+      padding: 24px 22px;
+      text-align: center;
+      position: relative;
+      box-shadow: inset 0 0 0 6px #FAF3E6, inset 0 0 0 7px #E7D4B5;
+    }
+
+    .keepsake-card .qr-frame {
+      background: #FFFFFF;
+      border: 1.5px solid #E5D4BA;
+      border-radius: 14px;
+      padding: 8px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Floating Teddy Concierge Companion */
+    .teddy-dock {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 35;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      max-width: min(320px, calc(100vw - 32px));
+    }
+
+    .teddy-bubble {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px 18px 4px 18px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .teddy-bubble.hidden { display: none; }
+
+    .teddy-bubble-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .teddy-bubble-speaker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sakura-deep);
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes teddySquish {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.16, 0.86) translateY(3px); }
+      60% { transform: scale(0.92, 1.1) translateY(-8px); }
+      100% { transform: scale(1, 1); }
+    }
+
+    .teddy-btn {
+      position: relative;
+      flex-shrink: 0;
+      animation: gentleBob 3.6s ease-in-out infinite;
+    }
+
+    .teddy-btn.squish {
+      animation: teddySquish 0.45s var(--ease-spring) !important;
+    }
+
+    .teddy-btn img {
+      width: 62px;
+      height: 62px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2.5px solid var(--gold-bright);
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .teddy-btn:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(18, 12, 30, 0.72);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.hidden { display: none; }
+
+    .modal-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.28s var(--ease-out);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .modal-close:hover {
+      background: var(--bg-soft);
+    }
+
+    .note-box {
+      background: var(--bg-tint-amber);
+      border: 1px solid var(--border-strong);
+      border-left: 3.5px solid var(--gold-bright);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .letter-paper {
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 22px;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: var(--ink);
+      white-space: pre-line;
+      min-height: 180px;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: #231936;
+      color: #FAF4EB;
+      border: 1px solid rgba(242, 184, 87, 0.55);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.24s var(--ease-out);
+      transition: opacity 0.25s ease;
+    }
+
+    /* Christmas Morning Wax-Seal Unwrap Overlay */
+    .unwrap-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(232, 177, 80, 0.22), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(209, 82, 118, 0.18), transparent 50%),
+        #181126;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+
+    .unwrap-overlay.hidden { display: none; }
+
+    .unwrap-overlay.opening {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFDF8;
+      color: #291E35;
+      border: 2px solid #D9BE94;
+      border-radius: 26px;
+      padding: 34px 28px 28px;
+      text-align: center;
+      position: relative;
+      box-shadow:
+        inset 0 0 0 7px #FAF3E6,
+        inset 0 0 0 8px #E6D3B3,
+        0 32px 72px rgba(0, 0, 0, 0.55);
+      animation: fadeUp 0.55s var(--ease-out);
+    }
+
+    .envelope-teddy {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      object-fit: cover;
+      margin: 0 auto 16px;
+      border: 3px solid #E2A843;
+      box-shadow: 0 8px 24px rgba(188, 128, 37, 0.28);
+    }
+
+    .envelope-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #B03A5D;
+      margin: 0;
+    }
+
+    .envelope-title {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 600;
+      margin: 8px 0 10px;
+      line-height: 1.15;
+      color: #291E35;
+    }
+
+    .envelope-sub {
+      margin: 0 auto 24px;
+      font-size: 0.9rem;
+      color: #5A4D6B;
+      max-width: 320px;
+      line-height: 1.6;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 8px 22px rgba(168, 44, 58, 0.42), 0 0 0 0 rgba(190, 66, 66, 0.36); }
+      50% { box-shadow: 0 10px 26px rgba(168, 44, 58, 0.5), 0 0 0 12px rgba(190, 66, 66, 0); }
+    }
+
+    .wax-seal-btn {
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      margin: 0 auto;
+      background: radial-gradient(circle at 34% 30%, #DB5E66 0%, #B43742 58%, #85222C 100%);
+      border: 3px solid #C94A54;
+      color: #FDEFD8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      box-shadow: inset 0 2px 6px rgba(255, 224, 210, 0.38), inset 0 -4px 8px rgba(72, 12, 20, 0.45);
+      animation: sealPulse 2.4s ease-in-out infinite;
+      transition: transform 0.22s var(--ease-spring);
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.07) rotate(-3deg);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.95);
+    }
+
+    .wax-seal-monogram {
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .wax-seal-year {
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 3px;
+      opacity: 0.9;
+    }
+
+    .unwrap-hint {
+      margin: 14px 0 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #847596;
+    }
+
+    .unwrap-skip {
+      margin-top: 18px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #847596;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .unwrap-skip:hover {
+      color: #291E35;
+    }
+
+    /* 2027 Hanko Stamp Book (Goshuincho) */
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .stamp-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .stamp-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .stamp-slot {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      background: var(--bg-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .stamp-slot.is-stamped {
+      border-style: solid;
+      border-color: rgba(190, 66, 66, 0.35);
+      background: var(--bg-card);
+    }
+
+    .hanko-seal {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      border: 2px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-3);
+      font-family: var(--font-jp);
+      position: relative;
+    }
+
+    .stamp-slot.is-stamped .hanko-seal {
+      border: 2.5px solid var(--hanko);
+      color: var(--hanko);
+      background: rgba(190, 66, 66, 0.06);
+      transform: rotate(-5deg);
+      box-shadow: inset 0 0 0 2px rgba(190, 66, 66, 0.16);
+    }
+
+    .hanko-kanji {
+      font-size: 1.45rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .hanko-sub {
+      font-family: var(--font-sans);
+      font-size: 0.56rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .stamp-mini-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stamp-mini-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-3);
+    }
+
+    .stamp-mini-dot.stamped {
+      border-style: solid;
+      border-color: rgba(190, 66, 66, 0.45);
+      background: rgba(190, 66, 66, 0.09);
+      color: var(--hanko);
+    }
+
+    /* Memory Scrapbook Box on Claimed Passes */
+    .memory-box {
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .memory-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Quiet Footer */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border);
+      padding: 22px 0 36px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-3);
+    }
+
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .footer-link {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-link:hover {
+      color: var(--sakura-deep);
+    }
+
+    /* Quick Mood Picker Bar */
+    .mood-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mood-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink-3);
+      margin-right: 2px;
+    }
+
+    .mood-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-2);
+      font-size: 0.77rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s var(--ease-spring);
+    }
+
+    .mood-pill:hover {
+      border-color: var(--sakura);
+      color: var(--sakura-deep);
+      transform: translateY(-1px);
+    }
+
+    .mood-pill.active {
+      background: var(--bg-tint-sakura);
+      border-color: var(--sakura);
+      color: var(--sakura-deep);
+    }
+
+    /* Tactile Gacha Capsule Machine */
+    @keyframes capsuleTumble {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-8px, -12px) rotate(-25deg); }
+      50% { transform: translate(9px, -6px) rotate(30deg); }
+      75% { transform: translate(-5px, 6px) rotate(-18deg); }
+    }
+
+    @keyframes domeShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-6deg); }
+      40% { transform: rotate(6deg); }
+      60% { transform: rotate(-4deg); }
+      80% { transform: rotate(4deg); }
+    }
+
+    .gacha-machine {
+      width: 158px;
+      margin: 8px auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gacha-dome {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.85), rgba(250, 244, 235, 0.35) 55%, rgba(214, 193, 170, 0.28) 100%);
+      border: 3px solid var(--gold-bright);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 -10px 22px rgba(41, 30, 53, 0.12), 0 10px 26px -10px rgba(188, 128, 37, 0.35);
+    }
+
+    .gacha-dome.shaking {
+      animation: domeShake 0.45s ease-in-out infinite;
+    }
+
+    .gacha-cap {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(41, 30, 53, 0.16);
+      box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+      animation: capsuleTumble 0.55s ease-in-out infinite;
+    }
+
+    .gacha-base {
+      width: 112px;
+      height: 30px;
+      margin-top: -12px;
+      border-radius: 10px 10px 16px 16px;
+      background: linear-gradient(135deg, var(--sakura), var(--sakura-deep));
+      border: 2px solid var(--gold-bright);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFDF8;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Traditional Japanese Omikuji Paper Slip */
+    .omikuji-slip {
+      background: #FFFDF6;
+      color: #291E35;
+      border: 2px solid #C85050;
+      border-radius: 14px;
+      padding: 20px 18px;
+      position: relative;
+      box-shadow: inset 0 0 0 5px #FFFDF6, inset 0 0 0 6px rgba(200, 80, 80, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .omikuji-header {
+      border-bottom: 1.5px solid rgba(200, 80, 80, 0.32);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .omikuji-jp {
+      font-family: var(--font-jp);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #B93B3B;
+      margin: 0;
+      letter-spacing: 0.04em;
+    }
+
+    .omikuji-sub {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #847596;
+      margin: 3px 0 0;
+    }
+
+    /* Volume Range Input */
+    .vol-range {
+      width: 106px;
+      accent-color: var(--sakura);
+      cursor: pointer;
+    }
+
+    .studio-actions {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      .studio-actions {
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+    }
+
+    /* Mobile Header Refinements */
+    @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      .header-inner { gap: 6px; height: 60px; }
+      .brand { flex-shrink: 0; gap: 0; }
+      .brand-avatar { width: 36px; height: 36px; min-width: 36px; flex-shrink: 0; }
+      .brand-text { display: none; }
+      .header-controls { gap: 6px; }
+      .nav-btn { padding: 6px 9px; font-size: 0.74rem; gap: 4px; }
+      .icon-btn-label { display: none; }
+      .icon-btn { padding: 0; width: 34px; height: 34px; }
+      .hero-copy { padding: 22px 20px; }
+      .stats-trio { grid-template-columns: repeat(3, 1fr); }
+      .teddy-dock { bottom: 12px; right: 12px; }
+      .teddy-btn img { width: 52px; height: 52px; }
+      .teddy-bubble { font-size: 0.76rem; padding: 10px 12px; }
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #printable-reveal-card, #printable-reveal-card * { visibility: visible !important; }
+      #printable-reveal-card {
+        position: fixed !important;
+        inset: 0 !important;
+        margin: auto !important;
+        width: 5.5in !important;
+        height: fit-content !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- First-Visit Christmas Morning Wax-Seal Gift Reveal -->
+  <div id="unwrap-overlay" class="unwrap-overlay hidden" role="dialog" aria-modal="true" aria-label="Christmas 2026 Gift Reveal">
+    <div class="envelope-card">
+      <img src="assets/teddy-main.jpg" alt="Teddy holding a golden ticket" class="envelope-teddy" />
+      <p class="envelope-eyebrow">Christmas 2026</p>
+      <h2 id="unwrap-title" class="envelope-title">For Rachel</h2>
+      <p class="envelope-sub">
+        Teddy is holding 30 passes for your 2027 — sewing days, Yuan Spa, Seattle manga runs, and nights off from the kitchen.
+      </p>
+      <button id="btn-break-seal" type="button" class="wax-seal-btn" aria-label="Break wax seal to open your 2027 gift">
+        <span class="wax-seal-monogram">R</span>
+        <span class="wax-seal-year">2027</span>
+      </button>
+      <p class="unwrap-hint">Tap the wax seal to open</p>
+      <button id="btn-skip-unwrap" type="button" class="unwrap-skip">Skip straight to passes</button>
+    </div>
+  </div>
+
+  <!-- Ambient Layer (Gentle Sakura Petals in Daylight / Twinkling Fireflies in Twilight) -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button id="btn-brand-home" type="button" class="brand" aria-label="Go to Vault">
+        <img src="assets/teddy-main.jpg" alt="Teddy in a red and black striped hoodie holding a golden ticket" class="brand-avatar" />
+        <div class="brand-text">
+          <p id="header-title" class="brand-title">Rachel's 2027 Sanctuary</p>
+          <p class="brand-sub">Christmas 2026 · From Devin</p>
+        </div>
+      </button>
+
+      <div class="header-controls">
+        <nav class="main-nav" aria-label="Main navigation">
+          <button data-nav="vault" class="nav-btn active" type="button">Passes</button>
+          <button data-nav="claimed" class="nav-btn" type="button">
+            <span>Passport</span>
+            <span id="nav-claimed-badge" class="nav-badge hidden">0</span>
+          </button>
+          <button data-nav="studio" class="nav-btn" type="button">Studio</button>
+        </nav>
+
+        <div class="audio-wrap">
+          <button id="btn-audio-menu" type="button" class="icon-btn" aria-label="Music and sound settings" aria-expanded="false">
+            <span id="audio-btn-icon"></span>
+            <span id="audio-btn-label" class="icon-btn-label">Music</span>
+          </button>
+          <div id="audio-popover" class="audio-popover hidden" role="dialog" aria-label="Soundtrack controls">
+            <div class="audio-pop-head">
+              <p class="audio-pop-title">Background Music</p>
+              <button id="btn-bgm-play-toggle" type="button" class="btn btn-primary btn-sm">Play</button>
+            </div>
+            <div id="track-list" class="track-list"></div>
+            <div class="audio-row">
+              <label for="bgm-volume">Volume</label>
+              <input id="bgm-volume" type="range" min="0.05" max="0.65" step="0.05" value="0.28" class="vol-range" aria-label="Music volume" />
+            </div>
+            <div class="audio-row">
+              <span>Soft Sound Effects</span>
+              <button id="btn-sfx-toggle" type="button" class="btn btn-soft btn-sm">On</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-theme-toggle" type="button" class="icon-btn" title="Switch between Daylight and Twilight" aria-label="Toggle Twilight mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="container">
+    <!-- VIEW 1: VAULT -->
+    <section id="view-vault" class="view-section animate-in">
+      <!-- Storybook Hero Spread -->
+      <div class="hero-spread">
+        <div class="hero-copy">
+          <span class="hero-eyebrow">Christmas 2026 · Good All Year</span>
+          <h1 id="hero-heading" class="hero-title">For your 2027, <em>Rachel</em>.</h1>
+          <p class="hero-desc">
+            30 passes for the things that actually recharge you — real sewing hours, a trip to Yuan Spa, a Seattle anime run, and nights you don't have to step foot in the kitchen.
+          </p>
+          <div class="hero-actions">
+            <button id="btn-open-letter" type="button" class="btn btn-primary">
+              <span data-icon="mail"></span>
+              <span>Read My Note</span>
+            </button>
+            <button id="btn-surprise-pass" type="button" class="btn btn-gold">
+              <span data-icon="sparkles"></span>
+              <span>Gacha Machine</span>
+            </button>
+            <button id="btn-omikuji" type="button" class="btn btn-soft">
+              <span data-icon="scroll"></span>
+              <span>2027 Fortune</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-art-wrap">
+          <img
+            src="assets/hero-rachel-amber.jpg"
+            alt="Rachel in a lavender knit cardigan sipping herbal tea by a starry twilight window with Amber the plush tiger"
+            class="hero-art"
+          />
+          <div class="hero-art-caption">
+            <button id="btn-hero-music" type="button" class="hero-float-pill">
+              <span data-icon="music"></span>
+              <span id="hero-music-label">Play Sakura Lo-Fi</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sanctuary Passport Strip -->
+      <div class="passport-strip">
+        <div class="passport-left">
+          <div class="passport-emblem">
+            <img src="assets/teddy-main.jpg" alt="Teddy holding a golden pass" />
+          </div>
+          <div style="flex: 1; min-width: 0;">
+            <div class="passport-rank-row">
+              <p id="hud-rank-title" class="passport-title">Rachel's 2027 Passport</p>
+              <span id="hud-xp-label" class="passport-count">0 of 30 passes used</span>
+            </div>
+            <div class="progress-track">
+              <div id="hud-xp-bar" class="progress-fill" style="width: 4%"></div>
+            </div>
+            <div id="mini-stamp-row" class="stamp-mini-row"></div>
+          </div>
+        </div>
+        <div class="stats-trio">
+          <div class="stat-tile">
+            <p class="stat-label">Left</p>
+            <p id="stat-remaining" class="stat-val">30</p>
+          </div>
+          <div class="stat-tile">
+            <p class="stat-label">Booked</p>
+            <p id="stat-scheduled" class="stat-val">0</p>
+          </div>
+          <div class="stat-tile">
+            <p class="stat-label">Done</p>
+            <p id="stat-completed" class="stat-val">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stuffie Crew -->
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">The Stuffie Crew</h2>
+          <p class="section-hint">Tap anyone to see their passes</p>
+        </div>
+        <div id="squad-bar" class="squad-grid"></div>
+      </div>
+
+      <!-- Quick Mood Picker -->
+      <div id="mood-bar" class="mood-bar" aria-label="Filter by mood">
+        <span class="mood-label">Mood:</span>
+        <button type="button" data-mood="wiped" class="mood-pill">I'm wiped out</button>
+        <button type="button" data-mood="sew" class="mood-pill">I want to sew</button>
+        <button type="button" data-mood="out" class="mood-pill">Get out of the house</button>
+        <button type="button" data-mood="cozy" class="mood-pill">Cozy night in</button>
+      </div>
+
+      <!-- Category & Status Filters -->
+      <div class="filter-toolbar">
+        <div id="category-pills" class="pill-row"></div>
+        <div class="status-select-wrap">
+          <label for="status-filter">Show:</label>
+          <select id="status-filter" class="field-select">
+            <option value="all">All Passes</option>
+            <option value="available">Available Only</option>
+            <option value="used">Claimed / Used</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Pass Grid -->
+      <div id="pass-grid" class="pass-grid"></div>
+    </section>
+
+    <!-- VIEW 2: PASSPORT / CLAIMED -->
+    <section id="view-claimed" class="view-section hidden animate-in">
+      <div class="section-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <img src="assets/caterpillar-family.jpg" alt="The Caterpillar Family floating on a cloud beneath sky lanterns" style="width:60px; height:60px; border-radius:16px; object-fit:cover; border:2px solid var(--gold-bright);" />
+          <div>
+            <h2 class="section-title" style="font-size:1.35rem;">2027 Passport &amp; Stamp Book</h2>
+            <p class="section-hint">Your booked days off, collected stuffie stamps, and notes from the year.</p>
+          </div>
+        </div>
+        <button id="btn-back-to-vault" type="button" class="btn btn-primary">
+          <span data-icon="plus"></span>
+          <span>Claim Another Pass</span>
+        </button>
+      </div>
+
+      <!-- 2027 Hanko Stamp Collector Card -->
+      <div class="section-card">
+        <div class="section-head">
+          <h3 class="section-title">Stuffie Stamp Book</h3>
+          <p id="stamp-progress-hint" class="section-hint">0 of 6 stuffie stamps collected</p>
+        </div>
+        <div id="stamp-book-grid" class="stamp-grid"></div>
+      </div>
+
+      <div id="claimed-list" style="display:flex; flex-direction:column; gap:14px;"></div>
+    </section>
+
+    <!-- VIEW 3: DEVIN'S STUDIO -->
+    <section id="view-studio" class="view-section hidden animate-in">
+      <div class="studio-banner">
+        <div style="display:flex; align-items:center; gap:16px;">
+          <img src="assets/long-dog-chef.jpg" alt="Chef Long Dog lifting a golden cloche over a bento platter" style="width:68px; height:68px; border-radius:18px; object-fit:cover; border:2px solid rgba(255,253,248,0.65); flex-shrink:0;" />
+          <div>
+            <p style="margin:0; font-size:0.7rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#F6CA74;">Devin's Studio</p>
+            <h2 style="margin:3px 0 4px; font-family:var(--font-display); font-size:1.45rem; font-weight:600; color:#FFFDF8;">Customize, Notify &amp; Print</h2>
+            <p style="margin:0; font-size:0.84rem; color:#EADDF3; max-width:520px;">Edit the letter, connect instant claim notifications, print the Christmas morning QR card, or export a clean baked HTML file.</p>
+          </div>
+        </div>
+        <div class="studio-actions">
+          <button id="btn-download-html" type="button" class="btn btn-gold btn-sm">Download Baked HTML</button>
+          <button id="btn-export-json" type="button" class="btn btn-soft btn-sm">Copy Backup JSON</button>
+          <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+            <span>Import JSON</span>
+            <input id="input-import-json" type="file" accept="application/json,.json" style="display:none;" />
+          </label>
+          <button id="btn-reset-defaults" type="button" class="btn btn-outline btn-sm" style="color:#FCEEF2; border-color:rgba(255,255,255,0.35);">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <div class="section-card" style="display:flex; flex-direction:column; gap:14px;">
+          <h3 class="section-title">Letter &amp; Notifications</h3>
+          <div class="two-col">
+            <div class="field-group">
+              <label for="cfg-recipient" class="field-label">Recipient Name</label>
+              <input id="cfg-recipient" type="text" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label for="cfg-phone" class="field-label">Devin's Phone (for one-tap SMS)</label>
+              <input id="cfg-phone" type="tel" placeholder="+1 206-555-0199" class="field-input" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="cfg-email" class="field-label">Devin's Email (optional fallback)</label>
+            <input id="cfg-email" type="email" placeholder="devin@fraze.family" class="field-input" />
+          </div>
+          <div class="field-group">
+            <label for="cfg-webhook" class="field-label">Auto-Notify Webhook URL (Formspree, ntfy.sh, Discord, Zapier)</label>
+            <div style="display:flex; gap:8px;">
+              <input id="cfg-webhook" type="url" placeholder="https://ntfy.sh/your-topic or https://formspree.io/f/..." class="field-input" />
+              <button id="btn-test-webhook" type="button" class="btn btn-soft btn-sm" style="flex-shrink:0;">Test</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="cfg-letter" class="field-label">Christmas Morning Letter</label>
+            <textarea id="cfg-letter" rows="6" class="field-textarea"></textarea>
+          </div>
+          <div>
+            <button id="btn-save-settings" type="button" class="btn btn-primary">Save Settings</button>
+          </div>
+        </div>
+
+        <div class="section-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <h3 class="section-title">Printable Christmas Reveal Card</h3>
+              <button id="btn-print-card" type="button" class="btn btn-gold btn-sm">Print Card</button>
+            </div>
+            <div id="printable-reveal-card" class="keepsake-card">
+              <div style="display:flex; align-items:center; justify-content:center; gap:18px; margin-bottom:14px;">
+                <img src="assets/teddy-main.jpg" alt="Teddy holding a golden ticket" style="width:82px; height:82px; border-radius:999px; object-fit:cover; border:2.5px solid #D99B38;" />
+                <div class="qr-frame">
+                  <div id="reveal-qr-box" style="width:88px; height:88px; display:flex; align-items:center; justify-content:center;"></div>
+                  <span style="font-size:0.62rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:#9E6B20;">Scan to Open</span>
+                </div>
+              </div>
+              <p style="margin:0; font-size:0.68rem; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:#B03A5D;">Merry Christmas 2026</p>
+              <h4 id="print-card-title" style="margin:5px 0 8px; font-family:var(--font-display); font-size:1.35rem; font-weight:600; color:#291E35;">Rachel's 2027 Sanctuary</h4>
+              <p style="margin:0 auto 12px; font-size:0.8rem; color:#5A4D6B; max-width:340px; line-height:1.55;">
+                Scan to open your 2027 pass book — uninterrupted sewing days, Yuan Spa, Seattle anime runs, and nights off from the kitchen.
+              </p>
+              <div style="display:inline-block; padding:6px 14px; border-radius:999px; background:#FAF4EB; border:1px solid #DFCBB2; font-size:0.76rem; font-weight:700; color:#6C529E;">
+                <span id="print-card-url">https://rachel.fraze.family</span>
+              </div>
+              <p style="margin:8px 0 0; font-size:0.66rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#9E6B20;">30 Passes · Good All 2027</p>
+              <p style="margin:10px 0 0; font-family:var(--font-display); font-style:italic; font-size:0.9rem; color:#291E35;">Love, Devin</p>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="cfg-host-url" class="field-label">Hosted URL on Reveal Card &amp; QR</label>
+            <input id="cfg-host-url" type="text" placeholder="https://rachel.fraze.family" class="field-input" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card" style="display:flex; flex-direction:column; gap:14px;">
+        <h3 class="section-title">Add a New Pass</h3>
+        <form id="add-pass-form" class="two-col">
+          <div class="field-group">
+            <label for="new-title" class="field-label">Pass Title</label>
+            <input id="new-title" required type="text" placeholder="e.g., Boba &amp; Yarn Store Afternoon" class="field-input" />
+          </div>
+          <div class="two-col">
+            <div class="field-group">
+              <label for="new-category" class="field-label">Category</label>
+              <select id="new-category" class="field-select">
+                <option value="Rest & Quiet">Rest &amp; Quiet</option>
+                <option value="Sewing Sanctuary">Sewing Sanctuary</option>
+                <option value="Anime Nights">Anime Nights</option>
+                <option value="Kitchen Off-Duty">Kitchen Off-Duty</option>
+                <option value="Local Outings">Local Outings</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="new-uses" class="field-label">Total Uses</label>
+              <input id="new-uses" type="number" min="1" max="24" value="2" class="field-input" />
+            </div>
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label for="new-tagline" class="field-label">Short Description</label>
+            <input id="new-tagline" required type="text" placeholder="One clear sentence describing what this pass gives Rachel" class="field-input" />
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label for="new-note" class="field-label">Personal Note Inside Pass</label>
+            <textarea id="new-note" required rows="2" placeholder="A short note from Devin..." class="field-textarea"></textarea>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">Add Pass to Vault</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="section-card">
+        <h3 class="section-title" style="margin-bottom:10px;">Manage Passes</h3>
+        <div id="studio-pass-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <span>Made by Devin for Rachel · Christmas 2026</span>
+        <span>·</span>
+        <button id="btn-replay-unwrap" type="button" class="footer-link">Replay Christmas Reveal</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Teddy Companion -->
+  <div class="teddy-dock">
+    <div id="mascot-bubble" class="teddy-bubble hidden" role="status" aria-live="polite">
+      <div class="teddy-bubble-head">
+        <span id="mascot-speaker" class="teddy-bubble-speaker">Teddy</span>
+        <button id="btn-hide-bubble" type="button" aria-label="Dismiss note" style="color:var(--ink-3); font-size:0.85rem;">✕</button>
+      </div>
+      <p id="mascot-text" style="margin:0;"></p>
+    </div>
+    <button id="btn-poke-teddy" type="button" class="teddy-btn" title="Tap Teddy for a note" aria-label="Tap Teddy">
+      <img src="assets/teddy-main.jpg" alt="Teddy, Rachel's bear in a red and black striped hoodie" />
+    </button>
+  </div>
+
+  <!-- MODAL: LETTER -->
+  <div id="modal-letter" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="letter-modal-title">
+    <div class="modal-panel" style="padding:26px;">
+      <button data-close-modal="modal-letter" type="button" class="modal-close" aria-label="Close letter">✕</button>
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+        <img src="assets/teddy-main.jpg" alt="Teddy" style="width:52px; height:52px; border-radius:14px; object-fit:cover; border:2px solid var(--gold-bright);" />
+        <div>
+          <p style="margin:0; font-size:0.68rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold);">Christmas 2026</p>
+          <h2 id="letter-modal-title" style="margin:2px 0 0; font-family:var(--font-display); font-size:1.5rem; font-weight:600;">For Rachel</h2>
+        </div>
+      </div>
+      <div id="vn-letter-box" class="letter-paper" title="Tap to reveal the full letter immediately"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:18px;">
+        <button data-close-modal="modal-letter" type="button" class="btn btn-primary">Explore the Passes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PASS DETAIL & CLAIM -->
+  <div id="modal-pass" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Pass details">
+    <div class="modal-panel">
+      <button data-close-modal="modal-pass" type="button" class="modal-close" aria-label="Close pass">✕</button>
+      <div id="modal-pass-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: GACHA -->
+  <div id="modal-gacha" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Gacha machine">
+    <div class="modal-panel" style="max-width:440px; padding:26px; text-align:center;">
+      <button data-close-modal="modal-gacha" type="button" class="modal-close" aria-label="Close gacha">✕</button>
+      <div id="gacha-stage"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: OMIKUJI -->
+  <div id="modal-omikuji" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="2027 Fortune">
+    <div class="modal-panel" style="max-width:410px; padding:26px; text-align:center;">
+      <button data-close-modal="modal-omikuji" type="button" class="modal-close" aria-label="Close fortune">✕</button>
+      <img src="assets/caterpillar-family.jpg" alt="The Caterpillar Family" style="width:76px; height:76px; border-radius:999px; object-fit:cover; margin:0 auto 14px; border:2.5px solid var(--gold-bright);" />
+      <div class="omikuji-slip">
+        <div class="omikuji-header">
+          <p id="omikuji-rank" class="omikuji-jp"></p>
+          <p id="omikuji-sub" class="omikuji-sub"></p>
+        </div>
+        <p id="omikuji-text" style="margin:0; font-family:var(--font-display); font-size:0.95rem; color:#291E35; line-height:1.65;"></p>
+      </div>
+      <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <button id="btn-omikuji-open-pass" type="button" class="btn btn-primary btn-sm">Open Matching Pass</button>
+        <button id="btn-repull-omikuji" type="button" class="btn btn-gold btn-sm">Draw Another</button>
+        <button data-close-modal="modal-omikuji" type="button" class="btn btn-soft btn-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESET CONFIRM -->
+  <div id="modal-reset" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Reset confirmation">
+    <div class="modal-panel" style="max-width:400px; padding:24px;">
+      <h3 class="section-title" style="margin-bottom:8px;">Reset to Default Passes?</h3>
+      <p style="margin:0 0 18px; font-size:0.86rem; color:var(--ink-2);">This restores the 10 original passes and clears any saved claims in this browser.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button data-close-modal="modal-reset" type="button" class="btn btn-soft btn-sm">Cancel</button>
+        <button id="btn-confirm-reset" type="button" class="btn btn-primary btn-sm">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-container" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'rachel_2027_anime_concierge_v4';
+      const THEME_KEY = 'rachel_2027_theme_mode';
+
+      const ICONS = {
+        mail: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+        sparkles: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>',
+        scroll: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg>',
+        music: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+        moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+        sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+        plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+        arrowRight: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+        clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        copy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+        check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+        trash: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>'
+      };
+
+      const ART = {
+        hero: 'assets/hero-rachel-amber.jpg',
+        teddy: 'assets/teddy-main.jpg',
+        spa: 'assets/oxy-onsen-spa.jpg',
+        sewing: 'assets/teddy-sewing.jpg',
+        anime: 'assets/squid-anime-night.jpg',
+        chef: 'assets/long-dog-chef.jpg',
+        tea: 'assets/amber-herbal-tea.jpg',
+        caterpillars: 'assets/caterpillar-family.jpg'
+      };
+
+      const SQUAD = [
+        { id: 'teddy', name: 'Teddy', role: 'Head · Sewing', category: 'All', art: ART.teddy, quote: "All 30 passes are yours. Whenever you want to leave the sewing machine out for four hours straight, just say the word." },
+        { id: 'oxy', name: 'Oxy', role: 'Spa & Rest', category: 'Rest & Quiet', art: ART.spa, quote: "Hot pool, cedar sauna, cold rinse, repeat. Nobody is calling you to ask where the snacks are." },
+        { id: 'amber', name: 'Amber', role: 'Herbal Tea', category: 'Rest & Quiet', art: ART.tea, quote: "Turn your alarm off. Sleep as late as you want—I'll make sure there's hot chamomile waiting when you come down." },
+        { id: 'squid', name: 'Squid', role: 'Anime Nights', category: 'Anime Nights', art: ART.anime, quote: "Three real anime pitches, hot ramen, zero scrolling through menus for twenty minutes. That's my promise." },
+        { id: 'longdog', name: 'Long Dog', role: 'No Cooking', category: 'Kitchen Off-Duty', art: ART.chef, quote: "You are banned from the kitchen tonight. Go sit down—Devin and I are handling dinner and every single dish." },
+        { id: 'caterpillars', name: 'Caterpillars', role: 'Outings', category: 'Local Outings', art: ART.caterpillars, quote: "Kinokuniya, Uwajimaya, or a wildcard call of your own. Pick a day and we'll make it happen." }
+      ];
+
+      const CATEGORY_META = {
+        'Rest & Quiet': { art: ART.tea, host: 'Oxy & Amber' },
+        'Sewing Sanctuary': { art: ART.sewing, host: 'Teddy' },
+        'Anime Nights': { art: ART.anime, host: 'Squid' },
+        'Kitchen Off-Duty': { art: ART.chef, host: 'Long Dog' },
+        'Local Outings': { art: ART.caterpillars, host: 'Caterpillar Family' }
+      };
+
+      const TEDDY_NOTES = [
+        "Emergency Dinner Takeover only needs 30 minutes' notice. Don't save it for a special occasion—use it on a rough Tuesday.",
+        "Four hours at the sewing table means you don't have to pack up your pattern right when you get into it.",
+        "Not sure which one to pick? Spin the Gacha and let me choose.",
+        "Oxy keeps asking when you're booking Yuan Spa. Don't let winter pass without using it.",
+        "Amber wants to remind you that Sunday Sleep-Ins work on Saturdays too if you need one."
+      ];
+
+      const FORTUNES = [
+        { rank: '大吉 · Dai-kichi', sub: 'Great Luck', passId: 'sewing-sanctuary-4hr', text: 'An afternoon opens up where the table is already clear, the herbal tea is hot, and nobody interrupts you mid-seam.' },
+        { rank: '中吉 · Chū-kichi', sub: 'Good Luck', passId: 'curated-anime-night', text: 'A weeknight turns into ramen, three solid anime picks ready to go, and zero dishes waiting in the sink.' },
+        { rank: '吉 · Kichi', sub: 'Quiet Blessing', passId: 'yuan-spa-escape', text: 'Lucky items this week: sharp shears, a hot cedar sauna, and a morning with no alarm set.' },
+        { rank: '小吉 · Shō-kichi', sub: 'Small Joy', passId: 'kinokuniya-uwajimaya', text: 'A slow loop through Kinokuniya and Uwajimaya ends with an art book you actually wanted and a bag of good snacks.' },
+        { rank: '大吉 · Teddy-kichi', sub: 'House Rule', passId: 'emergency-dinner-takeover', text: 'Teddy and Long Dog have voted unanimously: you are off dinner duty tonight. No justification required.' },
+        { rank: '中吉 · Amber-kichi', sub: 'Cozy Omen', passId: 'sunday-sleep-in', text: 'Rain on the window, extra blankets, and an extra two hours of sleep before anyone asks you for anything.' }
+      ];
+
+      const DEFAULT_STATE = {
+        settings: {
+          recipient: 'Rachel',
+          notifyEmail: '',
+          notifyPhone: '',
+          webhookUrl: '',
+          hostUrl: 'https://rachel.fraze.family',
+          letter:
+            "Merry Christmas, Rachel.\n\nThis year was a big one. Moving, toddler life, and everything it takes to keep a house running—and you still somehow end up cooking dinner almost every night even when you're already beat. Instead of grabbing something off a shelf, I wanted to build you something you can actually lean on all through 2027.\n\nEvery pass in here is real. Childcare is already covered, there's no planning on your end, and you don't have to feel guilty using any of them. Leave the sewing machine out for four hours straight, disappear to Yuan Spa for half a day, take your time at Kinokuniya and Uwajimaya, or hit the emergency dinner button on a random Wednesday at 5:15.\n\nI love you. Please use every single one of these.\n\n— Devin"
+        },
+        passes: [
+          {
+            id: 'yuan-spa-escape',
+            title: 'Bellevue Spa & Hydrotherapy Escape',
+            category: 'Rest & Quiet',
+            rarity: 'UR',
+            artKey: 'spa',
+            host: 'Oxy',
+            hostId: 'oxy',
+            duration: 'Half-Day Solo',
+            location: 'Yuan Spa · Bellevue, WA',
+            totalUses: 1,
+            remainingUses: 1,
+            defaultTiming: 'Afternoon',
+            tagline: 'Hot and cool hydrotherapy pools, dry cedar sauna, eucalyptus steam room with salt bar, tea lounge, and a full massage.',
+            handled: ['Childcare covered', 'Zero rushing back', 'Dinner waiting at home'],
+            localTip: 'Yuan Spa Bellevue (1032 106th Ave NE) includes robes, slippers, Chinese tea in the quiet lounge, and the full hydrotherapy circuit.',
+            quickPicks: ['60-min massage + hydrotherapy', '90-min massage + hydrotherapy', 'Hydrotherapy + ASMR Tranquility'],
+            note: "You spend almost all week taking care of everyone else. Take a full half-day where nobody needs a single thing from you—soak, sit in the cedar sauna, drink tea in the lounge, and don't look at the clock."
+          },
+          {
+            id: 'kinokuniya-uwajimaya',
+            title: 'Kinokuniya & Uwajimaya Anime Date',
+            category: 'Local Outings',
+            rarity: 'UR',
+            artKey: 'anime',
+            host: 'Squid',
+            hostId: 'squid',
+            duration: 'Afternoon + Dinner',
+            location: '525 S Weller St · Seattle ID',
+            totalUses: 1,
+            remainingUses: 1,
+            defaultTiming: 'Afternoon',
+            tagline: 'Unhurried browsing through manga, art books, and Ghibli goods at Kinokuniya, followed by snacks and dinner at Uwajimaya.',
+            handled: ['Childcare pre-arranged', 'Driving & parking handled', 'Bookstore & snack budget'],
+            localTip: 'Kinokuniya is right inside Uwajimaya Village in the International District—plenty of time for stationery, manga, art books, and the food court or dinner nearby.',
+            quickPicks: ['Art books + Uwajimaya snacks', 'Manga hunt + ramen dinner', 'Stationery & Ghibli browsing'],
+            note: "No watching the clock and no rushing past the art book shelves because we have to get home. Pick out whatever catches your eye, raid the snack aisles at Uwajimaya, and we'll grab dinner after."
+          },
+          {
+            id: 'eastside-fabric-run',
+            title: 'Local Fabric & Notions Run',
+            category: 'Sewing Sanctuary',
+            rarity: 'UR',
+            artKey: 'sewing',
+            host: 'Teddy',
+            hostId: 'teddy',
+            duration: '3–4 Hours',
+            location: 'Pacific Fabrics (SODO), Quality Sewing (Bellevue), or Wyldwood (Renton)',
+            totalUses: 1,
+            remainingUses: 1,
+            defaultTiming: 'Afternoon',
+            tagline: 'A dedicated afternoon to visit Seattle or Eastside fabric shops and pick out yardage, patterns, and notions for your next project.',
+            handled: ['Childcare covered', 'Herbal tea or boba stop', 'No clock-watching'],
+            localTip: 'Heads up: Pacific Fabrics (SODO) is open Tue–Sat 10–5; Wyldwood Creative (Renton) is closed Tuesdays and great for modern garment fabrics & indie patterns.',
+            quickPicks: ['Pacific Fabrics (SODO)', 'Wyldwood Creative (Renton)', 'Quality Sewing (Bellevue)', 'Hit two shops + boba'],
+            note: "Pick whichever shop matches what you want to sew next—apparel yardage in SODO, indie garment fabrics at Wyldwood in Renton, or Quality Sewing in Bellevue. Take your time actually feeling the bolts."
+          },
+          {
+            id: 'sewing-sanctuary-4hr',
+            title: '4-Hour Uninterrupted Sewing Block',
+            category: 'Sewing Sanctuary',
+            rarity: 'SSR',
+            artKey: 'sewing',
+            host: 'Teddy',
+            hostId: 'teddy',
+            duration: '4 Hours · At Home',
+            location: 'Cleared Workspace at Home',
+            totalUses: 4,
+            remainingUses: 4,
+            defaultTiming: 'Afternoon',
+            tagline: 'Four straight, quiet hours to cut, pin, and sew without a single interruption while I take our daughter out.',
+            handled: ['Table cleared beforehand', 'Hot herbal tea brought in', 'Childcare & dinner by me'],
+            localTip: 'Tell me what herbal tea you want before we head out and I will leave a mug by the machine.',
+            quickPicks: ['Chamomile tea + quiet house', 'Peppermint tea + snacks', 'Leave dinner for after'],
+            note: "The worst part of trying to sew with a toddler is spending twenty minutes laying out a pattern only to have to pack it all back up. Claim this whenever a project is calling you—the whole house is yours."
+          },
+          {
+            id: 'emergency-dinner-takeover',
+            title: 'Emergency Dinner Takeover + Kitchen Reset',
+            category: 'Kitchen Off-Duty',
+            rarity: 'SR',
+            artKey: 'chef',
+            host: 'Long Dog',
+            hostId: 'longdog',
+            duration: 'Full Evening',
+            location: 'Kitchen Strictly Off-Limits',
+            totalUses: 6,
+            remainingUses: 6,
+            defaultTiming: 'Tonight',
+            tagline: 'Good with 30 minutes notice. I cook or pick up dinner, load the dishwasher, and wipe down every counter.',
+            handled: ['Dinner planned & handled', 'Full dish & counter reset', 'You stay out of the kitchen'],
+            localTip: 'Works same-day. Even at 5:15 PM on a Wednesday when nobody wants to think about what to eat.',
+            quickPicks: ['Takeout — Devin picks', 'Thai or ramen pickup', 'Devin cooks + cleans everything'],
+            note: "You cook almost every night even when you're completely cooked yourself. Hit this button anytime—zero guilt, zero dishes, go watch an episode or put your feet up."
+          },
+          {
+            id: 'curated-anime-night',
+            title: 'Curated Anime Premiere Night',
+            category: 'Anime Nights',
+            rarity: 'SSR',
+            artKey: 'anime',
+            host: 'Squid',
+            hostId: 'squid',
+            duration: 'Evening Date In',
+            location: 'Living Room',
+            totalUses: 4,
+            remainingUses: 4,
+            defaultTiming: 'Evening',
+            tagline: 'I come ready with three real anime film or series pitches matched to your mood, paired with ramen, boba, or Japanese snacks.',
+            handled: ['3 curated anime pitches', 'Ramen or snack spread', 'Bedtime & cleanup by me'],
+            localTip: 'Tell me the vibe you want (cozy slice-of-life, Ghibli rewatch, fantasy, mystery) and I will queue up three options ahead of time.',
+            quickPicks: ['Cozy slice-of-life + ramen', 'Ghibli movie + Japanese snacks', 'New seasonal anime + boba'],
+            note: "Spending twenty minutes scrolling streaming menus when we're already tired is the worst. Claim this and I'll show up with three actual pitches, hot food, and bedtime already handled."
+          },
+          {
+            id: 'sunday-sleep-in',
+            title: 'Sunday Morning Sleep-In & Herbal Tea',
+            category: 'Rest & Quiet',
+            rarity: 'SR',
+            artKey: 'tea',
+            host: 'Amber',
+            hostId: 'amber',
+            duration: 'Full Morning',
+            location: 'Home · No Alarms',
+            totalUses: 6,
+            remainingUses: 6,
+            defaultTiming: 'Morning',
+            tagline: 'Sleep as late as you want. I take the whole morning routine and keep the house quiet until you decide to come down.',
+            handled: ['Full toddler morning', 'Quiet house', 'Herbal tea & breakfast ready'],
+            localTip: 'Works on Saturdays too—just tell me the night before so you can turn off your alarm completely.',
+            quickPicks: ['Chamomile + toast/pastry', 'Mint tea + hot breakfast', 'Just let me sleep past 10'],
+            note: "No alarms, no hurrying downstairs. Stay under the blanket, read, scroll, or just sleep until you're actually ready to be up."
+          },
+          {
+            id: 'project-finish-sprint',
+            title: 'Weekend "Project Finish Line" Sprint',
+            category: 'Sewing Sanctuary',
+            rarity: 'SSR',
+            artKey: 'sewing',
+            host: 'Teddy',
+            hostId: 'teddy',
+            duration: '6 Hours · Weekend',
+            location: 'Home Studio Day',
+            totalUses: 2,
+            remainingUses: 2,
+            defaultTiming: 'Morning',
+            tagline: 'A six-hour Saturday or Sunday stretch to take a bigger sewing project from cut pieces all the way to finished.',
+            handled: ['Lunch & herbal tea delivered', 'Full-day childcare', 'Zero house chores'],
+            localTip: 'Great for garments, lined bags, or quilts that need real uninterrupted momentum.',
+            quickPicks: ['Saturday 10–4 sprint', 'Sunday 10–4 sprint', 'Lunch + hot herbal tea drops'],
+            note: "Some projects just can't be finished in thirty-minute scraps. Six straight hours to get in the zone, leave pins everywhere, and actually cross the finish line."
+          },
+          {
+            id: 'rainy-day-solo-cafe',
+            title: 'Rainy-Day Tea House & Quiet Block',
+            category: 'Rest & Quiet',
+            rarity: 'SR',
+            artKey: 'tea',
+            host: 'Amber',
+            hostId: 'amber',
+            duration: '3 Hours Solo',
+            location: 'Eastside Tea Spot or Home Armchair',
+            totalUses: 3,
+            remainingUses: 3,
+            defaultTiming: 'Afternoon',
+            tagline: 'Three solo hours with hot herbal tea, headphones, a book, an anime episode, or complete silence.',
+            handled: ['Childcare handled', 'No errands attached', 'Herbal tea & pastry tab on me'],
+            localTip: 'Good nearby tea options: Herban Wellness in Kirkland (65+ loose herbal blends), Timeless Tea in Bellevue, or kicking us out so you get the living room to yourself.',
+            quickPicks: ['Herban Wellness (Kirkland)', 'Timeless Tea (Bellevue)', 'Empty house + armchair'],
+            note: "Sometimes the best reset is sitting somewhere warm while it rains outside with herbal tea and zero obligations for three hours."
+          },
+          {
+            id: 'wildcard-pass',
+            title: 'The Wildcard "You Call It" Pass',
+            category: 'Local Outings',
+            rarity: 'UR',
+            artKey: 'caterpillars',
+            host: 'Caterpillar Family',
+            hostId: 'caterpillars',
+            duration: 'Flexible',
+            location: 'Anywhere You Pick',
+            totalUses: 2,
+            remainingUses: 2,
+            defaultTiming: 'Anytime / Devin Picks',
+            tagline: 'Whatever sounds best in the moment—a spontaneous dinner out, a second spa trip, a sewing class, or a full reset day.',
+            handled: ['You call it, I book it', 'Childcare & logistics', 'Good anytime in 2027'],
+            localTip: 'Could even be a workshop at Wyldwood Creative, an extra Yuan Spa visit, or a date night wherever you want.',
+            quickPicks: ['Date night dinner out', 'Extra Yuan Spa trip', 'Sewing class at Wyldwood'],
+            note: "We can't know in December what will sound best in July. Tell me what would make your week and consider it booked."
+          }
+        ],
+        claims: []
+      };
+
+      const BGM_TRACKS = [
+        {
+          name: 'Sakura Lo-Fi',
+          bpm: 96,
+          chords: [
+            [349.23, 440.0, 523.25, 659.25],
+            [329.63, 392.0, 493.88, 587.33],
+            [293.66, 349.23, 440.0, 523.25],
+            [261.63, 329.63, 392.0, 493.88]
+          ],
+          melody: [659.25, 0, 783.99, 880.0, 783.99, 0, 659.25, 587.33, 523.25, 0, 587.33, 659.25, 783.99, 0, 659.25, 523.25]
+        },
+        {
+          name: 'Kawaii Gacha Pop',
+          bpm: 126,
+          chords: [
+            [261.63, 329.63, 392.0, 523.25],
+            [293.66, 369.99, 440.0, 587.33],
+            [329.63, 392.0, 493.88, 659.25],
+            [392.0, 493.88, 587.33, 783.99]
+          ],
+          melody: [523.25, 659.25, 783.99, 1046.5, 880.0, 783.99, 659.25, 783.99, 880.0, 987.77, 1046.5, 783.99, 659.25, 587.33, 659.25, 523.25]
+        },
+        {
+          name: 'Starlight Music Box',
+          bpm: 84,
+          chords: [
+            [220.0, 261.63, 329.63, 392.0],
+            [174.61, 220.0, 261.63, 329.63],
+            [261.63, 329.63, 392.0, 493.88],
+            [196.0, 246.94, 293.66, 392.0]
+          ],
+          melody: [880.0, 1046.5, 987.77, 783.99, 659.25, 783.99, 880.0, 0, 1046.5, 1174.66, 1046.5, 987.77, 783.99, 659.25, 523.25, 0]
+        }
+      ];
+
+      function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+      function migrateArtKey(key) {
+        if (key === 'mochi') return 'teddy';
+        if (key === 'sleepy') return 'tea';
+        if (key === 'kitsune') return 'caterpillars';
+        return key;
+      }
+
+      function getInitialBaseState() {
+        const bakedEl = document.getElementById('baked-config');
+        if (bakedEl && bakedEl.textContent.trim()) {
+          try {
+            const baked = JSON.parse(bakedEl.textContent);
+            if (baked && Array.isArray(baked.passes) && baked.settings) return baked;
+          } catch (e) {}
+        }
+        return clone(DEFAULT_STATE);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getInitialBaseState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.passes) || !parsed.settings) return getInitialBaseState();
+          parsed.passes.forEach(p => { if (p.artKey) p.artKey = migrateArtKey(p.artKey); });
+          return parsed;
+        } catch (e) {
+          return getInitialBaseState();
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let state = loadState();
+      let activeView = 'vault';
+      let activeCategory = 'All';
+      let activeSquadId = 'teddy';
+      let activeStatus = 'all';
+      let activeMood = null;
+      let currentOmikujiPassId = null;
+      let soundEnabled = true;
+      let bgmPlaying = false;
+      let bgmTrackIndex = 0;
+      let bgmStep = 0;
+      let bgmTimer = null;
+      let bgmVolume = 0.28;
+      let audioCtx = null;
+      let bgmBus = null;
+      let bgmMasterGain = null;
+      let teddyTapCount = 0;
+      let teddyNoteIndex = 0;
+      let typewriterTimer = null;
+      let gachaTimer = null;
+
+      const MOOD_PASSES = {
+        wiped: ['emergency-dinner-takeover', 'sunday-sleep-in', 'yuan-spa-escape', 'rainy-day-solo-cafe'],
+        sew: ['sewing-sanctuary-4hr', 'project-finish-sprint', 'eastside-fabric-run'],
+        out: ['yuan-spa-escape', 'kinokuniya-uwajimaya', 'eastside-fabric-run', 'rainy-day-solo-cafe', 'wildcard-pass'],
+        cozy: ['curated-anime-night', 'emergency-dinner-takeover', 'sewing-sanctuary-4hr', 'sunday-sleep-in']
+      };
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getPassArt(pass) {
+        const k = migrateArtKey(pass.artKey);
+        if (k && ART[k]) return ART[k];
+        const meta = CATEGORY_META[pass.category];
+        return meta ? meta.art : ART.caterpillars;
+      }
+
+      function normalizeUrl(raw) {
+        const val = String(raw || '').trim();
+        if (!val) return 'https://rachel.fraze.family';
+        return /^https?:\/\//i.test(val) ? val : 'https://' + val;
+      }
+
+      function nextWeekendDate2027() {
+        const now = new Date();
+        const base = now.getFullYear() === 2027 ? new Date(now) : new Date(2027, 0, 9);
+        const daysToSat = (6 - base.getDay() + 7) % 7 || 7;
+        base.setDate(base.getDate() + (now.getFullYear() === 2027 ? daysToSat : 0));
+        const y = base.getFullYear();
+        const m = String(base.getMonth() + 1).padStart(2, '0');
+        const d = String(base.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function ensureAudio() {
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return null;
+        if (!audioCtx) audioCtx = new Ctor();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+
+      function getBgmBus(ctx) {
+        if (bgmBus && bgmBus.context === ctx) return bgmBus;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 2400;
+
+        // Warm music-box ambient echo tail
+        const delay = ctx.createDelay(1.0);
+        delay.delayTime.value = 0.28;
+        const fb = ctx.createGain();
+        fb.gain.value = 0.24;
+        const wet = ctx.createGain();
+        wet.gain.value = 0.26;
+        const wetFilter = ctx.createBiquadFilter();
+        wetFilter.type = 'lowpass';
+        wetFilter.frequency.value = 1600;
+
+        const master = ctx.createGain();
+        master.gain.value = bgmVolume;
+
+        filter.connect(master);
+        filter.connect(delay);
+        delay.connect(wetFilter);
+        wetFilter.connect(fb);
+        fb.connect(delay);
+        wetFilter.connect(wet);
+        wet.connect(master);
+        master.connect(ctx.destination);
+
+        bgmBus = filter;
+        bgmMasterGain = master;
+        return bgmBus;
+      }
+
+      function playChime(type) {
+        if (!soundEnabled) return;
+        try {
+          const ctx = ensureAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes =
+            type === 'fanfare' ? [523.25, 659.25, 783.99, 1046.5] :
+            type === 'gacha' ? [440, 523.25, 659.25, 783.99] :
+            type === 'pop' ? [587.33, 880] :
+            [523.25, 659.25];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            const t = now + i * 0.06;
+            osc.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.0008, t);
+            g.gain.linearRampToValueAtTime(0.055, t + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0008, t + 0.28);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.3);
+          });
+        } catch (e) {}
+      }
+
+      function updateAudioUI() {
+        const track = BGM_TRACKS[bgmTrackIndex];
+        const menuBtn = document.getElementById('btn-audio-menu');
+        const label = document.getElementById('audio-btn-label');
+        const playBtn = document.getElementById('btn-bgm-play-toggle');
+        const heroLabel = document.getElementById('hero-music-label');
+        const sfxBtn = document.getElementById('btn-sfx-toggle');
+
+        if (menuBtn) menuBtn.classList.toggle('active-pill', bgmPlaying);
+        if (label) label.textContent = bgmPlaying ? track.name : 'Music';
+        if (playBtn) playBtn.textContent = bgmPlaying ? 'Pause' : 'Play';
+        if (heroLabel) heroLabel.textContent = bgmPlaying ? 'Playing: ' + track.name : 'Play ' + track.name;
+        if (sfxBtn) sfxBtn.textContent = soundEnabled ? 'On' : 'Muted';
+
+        const list = document.getElementById('track-list');
+        if (list) {
+          list.innerHTML = BGM_TRACKS.map((t, idx) => `
+            <button type="button" data-track-idx="${idx}" class="track-item ${bgmPlaying && idx === bgmTrackIndex ? 'is-playing' : ''}">
+              <span>${escapeHtml(t.name)}</span>
+              <span>${bgmPlaying && idx === bgmTrackIndex ? 'Playing' : 'Play'}</span>
+            </button>
+          `).join('');
+        }
+      }
+
+      function stopBgm() {
+        if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+        bgmPlaying = false;
+        updateAudioUI();
+      }
+
+      function startBgm() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+        bgmPlaying = true;
+        bgmStep = 0;
+        updateAudioUI();
+
+        const bus = getBgmBus(ctx);
+        const track = BGM_TRACKS[bgmTrackIndex];
+        const stepMs = Math.round((60 / track.bpm / 2) * 1000);
+        const barSec = (stepMs * 4) / 1000;
+
+        const tick = () => {
+          if (!bgmPlaying || !audioCtx) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const bar = Math.floor(bgmStep / 4) % track.chords.length;
+          const beat = bgmStep % 4;
+          const chord = track.chords[bar];
+
+          // Soft felt-piano bass root
+          if (beat === 0 || beat === 2) {
+            const bass = audioCtx.createOscillator();
+            const bg = audioCtx.createGain();
+            bass.type = 'sine';
+            bass.frequency.setValueAtTime(chord[0] / 2, now);
+            bg.gain.setValueAtTime(0.001, now);
+            bg.gain.linearRampToValueAtTime(0.18, now + 0.04);
+            bg.gain.exponentialRampToValueAtTime(0.001, now + barSec * 0.56);
+            bass.connect(bg); bg.connect(bus);
+            bass.start(now); bass.stop(now + barSec * 0.6);
+          }
+
+          // Warm chord pad
+          if (beat === 0) {
+            chord.forEach((freq, idx) => {
+              const osc = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              osc.type = 'triangle';
+              const t = now + idx * 0.025;
+              osc.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.001, t);
+              g.gain.linearRampToValueAtTime(0.068, t + 0.09);
+              g.gain.exponentialRampToValueAtTime(0.001, t + barSec * 0.96);
+              osc.connect(g); g.connect(bus);
+              osc.start(t); osc.stop(t + barSec);
+            });
+          }
+
+          // Celesta melody + subtle octave music-box shimmer
+          const mel = track.melody[bgmStep % track.melody.length];
+          if (mel > 0) {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(mel, now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.15, now + 0.018);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+            osc.connect(g); g.connect(bus);
+            osc.start(now); osc.stop(now + 0.55);
+
+            const over = audioCtx.createOscillator();
+            const og = audioCtx.createGain();
+            over.type = 'sine';
+            over.frequency.setValueAtTime(mel * 2, now);
+            og.gain.setValueAtTime(0.001, now);
+            og.gain.linearRampToValueAtTime(0.032, now + 0.01);
+            og.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            over.connect(og); og.connect(bus);
+            over.start(now); over.stop(now + 0.26);
+          }
+
+          bgmStep += 1;
+        };
+
+        tick();
+        bgmTimer = setInterval(tick, stepMs);
+      }
+
+      function fireConfetti(style) {
+        if (typeof window.confetti !== 'function') return;
+        const colors = ['#D15276', '#E2A843', '#6C529E', '#2A7D72', '#F5B8C8'];
+        if (style === 'mega') {
+          window.confetti({ particleCount: 70, spread: 70, origin: { x: 0.25, y: 0.65 }, colors });
+          setTimeout(() => window.confetti({ particleCount: 70, spread: 70, origin: { x: 0.75, y: 0.65 }, colors }), 160);
+        } else {
+          window.confetti({ particleCount: 48, spread: 68, origin: { y: 0.58 }, colors });
+        }
+      }
+
+      function showToast(msg) {
+        const stack = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      function copyText(text, successMsg) {
+        const fallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast(successMsg || 'Copied to clipboard'); } catch (e) {}
+          ta.remove();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg || 'Copied to clipboard'), fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      let mascotTimer = null;
+
+      function setMascotMessage(speaker, text) {
+        const bubble = document.getElementById('mascot-bubble');
+        document.getElementById('mascot-speaker').textContent = speaker || 'Teddy';
+        document.getElementById('mascot-text').textContent = text;
+        bubble.classList.remove('hidden');
+        if (mascotTimer) clearTimeout(mascotTimer);
+        mascotTimer = setTimeout(() => {
+          if (!bubble.matches(':hover')) bubble.classList.add('hidden');
+        }, 6500);
+      }
+
+      function spawnAmbient() {
+        const layer = document.getElementById('ambient-layer');
+        if (!layer) return;
+        layer.innerHTML = '';
+        const petalColors = ['rgba(235, 162, 184, 0.7)', 'rgba(246, 200, 212, 0.65)', 'rgba(232, 189, 120, 0.55)'];
+        for (let i = 0; i < 14; i++) {
+          const p = document.createElement('span');
+          p.className = 'sakura-petal';
+          const size = 9 + (i % 4) * 3;
+          p.style.width = size + 'px';
+          p.style.height = Math.round(size * 0.7) + 'px';
+          p.style.left = (i * 7.2 + (i % 3) * 2) + '%';
+          p.style.background = petalColors[i % petalColors.length];
+          p.style.animationDuration = (13 + (i % 5) * 2.5) + 's';
+          p.style.animationDelay = (-i * 1.4) + 's';
+          layer.appendChild(p);
+        }
+        const sparks = [[8, 16], [92, 20], [15, 58], [86, 52], [24, 82], [78, 86], [52, 12], [68, 34]];
+        sparks.forEach((pos, idx) => {
+          const s = document.createElement('span');
+          s.className = 'twilight-spark';
+          const sz = 6 + (idx % 3) * 4;
+          s.style.width = sz + 'px';
+          s.style.height = sz + 'px';
+          s.style.left = pos[0] + '%';
+          s.style.top = pos[1] + '%';
+          s.style.animationDuration = (3.4 + (idx % 4) * 1.1) + 's';
+          s.style.animationDelay = (idx * 0.5) + 's';
+          layer.appendChild(s);
+        });
+      }
+
+      function hydrateStaticIcons() {
+        document.querySelectorAll('[data-icon]').forEach(el => {
+          const name = el.dataset.icon;
+          if (ICONS[name]) el.innerHTML = ICONS[name];
+        });
+        document.getElementById('audio-btn-icon').innerHTML = ICONS.music;
+        updateThemeIcon();
+      }
+
+      function updateThemeIcon() {
+        const isDark = document.body.classList.contains('twilight');
+        const el = document.getElementById('theme-icon');
+        if (el) el.innerHTML = isDark ? ICONS.sun : ICONS.moon;
+      }
+
+      function renderRevealQR() {
+        const box = document.getElementById('reveal-qr-box');
+        if (!box) return;
+        const url = normalizeUrl(state.settings.hostUrl);
+        box.innerHTML = '';
+        if (typeof window.QRCode === 'function') {
+          try {
+            new window.QRCode(box, {
+              text: url,
+              width: 88,
+              height: 88,
+              colorDark: '#291E35',
+              colorLight: '#FFFFFF',
+              correctLevel: window.QRCode.CorrectLevel.M
+            });
+            return;
+          } catch (e) {}
+        }
+        box.innerHTML = '<span style="font-size:0.65rem; font-weight:700; color:#847596;">QR Ready</span>';
+      }
+
+      function formatClaimMessage(claim) {
+        return [
+          `Pass claimed: ${claim.passTitle}`,
+          `Date: ${claim.date || 'Flexible'} (${claim.timing})`,
+          claim.preference ? `Note: ${claim.preference}` : null,
+          `— Sent from ${state.settings.recipient || 'Rachel'}'s 2027 Sanctuary`
+        ].filter(Boolean).join('\n');
+      }
+
+      async function sendAutomaticNotification(claim, isTest) {
+        const rawUrl = String(state.settings.webhookUrl || '').trim();
+        if (!rawUrl || !/^https:\/\//i.test(rawUrl)) {
+          return { ok: false, skipped: true };
+        }
+        const messageText = isTest
+          ? `Test alert from ${state.settings.recipient || 'Rachel'}'s 2027 Sanctuary.`
+          : formatClaimMessage(claim);
+
+        try {
+          let resp;
+          if (rawUrl.toLowerCase().includes('ntfy.sh/')) {
+            resp = await fetch(rawUrl, {
+              method: 'POST',
+              headers: { 'Title': isTest ? '2027 Sanctuary Test' : ('Pass Claimed: ' + claim.passTitle) },
+              body: messageText
+            });
+          } else {
+            resp = await fetch(rawUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                event: isTest ? 'test_alert' : 'pass_claimed',
+                subject: isTest ? '2027 Sanctuary Test' : ('Pass Claimed: ' + claim.passTitle),
+                recipient: state.settings.recipient || 'Rachel',
+                passTitle: isTest ? 'Test Alert' : claim.passTitle,
+                date: isTest ? '2027-01-01' : claim.date,
+                timing: isTest ? 'Test' : claim.timing,
+                preference: isTest ? 'Test' : (claim.preference || ''),
+                message: messageText,
+                content: messageText,
+                text: messageText
+              })
+            });
+          }
+          return resp.ok ? { ok: true } : { ok: false, reason: 'HTTP ' + resp.status };
+        } catch (err) {
+          return { ok: false, reason: 'Could not reach webhook' };
+        }
+      }
+
+      function renderHeaderAndStats() {
+        const name = state.settings.recipient || 'Rachel';
+        document.getElementById('header-title').textContent = `${name}'s 2027 Sanctuary`;
+        document.getElementById('hero-heading').innerHTML = `For your 2027, <em>${escapeHtml(name)}</em>.`;
+        document.getElementById('letter-modal-title').textContent = `For ${name}`;
+        document.getElementById('print-card-title').textContent = `${name}'s 2027 Sanctuary`;
+        document.getElementById('print-card-url').textContent = normalizeUrl(state.settings.hostUrl);
+
+        const totalPossible = state.passes.reduce((s, p) => s + Math.max(1, Number(p.totalUses) || 1), 0);
+        const totalRemaining = state.passes.reduce((s, p) => s + Math.max(0, Number(p.remainingUses) || 0), 0);
+        const scheduledCount = state.claims.filter(c => c.status === 'scheduled').length;
+        const completedCount = state.claims.filter(c => c.status === 'completed').length;
+        const usedTotal = scheduledCount + completedCount;
+
+        document.getElementById('stat-remaining').textContent = String(totalRemaining);
+        document.getElementById('stat-scheduled').textContent = String(scheduledCount);
+        document.getElementById('stat-completed').textContent = String(completedCount);
+        document.getElementById('hud-rank-title').textContent = `${name}'s 2027 Passport`;
+        document.getElementById('hud-xp-label').textContent = `${usedTotal} of ${totalPossible} passes used`;
+        const pct = totalPossible > 0 ? Math.max(4, Math.min(100, Math.round((usedTotal / totalPossible) * 100))) : 4;
+        document.getElementById('hud-xp-bar').style.width = pct + '%';
+
+        const badge = document.getElementById('nav-claimed-badge');
+        if (state.claims.length > 0) {
+          badge.textContent = String(state.claims.length);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.nav === activeView);
+        });
+      }
+
+      function renderSquadBar() {
+        const bar = document.getElementById('squad-bar');
+        bar.innerHTML = SQUAD.map(m => `
+          <button type="button" data-squad-id="${escapeHtml(m.id)}" data-squad-cat="${escapeHtml(m.category)}" data-squad-quote="${escapeHtml(m.quote)}" data-squad-name="${escapeHtml(m.name)}" class="squad-btn ${activeSquadId === m.id ? 'selected' : ''}">
+            <img src="${m.art}" alt="${escapeHtml(m.name)}" class="squad-img" />
+            <span class="squad-name">${escapeHtml(m.name)}</span>
+            <span class="squad-role">${escapeHtml(m.role)}</span>
+          </button>
+        `).join('');
+      }
+
+      function renderCategories() {
+        const cats = ['All', ...Object.keys(CATEGORY_META)];
+        const container = document.getElementById('category-pills');
+        container.innerHTML = cats.map(cat => {
+          const count = cat === 'All' ? state.passes.length : state.passes.filter(p => p.category === cat).length;
+          return `<button type="button" data-cat="${escapeHtml(cat)}" class="filter-pill ${activeCategory === cat ? 'active' : ''}">${escapeHtml(cat)} (${count})</button>`;
+        }).join('');
+      }
+
+      function renderMoodBar() {
+        document.querySelectorAll('[data-mood]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mood === activeMood);
+        });
+      }
+
+      function renderPassGrid() {
+        renderMoodBar();
+        const grid = document.getElementById('pass-grid');
+        const filtered = state.passes.filter(p => {
+          if (activeMood && MOOD_PASSES[activeMood]) {
+            if (!MOOD_PASSES[activeMood].includes(p.id)) return false;
+          } else if (activeCategory !== 'All' && p.category !== activeCategory) {
+            return false;
+          }
+          if (activeStatus === 'available' && p.remainingUses <= 0) return false;
+          if (activeStatus === 'used' && p.remainingUses === p.totalUses) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="section-card" style="grid-column: 1 / -1; text-align:center; padding:40px 20px;">
+              <img src="${ART.teddy}" alt="Teddy" style="width:64px; height:64px; border-radius:999px; margin:0 auto 12px; border:2px solid var(--gold-bright);" />
+              <h3 class="section-title">No passes match that filter</h3>
+              <p class="section-hint" style="margin-top:4px;">Tap Teddy above or switch back to All Passes.</p>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(p => {
+          const depleted = p.remainingUses <= 0;
+          const artSrc = getPassArt(p);
+          const tier = p.rarity === 'UR'
+            ? { cls: 'tier-gold', label: 'Gold Pass' }
+            : p.rarity === 'SSR'
+            ? { cls: 'tier-special', label: 'Special' }
+            : { cls: 'tier-anytime', label: 'Anytime' };
+          const usesLabel = p.totalUses === 1
+            ? (depleted ? 'Claimed' : '1 Special Pass')
+            : `${p.remainingUses} of ${p.totalUses} left`;
+
+          return `
+            <article class="ticket-card ${depleted ? 'is-depleted' : ''}">
+              <div>
+                <div class="ticket-art-box">
+                  <img src="${artSrc}" alt="${escapeHtml(p.title)}" class="ticket-art" />
+                  <div class="ticket-vignette"></div>
+                  <div class="ticket-top-row">
+                    <span class="tier-badge ${tier.cls}">${tier.label}</span>
+                    <span class="uses-pill ${depleted ? 'depleted' : ''}">${escapeHtml(usesLabel)}</span>
+                  </div>
+                  <div class="ticket-bottom-row">
+                    <span class="cat-chip">${escapeHtml(p.category)}</span>
+                    <span class="host-chip">Host: ${escapeHtml(p.host || 'Teddy')}</span>
+                  </div>
+                </div>
+                <div class="ticket-seam" aria-hidden="true"><div class="ticket-stitch"></div></div>
+                <div class="ticket-body">
+                  <div>
+                    <h3 class="ticket-title">${escapeHtml(p.title)}</h3>
+                    <p class="ticket-meta">${ICONS.clock}<span>${escapeHtml(p.duration)} · ${escapeHtml(p.location)}</span></p>
+                  </div>
+                  <p class="ticket-tagline">${escapeHtml(p.tagline)}</p>
+                  <div class="handled-list">
+                    ${(p.handled || []).slice(0, 3).map(h => `<span class="handled-pill"><span class="handled-check">✓</span>${escapeHtml(h)}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+              <div class="ticket-footer">
+                <span class="note-hint">${ICONS.mail}<span>Note from Devin inside</span></span>
+                <button type="button" data-open-pass="${escapeHtml(p.id)}" class="btn ${depleted ? 'btn-soft' : 'btn-primary'} btn-sm">
+                  <span>${depleted ? 'Read Note' : 'Open Pass'}</span>
+                  ${ICONS.arrowRight}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      const STAMPS = [
+        { id: 'teddy', name: 'Teddy', kanji: '縫', label: 'Sewing', art: ART.teddy },
+        { id: 'oxy', name: 'Oxy', kanji: '湯', label: 'Onsen', art: ART.spa },
+        { id: 'amber', name: 'Amber', kanji: '茶', label: 'Herbal Tea', art: ART.tea },
+        { id: 'squid', name: 'Squid', kanji: '映', label: 'Anime', art: ART.anime },
+        { id: 'longdog', name: 'Long Dog', kanji: '休', label: 'Off-Duty', art: ART.chef },
+        { id: 'caterpillars', name: 'Caterpillars', kanji: '旅', label: 'Outing', art: ART.caterpillars }
+      ];
+
+      function resolveHostId(pass) {
+        if (!pass) return 'teddy';
+        if (pass.hostId) return pass.hostId;
+        const h = String(pass.host || '').toLowerCase();
+        if (h.includes('oxy')) return 'oxy';
+        if (h.includes('amber')) return 'amber';
+        if (h.includes('squid')) return 'squid';
+        if (h.includes('long')) return 'longdog';
+        if (h.includes('caterpillar')) return 'caterpillars';
+        return 'teddy';
+      }
+
+      function renderStampBook() {
+        const counts = {};
+        state.claims.forEach(c => {
+          const pass = state.passes.find(p => p.id === c.passId);
+          const hid = resolveHostId(pass);
+          counts[hid] = (counts[hid] || 0) + 1;
+        });
+
+        const collected = STAMPS.filter(s => (counts[s.id] || 0) > 0).length;
+        const miniRow = document.getElementById('mini-stamp-row');
+        if (miniRow) {
+          miniRow.innerHTML = STAMPS.map(s => {
+            const n = counts[s.id] || 0;
+            return `<span class="stamp-mini-dot ${n > 0 ? 'stamped' : ''}" title="${escapeHtml(s.name)} stamp">${escapeHtml(s.kanji)} ${escapeHtml(s.name)}${n > 0 ? ' ×' + n : ''}</span>`;
+          }).join('');
+        }
+
+        const hint = document.getElementById('stamp-progress-hint');
+        if (hint) {
+          hint.textContent = collected === 6
+            ? 'All 6 stuffie stamps collected!'
+            : `${collected} of 6 stuffie stamps collected`;
+        }
+
+        const grid = document.getElementById('stamp-book-grid');
+        if (grid) {
+          grid.innerHTML = STAMPS.map(s => {
+            const n = counts[s.id] || 0;
+            const stamped = n > 0;
+            return `
+              <div class="stamp-slot ${stamped ? 'is-stamped' : ''}">
+                <div class="hanko-seal" aria-label="${escapeHtml(s.name)} ${stamped ? 'stamped' : 'unstamped'}">
+                  <span class="hanko-kanji">${escapeHtml(s.kanji)}</span>
+                  <span class="hanko-sub">${stamped ? ('×' + n) : '2027'}</span>
+                </div>
+                <div>
+                  <p style="margin:0; font-family:var(--font-display); font-size:0.86rem; font-weight:600; color:var(--ink);">${escapeHtml(s.name)}</p>
+                  <p style="margin:1px 0 0; font-size:0.68rem; font-weight:700; color:${stamped ? 'var(--hanko)' : 'var(--ink-3)'};">${stamped ? 'Stamped · ' + escapeHtml(s.label) : escapeHtml(s.label)}</p>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      function renderClaimedList() {
+        renderStampBook();
+        const container = document.getElementById('claimed-list');
+        if (state.claims.length === 0) {
+          container.innerHTML = `
+            <div class="section-card" style="text-align:center; padding:42px 20px;">
+              <img src="${ART.tea}" alt="Amber sleeping beside a cup of chamomile herbal tea" style="width:120px; height:84px; border-radius:16px; object-fit:cover; margin:0 auto 14px; border:1.5px solid var(--border-strong);" />
+              <h3 class="section-title">No passes claimed yet</h3>
+              <p class="section-hint" style="max-width:420px; margin:6px auto 0;">Claim any pass to book it and unlock its stuffie stamp above. You can also jot down notes after each one so this turns into a scrapbook of 2027.</p>
+            </div>`;
+          return;
+        }
+
+        const sorted = [...state.claims].sort((a, b) =>
+          a.status === b.status ? b.createdAt - a.createdAt : a.status === 'scheduled' ? -1 : 1
+        );
+
+        container.innerHTML = sorted.map(c => {
+          const isDone = c.status === 'completed';
+          const pass = state.passes.find(p => p.id === c.passId);
+          const thumb = pass ? getPassArt(pass) : ART.teddy;
+          const memVal = c.memory || '';
+          return `
+            <div class="claimed-item">
+              <div class="claimed-top">
+                <div class="claimed-main">
+                  <img src="${thumb}" alt="" class="claimed-thumb" />
+                  <div style="min-width:0;">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:5px;">
+                      <span class="status-chip ${isDone ? 'status-done' : 'status-scheduled'}">${isDone ? 'Completed' : 'Booked'}</span>
+                      <span style="font-size:0.78rem; font-weight:700; color:var(--ink-3);">${escapeHtml(c.date || 'Flexible')} · ${escapeHtml(c.timing)}</span>
+                    </div>
+                    <h3 class="ticket-title" style="font-size:1.1rem;">${escapeHtml(c.passTitle)}</h3>
+                    ${c.preference ? `<p style="margin:5px 0 0; font-size:0.84rem; color:var(--ink-2);"><strong>Request:</strong> ${escapeHtml(c.preference)}</p>` : ''}
+                  </div>
+                </div>
+                <div class="claimed-actions">
+                  <button type="button" data-ics-claim="${escapeHtml(c.id)}" class="btn btn-soft btn-sm">Add to Cal</button>
+                  <button type="button" data-copy-claim="${escapeHtml(c.id)}" class="btn btn-soft btn-sm">${ICONS.copy}<span>Copy</span></button>
+                  <button type="button" data-toggle-complete="${escapeHtml(c.id)}" class="btn ${isDone ? 'btn-outline' : 'btn-primary'} btn-sm">${ICONS.check}<span>${isDone ? 'Reopen' : 'Done'}</span></button>
+                  <button type="button" data-release-claim="${escapeHtml(c.id)}" class="btn btn-outline btn-sm" title="Return pass to Vault" aria-label="Return pass to Vault">${ICONS.trash}</button>
+                </div>
+              </div>
+              <div class="memory-box">
+                <label class="field-label" for="mem-${escapeHtml(c.id)}">2027 Memory Note</label>
+                <div class="memory-row">
+                  <input id="mem-${escapeHtml(c.id)}" data-memory-input="${escapeHtml(c.id)}" type="text" value="${escapeHtml(memVal)}" placeholder="Jot down what you made, watched, ate, or loved..." class="field-input" style="padding:7px 11px; font-size:0.82rem;" />
+                  <button type="button" data-save-memory="${escapeHtml(c.id)}" class="btn btn-soft btn-sm" style="flex-shrink:0;">Save</button>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderStudio() {
+        document.getElementById('cfg-recipient').value = state.settings.recipient || '';
+        const phoneEl = document.getElementById('cfg-phone');
+        if (phoneEl) phoneEl.value = state.settings.notifyPhone || '';
+        document.getElementById('cfg-email').value = state.settings.notifyEmail || '';
+        document.getElementById('cfg-webhook').value = state.settings.webhookUrl || '';
+        document.getElementById('cfg-letter').value = state.settings.letter || '';
+        document.getElementById('cfg-host-url').value = state.settings.hostUrl || '';
+        renderRevealQR();
+
+        const list = document.getElementById('studio-pass-list');
+        list.innerHTML = state.passes.map(p => `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid var(--border);">
+            <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+              <img src="${getPassArt(p)}" alt="" style="width:46px; height:46px; border-radius:11px; object-fit:cover; border:1px solid var(--border);" />
+              <div style="min-width:0;">
+                <p style="margin:0; font-weight:700; font-size:0.88rem; color:var(--ink);">${escapeHtml(p.title)}</p>
+                <p style="margin:2px 0 0; font-size:0.75rem; color:var(--ink-3);">${escapeHtml(p.category)} · ${p.remainingUses} of ${p.totalUses} left</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" data-bump-use="${escapeHtml(p.id)}" class="btn btn-soft btn-sm">+1 Use</button>
+              <button type="button" data-delete-pass="${escapeHtml(p.id)}" class="btn btn-outline btn-sm" style="color:var(--hanko);">Remove</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function openLetter() {
+        const modal = document.getElementById('modal-letter');
+        const body = document.getElementById('vn-letter-box');
+        const fullText = state.settings.letter || '';
+        if (typewriterTimer) clearInterval(typewriterTimer);
+        body.textContent = '';
+        modal.classList.remove('hidden');
+        playChime('fanfare');
+
+        let idx = 0;
+        typewriterTimer = setInterval(() => {
+          idx += 5;
+          if (idx >= fullText.length) {
+            body.textContent = fullText;
+            clearInterval(typewriterTimer);
+            typewriterTimer = null;
+          } else {
+            body.textContent = fullText.slice(0, idx);
+          }
+        }, 16);
+      }
+
+      function launchGacha(mode) {
+        const gachaMode = mode === 'tonight' ? 'tonight' : 'all';
+        const tonightIds = ['emergency-dinner-takeover', 'curated-anime-night', 'sewing-sanctuary-4hr', 'sunday-sleep-in'];
+        let available = state.passes.filter(p => p.remainingUses > 0);
+        if (gachaMode === 'tonight') {
+          const filtered = available.filter(p => tonightIds.includes(p.id));
+          if (filtered.length) available = filtered;
+        }
+        if (!available.length) {
+          showToast('All passes have been claimed! Check your Passport tab.');
+          return;
+        }
+        const pick = available[Math.floor(Math.random() * available.length)];
+        const modal = document.getElementById('modal-gacha');
+        const stage = document.getElementById('gacha-stage');
+        if (gachaTimer) clearTimeout(gachaTimer);
+
+        playChime('gacha');
+        stage.innerHTML = `
+          <div style="padding:10px 0 6px;">
+            <p style="margin:0 0 8px; font-size:0.7rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold);">Teddy's Capsule Machine</p>
+            <div class="gacha-machine">
+              <div class="gacha-dome shaking">
+                <span class="gacha-cap" style="top:32px; left:22px; background:linear-gradient(180deg,#E889A4 50%,#FFFDF8 50%); animation-delay:0s;"></span>
+                <span class="gacha-cap" style="top:24px; left:72px; background:linear-gradient(180deg,#E2A843 50%,#FFFDF8 50%); animation-delay:0.12s;"></span>
+                <span class="gacha-cap" style="top:66px; left:48px; background:linear-gradient(180deg,#5CC2B3 50%,#FFFDF8 50%); animation-delay:0.2s;"></span>
+                <span class="gacha-cap" style="top:72px; left:86px; background:linear-gradient(180deg,#9E86D8 50%,#FFFDF8 50%); animation-delay:0.07s;"></span>
+                <span class="gacha-cap" style="top:76px; left:14px; background:linear-gradient(180deg,#F2B857 50%,#FFFDF8 50%); animation-delay:0.17s;"></span>
+              </div>
+              <div class="gacha-base">2027</div>
+            </div>
+            <h3 class="section-title">Turning the crank...</h3>
+          </div>`;
+        modal.classList.remove('hidden');
+
+        gachaTimer = setTimeout(() => {
+          playChime('fanfare');
+          fireConfetti('normal');
+          stage.innerHTML = `
+            <div class="animate-in" style="display:flex; flex-direction:column; gap:14px;">
+              <p style="margin:0; font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold);">Capsule Opened · ${gachaMode === 'tonight' ? 'Low-Effort Pick' : 'Anytime Pick'}</p>
+              <img src="${getPassArt(pick)}" alt="${escapeHtml(pick.title)}" style="width:100%; height:180px; border-radius:16px; object-fit:cover; border:1px solid var(--border-strong);" />
+              <div>
+                <h3 class="ticket-title">${escapeHtml(pick.title)}</h3>
+                <p style="margin:4px 0 0; font-size:0.8rem; font-weight:600; color:var(--ink-3);">${escapeHtml(pick.duration)} · ${escapeHtml(pick.location)}</p>
+              </div>
+              <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                <button id="btn-gacha-open" type="button" class="btn btn-primary btn-sm">Open &amp; Claim</button>
+                <button id="btn-gacha-respin" type="button" class="btn btn-gold btn-sm">Spin Again</button>
+                <button id="btn-gacha-tonight" type="button" class="btn btn-soft btn-sm">${gachaMode === 'tonight' ? 'Spin All Passes' : 'Spin Tonight Only'}</button>
+              </div>
+            </div>`;
+          document.getElementById('btn-gacha-open').addEventListener('click', () => {
+            modal.classList.add('hidden');
+            openPassModal(pick.id);
+          });
+          document.getElementById('btn-gacha-respin').addEventListener('click', () => launchGacha(gachaMode));
+          document.getElementById('btn-gacha-tonight').addEventListener('click', () => launchGacha(gachaMode === 'tonight' ? 'all' : 'tonight'));
+        }, 880);
+      }
+
+      function openOmikuji() {
+        const pick = FORTUNES[Math.floor(Math.random() * FORTUNES.length)];
+        currentOmikujiPassId = pick.passId || null;
+        document.getElementById('omikuji-rank').textContent = pick.rank;
+        const subEl = document.getElementById('omikuji-sub');
+        if (subEl) subEl.textContent = pick.sub || '2027 Fortune';
+        document.getElementById('omikuji-text').textContent = pick.text;
+        const openBtn = document.getElementById('btn-omikuji-open-pass');
+        const matched = currentOmikujiPassId ? state.passes.find(p => p.id === currentOmikujiPassId) : null;
+        if (openBtn) {
+          openBtn.style.display = matched ? 'inline-flex' : 'none';
+          if (matched) openBtn.textContent = 'Open ' + matched.host + '\'s Pass';
+        }
+        document.getElementById('modal-omikuji').classList.remove('hidden');
+        playChime('pop');
+      }
+
+      function openPassModal(passId, recentClaim) {
+        const pass = state.passes.find(p => p.id === passId);
+        if (!pass) return;
+        const container = document.getElementById('modal-pass-content');
+        const artSrc = getPassArt(pass);
+
+        if (recentClaim) {
+          const msg = formatClaimMessage(recentClaim);
+          const cleanPhone = String(state.settings.notifyPhone || '').replace(/[^\d+]/g, '');
+          const smsHref = cleanPhone
+            ? `sms:${encodeURIComponent(cleanPhone)}?&body=${encodeURIComponent(msg)}`
+            : `sms:?&body=${encodeURIComponent(msg)}`;
+          const mailtoHref = state.settings.notifyEmail
+            ? `mailto:${encodeURIComponent(state.settings.notifyEmail)}?subject=${encodeURIComponent('2027 Pass Claimed: ' + pass.title)}&body=${encodeURIComponent(msg)}`
+            : '';
+
+          container.innerHTML = `
+            <div style="padding:28px 24px; text-align:center; display:flex; flex-direction:column; gap:16px;">
+              <img src="${ART.teddy}" alt="Teddy" style="width:76px; height:76px; border-radius:999px; margin:0 auto; border:2.5px solid var(--gold-bright);" />
+              <div>
+                <p style="margin:0; font-size:0.72rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal);">Pass Booked · Stamp Collected</p>
+                <h3 class="ticket-title" style="font-size:1.4rem; margin-top:4px;">${escapeHtml(pass.title)}</h3>
+                <p style="margin:4px 0 0; font-size:0.86rem; color:var(--ink-2);">Booked for ${escapeHtml(recentClaim.date)} (${escapeHtml(recentClaim.timing)}).</p>
+                <div id="webhook-status-pill" style="display:none; margin-top:10px;"></div>
+              </div>
+              <div class="note-box" style="text-align:left;">
+                <p style="margin:0 0 6px; font-size:0.7rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold);">Message for Devin</p>
+                <pre style="margin:0; white-space:pre-wrap; font-family:var(--font-sans); font-size:0.84rem; color:var(--ink);">${escapeHtml(msg)}</pre>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+                <a href="${smsHref}" class="btn btn-primary btn-sm">Text Devin</a>
+                <button id="btn-copy-recent-claim" type="button" class="btn btn-soft btn-sm">${ICONS.copy}<span>Copy Text</span></button>
+                <button id="btn-ics-recent-claim" type="button" class="btn btn-gold btn-sm">Add to Calendar</button>
+                ${mailtoHref ? `<a href="${mailtoHref}" class="btn btn-soft btn-sm">${ICONS.mail}<span>Email</span></a>` : ''}
+                <button data-close-modal="modal-pass" type="button" class="btn btn-outline btn-sm">Done</button>
+              </div>
+            </div>`;
+          document.getElementById('modal-pass').classList.remove('hidden');
+          document.getElementById('btn-copy-recent-claim').addEventListener('click', () => copyText(msg, 'Copied message for Devin'));
+          document.getElementById('btn-ics-recent-claim').addEventListener('click', () => downloadClaimICS(recentClaim));
+          return;
+        }
+
+        const depleted = pass.remainingUses <= 0;
+        const defaultDate = pass.id === 'emergency-dinner-takeover' && new Date().getFullYear() === 2027
+          ? new Date().toISOString().slice(0, 10)
+          : nextWeekendDate2027();
+        const defTiming = pass.defaultTiming || 'Anytime / Devin Picks';
+        const timings = ['Anytime / Devin Picks', 'Tonight', 'Morning', 'Afternoon', 'Evening'];
+        const quickPicksHtml = Array.isArray(pass.quickPicks) && pass.quickPicks.length
+          ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+              ${pass.quickPicks.map(q => `<button type="button" data-quick-pick="${escapeHtml(q)}" class="filter-pill" style="padding:5px 11px; font-size:0.74rem;">+ ${escapeHtml(q)}</button>`).join('')}
+            </div>`
+          : '';
+        const localTipHtml = pass.localTip
+          ? `<p style="margin:0; padding:10px 13px; border-radius:12px; background:var(--bg-soft); border:1px solid var(--border); font-size:0.79rem; color:var(--ink-2); line-height:1.5;"><strong style="color:var(--ink);">Good to know:</strong> ${escapeHtml(pass.localTip)}</p>`
+          : '';
+
+        container.innerHTML = `
+          <div>
+            <div style="position:relative; height:172px; overflow:hidden; border-radius:23px 23px 0 0;">
+              <img src="${artSrc}" alt="${escapeHtml(pass.title)}" style="width:100%; height:100%; object-fit:cover;" />
+              <div class="ticket-vignette"></div>
+              <div style="position:absolute; bottom:14px; left:20px; right:20px; color:#FFFDF8;">
+                <span class="cat-chip" style="margin-bottom:6px;">${escapeHtml(pass.category)}</span>
+                <h3 style="margin:4px 0 2px; font-family:var(--font-display); font-size:1.32rem; font-weight:600; line-height:1.18;">${escapeHtml(pass.title)}</h3>
+                <p style="margin:0; font-size:0.76rem; opacity:0.9;">${escapeHtml(pass.duration)} · ${escapeHtml(pass.location)}</p>
+              </div>
+            </div>
+            <div style="padding:18px 20px 20px; display:flex; flex-direction:column; gap:12px;">
+              <p style="margin:0; font-size:0.87rem; color:var(--ink-2);">${escapeHtml(pass.tagline)}</p>
+              <div class="note-box">
+                <p style="margin:0 0 4px; font-size:0.68rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold);">Note from Devin</p>
+                <p style="margin:0; font-family:var(--font-display); font-style:italic; font-size:0.92rem; color:var(--ink); line-height:1.55;">"${escapeHtml(pass.note)}"</p>
+              </div>
+              ${localTipHtml}
+              <div>
+                <p style="margin:0 0 6px; font-size:0.7rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-3);">Already Handled</p>
+                <div class="handled-list">
+                  ${(pass.handled || []).map(h => `<span class="handled-pill"><span class="handled-check">✓</span>${escapeHtml(h)}</span>`).join('')}
+                </div>
+              </div>
+              ${depleted
+                ? `<div style="padding:12px; border-radius:14px; background:var(--bg-soft); text-align:center; font-size:0.84rem; color:var(--ink-2);">All uses of this pass have been claimed. Check your <strong>Passport</strong> tab to view them.</div>`
+                : `<form id="claim-pass-form" style="padding-top:12px; border-top:1px dashed var(--border-strong); display:flex; flex-direction:column; gap:10px;">
+                    <div class="two-col">
+                      <div class="field-group">
+                        <label for="claim-date" class="field-label">Target Date</label>
+                        <input id="claim-date" type="date" value="${defaultDate}" class="field-input" />
+                      </div>
+                      <div class="field-group">
+                        <label for="claim-timing" class="field-label">Time Window</label>
+                        <select id="claim-timing" class="field-select">
+                          ${timings.map(t => `<option value="${escapeHtml(t)}" ${t === defTiming ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="field-group">
+                      <label for="claim-pref" class="field-label">Optional request (tap a quick idea or type your own)</label>
+                      <input id="claim-pref" type="text" placeholder="e.g., Chamomile tea, ramen, or a specific shop" class="field-input" />
+                      ${quickPicksHtml}
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:4px;">
+                      <span style="font-size:0.78rem; font-weight:700; color:var(--ink-3);">${pass.remainingUses} of ${pass.totalUses} remaining</span>
+                      <button type="submit" class="btn btn-primary">Claim This Pass</button>
+                    </div>
+                  </form>`}
+            </div>
+          </div>`;
+
+        document.getElementById('modal-pass').classList.remove('hidden');
+
+        container.querySelectorAll('[data-quick-pick]').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const inp = document.getElementById('claim-pref');
+            if (!inp) return;
+            inp.value = chip.dataset.quickPick;
+            inp.focus();
+            playChime('pop');
+          });
+        });
+
+        const form = document.getElementById('claim-pass-form');
+        if (form) {
+          form.addEventListener('submit', e => {
+            e.preventDefault();
+            const dateVal = document.getElementById('claim-date').value;
+            const timingVal = document.getElementById('claim-timing').value;
+            const prefVal = document.getElementById('claim-pref').value.trim();
+
+            pass.remainingUses = Math.max(0, pass.remainingUses - 1);
+            const newClaim = {
+              id: 'claim_' + Date.now(),
+              passId: pass.id,
+              passTitle: pass.title,
+              date: dateVal || 'Flexible Date',
+              timing: timingVal,
+              preference: prefVal,
+              status: 'scheduled',
+              createdAt: Date.now()
+            };
+            state.claims.unshift(newClaim);
+            saveState();
+            renderAll();
+            playChime('fanfare');
+            fireConfetti('mega');
+            setMascotMessage(pass.host || 'Teddy', `Got it — "${pass.title}" is officially on the books.`);
+            openPassModal(pass.id, newClaim);
+
+            const pill = document.getElementById('webhook-status-pill');
+            if (state.settings.webhookUrl && /^https:\/\//i.test(state.settings.webhookUrl) && pill) {
+              pill.style.display = 'inline-block';
+              pill.className = 'status-chip status-scheduled';
+              pill.textContent = 'Sending automatic alert to Devin...';
+              sendAutomaticNotification(newClaim, false).then(res => {
+                if (!document.getElementById('webhook-status-pill')) return;
+                if (res.ok) {
+                  pill.className = 'status-chip status-done';
+                  pill.textContent = 'Devin was notified automatically';
+                } else {
+                  pill.className = 'status-chip status-scheduled';
+                  pill.textContent = 'Auto-alert offline — use Copy Message below';
+                }
+              });
+            }
+          });
+        }
+      }
+
+      function switchView(view) {
+        activeView = view;
+        ['vault', 'claimed', 'studio'].forEach(v => {
+          document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+        });
+        renderAll();
+      }
+
+      function renderAll() {
+        renderHeaderAndStats();
+        renderSquadBar();
+        renderCategories();
+        renderPassGrid();
+        renderClaimedList();
+        renderStudio();
+        updateAudioUI();
+      }
+
+      // Event Wiring
+      document.getElementById('btn-brand-home').addEventListener('click', () => switchView('vault'));
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.nav)));
+      document.getElementById('btn-back-to-vault').addEventListener('click', () => switchView('vault'));
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        const isDark = document.body.classList.toggle('twilight');
+        document.documentElement.classList.toggle('twilight', isDark);
+        try { localStorage.setItem(THEME_KEY, isDark ? 'twilight' : 'daylight'); } catch (e) {}
+        updateThemeIcon();
+        showToast(isDark ? 'Starlight Twilight mode' : 'Sunroom Daylight mode');
+      });
+
+      const audioPopover = document.getElementById('audio-popover');
+      const audioMenuBtn = document.getElementById('btn-audio-menu');
+      audioMenuBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const open = audioPopover.classList.toggle('hidden');
+        audioMenuBtn.setAttribute('aria-expanded', String(!open));
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.audio-wrap')) {
+          audioPopover.classList.add('hidden');
+          audioMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      function toggleBgm() {
+        if (bgmPlaying) { stopBgm(); showToast('Music paused'); }
+        else { startBgm(); showToast('Playing: ' + BGM_TRACKS[bgmTrackIndex].name); }
+      }
+      document.getElementById('btn-bgm-play-toggle').addEventListener('click', toggleBgm);
+      document.getElementById('btn-hero-music').addEventListener('click', toggleBgm);
+      document.getElementById('track-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-track-idx]');
+        if (!btn) return;
+        bgmTrackIndex = Number(btn.dataset.trackIdx);
+        startBgm();
+        showToast('Playing: ' + BGM_TRACKS[bgmTrackIndex].name);
+      });
+      document.getElementById('btn-sfx-toggle').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        updateAudioUI();
+        if (soundEnabled) playChime('pop');
+      });
+
+      document.getElementById('btn-open-letter').addEventListener('click', openLetter);
+      document.getElementById('vn-letter-box').addEventListener('click', () => {
+        if (typewriterTimer) {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          document.getElementById('vn-letter-box').textContent = state.settings.letter || '';
+        }
+      });
+      document.getElementById('btn-surprise-pass').addEventListener('click', () => launchGacha('all'));
+      document.getElementById('btn-omikuji').addEventListener('click', openOmikuji);
+      document.getElementById('btn-repull-omikuji').addEventListener('click', openOmikuji);
+      document.getElementById('btn-omikuji-open-pass').addEventListener('click', () => {
+        if (!currentOmikujiPassId) return;
+        document.getElementById('modal-omikuji').classList.add('hidden');
+        openPassModal(currentOmikujiPassId);
+      });
+
+      const volSlider = document.getElementById('bgm-volume');
+      if (volSlider) {
+        volSlider.addEventListener('input', e => {
+          bgmVolume = Math.max(0.04, Math.min(0.7, parseFloat(e.target.value) || 0.28));
+          if (bgmMasterGain && audioCtx) {
+            bgmMasterGain.gain.setTargetAtTime(bgmVolume, audioCtx.currentTime, 0.05);
+          }
+        });
+      }
+
+      document.getElementById('mood-bar').addEventListener('click', e => {
+        const btn = e.target.closest('[data-mood]');
+        if (!btn) return;
+        const mood = btn.dataset.mood;
+        activeMood = activeMood === mood ? null : mood;
+        if (activeMood) {
+          activeCategory = 'All';
+          activeSquadId = 'teddy';
+        }
+        playChime('pop');
+        renderSquadBar();
+        renderCategories();
+        renderPassGrid();
+      });
+
+      document.getElementById('btn-poke-teddy').addEventListener('click', () => {
+        const btn = document.getElementById('btn-poke-teddy');
+        btn.classList.remove('squish');
+        void btn.offsetWidth;
+        btn.classList.add('squish');
+        teddyTapCount += 1;
+        playChime('pop');
+        if (teddyTapCount % 5 === 0) {
+          fireConfetti('normal');
+          setMascotMessage('Teddy', "You found Teddy's secret cheer — take an extra guilt-free cup of herbal tea tonight.");
+        } else {
+          setMascotMessage('Teddy', TEDDY_NOTES[teddyNoteIndex % TEDDY_NOTES.length]);
+          teddyNoteIndex += 1;
+        }
+      });
+      document.getElementById('btn-hide-bubble').addEventListener('click', () => {
+        document.getElementById('mascot-bubble').classList.add('hidden');
+      });
+
+      document.getElementById('squad-bar').addEventListener('click', e => {
+        const btn = e.target.closest('[data-squad-cat]');
+        if (!btn) return;
+        playChime('pop');
+        activeMood = null;
+        activeCategory = btn.dataset.squadCat;
+        activeSquadId = btn.dataset.squadId;
+        setMascotMessage(btn.dataset.squadName, btn.dataset.squadQuote);
+        renderSquadBar();
+        renderCategories();
+        renderPassGrid();
+      });
+
+      document.getElementById('category-pills').addEventListener('click', e => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        activeMood = null;
+        activeCategory = btn.dataset.cat;
+        const match = SQUAD.find(s => s.category === activeCategory);
+        activeSquadId = match ? match.id : 'teddy';
+        renderSquadBar();
+        renderCategories();
+        renderPassGrid();
+      });
+
+      document.getElementById('status-filter').addEventListener('change', e => {
+        activeStatus = e.target.value;
+        renderPassGrid();
+      });
+
+      document.getElementById('pass-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-open-pass]');
+        if (!btn) return;
+        playChime('pop');
+        openPassModal(btn.dataset.openPass);
+      });
+
+      function downloadClaimICS(claim) {
+        const pass = state.passes.find(p => p.id === claim.passId);
+        const rawDate = (claim.date && /^\d{4}-\d{2}-\d{2}$/.test(claim.date)) ? claim.date : nextWeekendDate2027();
+        const ymd = rawDate.replace(/-/g, '');
+        const startHour =
+          claim.timing === 'Morning' ? '090000' :
+          claim.timing === 'Afternoon' ? '130000' :
+          claim.timing === 'Evening' || claim.timing === 'Tonight' ? '180000' : '100000';
+        const endHour =
+          claim.timing === 'Morning' ? '120000' :
+          claim.timing === 'Afternoon' ? '170000' :
+          claim.timing === 'Evening' || claim.timing === 'Tonight' ? '210000' : '140000';
+        const loc = pass ? pass.location : 'Rachel 2027 Sanctuary';
+        const desc = [
+          pass ? pass.tagline : '',
+          claim.preference ? ('Request: ' + claim.preference) : '',
+          'Childcare & logistics handled by Devin.'
+        ].filter(Boolean).join('\\n').replace(/,/g, '\\,');
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Rachel 2027 Sanctuary//EN',
+          'BEGIN:VEVENT',
+          'UID:' + claim.id + '@rachel.fraze.family',
+          'DTSTART:' + ymd + 'T' + startHour,
+          'DTEND:' + ymd + 'T' + endHour,
+          'SUMMARY:' + String(claim.passTitle || '2027 Pass').replace(/,/g, '\\,'),
+          'LOCATION:' + String(loc).replace(/,/g, '\\,'),
+          'DESCRIPTION:' + desc,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = (claim.passId || 'pass') + '-' + ymd + '.ics';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+        showToast('Downloaded calendar invite (.ics)');
+      }
+
+      document.getElementById('claimed-list').addEventListener('click', e => {
+        const icsBtn = e.target.closest('[data-ics-claim]');
+        if (icsBtn) {
+          const claim = state.claims.find(c => c.id === icsBtn.dataset.icsClaim);
+          if (claim) downloadClaimICS(claim);
+          return;
+        }
+        const saveMemBtn = e.target.closest('[data-save-memory]');
+        if (saveMemBtn) {
+          const id = saveMemBtn.dataset.saveMemory;
+          const claim = state.claims.find(c => c.id === id);
+          const input = document.getElementById('mem-' + id);
+          if (claim && input) {
+            claim.memory = input.value.trim();
+            saveState();
+            playChime('pop');
+            showToast('Memory note saved');
+          }
+          return;
+        }
+        const copyBtn = e.target.closest('[data-copy-claim]');
+        if (copyBtn) {
+          const claim = state.claims.find(c => c.id === copyBtn.dataset.copyClaim);
+          if (claim) copyText(formatClaimMessage(claim), 'Copied message for Devin');
+          return;
+        }
+        const toggleBtn = e.target.closest('[data-toggle-complete]');
+        if (toggleBtn) {
+          const claim = state.claims.find(c => c.id === toggleBtn.dataset.toggleComplete);
+          if (claim) {
+            claim.status = claim.status === 'completed' ? 'scheduled' : 'completed';
+            saveState();
+            renderAll();
+            if (claim.status === 'completed') { playChime('fanfare'); fireConfetti('normal'); }
+          }
+          return;
+        }
+        const releaseBtn = e.target.closest('[data-release-claim]');
+        if (releaseBtn) {
+          const idx = state.claims.findIndex(c => c.id === releaseBtn.dataset.releaseClaim);
+          if (idx !== -1) {
+            const removed = state.claims[idx];
+            state.claims.splice(idx, 1);
+            const pass = state.passes.find(p => p.id === removed.passId);
+            if (pass) pass.remainingUses = Math.min(pass.totalUses, pass.remainingUses + 1);
+            saveState();
+            renderAll();
+            showToast('Returned pass to Vault');
+          }
+        }
+      });
+
+      // Studio Handlers
+      document.getElementById('btn-save-settings').addEventListener('click', () => {
+        state.settings.recipient = document.getElementById('cfg-recipient').value.trim() || 'Rachel';
+        state.settings.notifyPhone = (document.getElementById('cfg-phone')?.value || '').trim();
+        state.settings.notifyEmail = document.getElementById('cfg-email').value.trim();
+        state.settings.webhookUrl = document.getElementById('cfg-webhook').value.trim();
+        state.settings.letter = document.getElementById('cfg-letter').value.trim() || DEFAULT_STATE.settings.letter;
+        state.settings.hostUrl = document.getElementById('cfg-host-url').value.trim() || 'https://rachel.fraze.family';
+        saveState();
+        renderAll();
+        showToast('Settings saved');
+      });
+
+      document.getElementById('cfg-host-url').addEventListener('input', e => {
+        state.settings.hostUrl = e.target.value.trim();
+        document.getElementById('print-card-url').textContent = normalizeUrl(state.settings.hostUrl);
+        renderRevealQR();
+        saveState();
+      });
+
+      document.getElementById('btn-print-card').addEventListener('click', () => window.print());
+      document.getElementById('btn-export-json').addEventListener('click', () => copyText(JSON.stringify(state, null, 2), 'Copied JSON backup'));
+
+      document.getElementById('input-import-json').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            if (parsed && Array.isArray(parsed.passes) && parsed.settings) {
+              state = parsed;
+              saveState();
+              renderAll();
+              showToast('Backup restored!');
+            } else {
+              showToast('That file does not look like a Sanctuary backup');
+            }
+          } catch (err) {
+            showToast('Could not parse JSON file');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btn-test-webhook').addEventListener('click', async () => {
+        state.settings.webhookUrl = document.getElementById('cfg-webhook').value.trim();
+        saveState();
+        if (!state.settings.webhookUrl || !/^https:\/\//i.test(state.settings.webhookUrl)) {
+          showToast('Enter an https:// webhook URL first');
+          return;
+        }
+        showToast('Sending test...');
+        const res = await sendAutomaticNotification(null, true);
+        showToast(res.ok ? 'Test delivered!' : 'Webhook error: ' + (res.reason || 'check URL'));
+      });
+
+      document.getElementById('btn-download-html').addEventListener('click', () => {
+        state.settings.recipient = document.getElementById('cfg-recipient').value.trim() || 'Rachel';
+        state.settings.notifyPhone = (document.getElementById('cfg-phone')?.value || '').trim();
+        state.settings.notifyEmail = document.getElementById('cfg-email').value.trim();
+        state.settings.webhookUrl = document.getElementById('cfg-webhook').value.trim();
+        state.settings.letter = document.getElementById('cfg-letter').value.trim() || DEFAULT_STATE.settings.letter;
+        state.settings.hostUrl = document.getElementById('cfg-host-url').value.trim() || 'https://rachel.fraze.family';
+        saveState();
+
+        const bakedState = clone(state);
+        bakedState.claims = [];
+        const safeJson = JSON.stringify(bakedState).replace(/<\//g, '<\\/');
+        const docClone = document.documentElement.cloneNode(true);
+        const oldBaked = docClone.querySelector('#baked-config');
+        if (oldBaked) oldBaked.remove();
+        // Reset runtime DOM state before serializing
+        ['ambient-layer', 'toast-container', 'reveal-qr-box', 'pass-grid', 'claimed-list', 'squad-bar', 'stamp-book-grid', 'mini-stamp-row'].forEach(id => {
+          const el = docClone.querySelector('#' + id);
+          if (el) el.innerHTML = '';
+        });
+        docClone.querySelector('#view-vault')?.classList.remove('hidden');
+        docClone.querySelector('#view-claimed')?.classList.add('hidden');
+        docClone.querySelector('#view-studio')?.classList.add('hidden');
+        docClone.querySelector('#mascot-bubble')?.classList.add('hidden');
+        docClone.querySelector('#audio-popover')?.classList.add('hidden');
+        docClone.querySelector('#unwrap-overlay')?.classList.add('hidden');
+        docClone.querySelector('#unwrap-overlay')?.classList.remove('opening');
+        ['modal-letter', 'modal-pass', 'modal-reset', 'modal-gacha', 'modal-omikuji'].forEach(id => {
+          docClone.querySelector('#' + id)?.classList.add('hidden');
+        });
+        const bakedScript = document.createElement('script');
+        bakedScript.id = 'baked-config';
+        bakedScript.type = 'application/json';
+        bakedScript.textContent = safeJson;
+        docClone.querySelector('head').appendChild(bakedScript);
+
+        const blob = new Blob(['<!DOCTYPE html>\n' + docClone.outerHTML], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+        showToast('Downloaded clean baked index.html');
+      });
+
+      document.getElementById('btn-reset-defaults').addEventListener('click', () => document.getElementById('modal-reset').classList.remove('hidden'));
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        state = clone(DEFAULT_STATE);
+        saveState();
+        document.getElementById('modal-reset').classList.add('hidden');
+        renderAll();
+        showToast('Restored default passes');
+      });
+
+      document.getElementById('add-pass-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('new-title').value.trim();
+        const category = document.getElementById('new-category').value;
+        const uses = Math.max(1, parseInt(document.getElementById('new-uses').value, 10) || 1);
+        const tagline = document.getElementById('new-tagline').value.trim();
+        const note = document.getElementById('new-note').value.trim();
+        if (!title || !tagline || !note) return;
+
+        const meta = CATEGORY_META[category] || {};
+        state.passes.unshift({
+          id: 'custom_' + Date.now(),
+          title, category, rarity: 'SSR',
+          artKey: category === 'Sewing Sanctuary' ? 'sewing' : category === 'Anime Nights' ? 'anime' : category === 'Kitchen Off-Duty' ? 'chef' : category === 'Rest & Quiet' ? 'tea' : 'caterpillars',
+          host: meta.host || 'Teddy',
+          hostId: category === 'Sewing Sanctuary' ? 'teddy' : category === 'Anime Nights' ? 'squid' : category === 'Kitchen Off-Duty' ? 'longdog' : category === 'Rest & Quiet' ? 'amber' : 'caterpillars',
+          duration: 'Flexible',
+          location: 'Planned by Devin',
+          totalUses: uses,
+          remainingUses: uses,
+          tagline,
+          handled: ['Childcare covered', 'Logistics handled by Devin'],
+          note
+        });
+        saveState();
+        e.target.reset();
+        document.getElementById('new-uses').value = '2';
+        renderAll();
+        showToast('Added "' + title + '"');
+      });
+
+      document.getElementById('studio-pass-list').addEventListener('click', e => {
+        const bump = e.target.closest('[data-bump-use]');
+        if (bump) {
+          const p = state.passes.find(x => x.id === bump.dataset.bumpUse);
+          if (p) { p.totalUses += 1; p.remainingUses += 1; saveState(); renderAll(); showToast('+1 use added'); }
+          return;
+        }
+        const del = e.target.closest('[data-delete-pass]');
+        if (del) {
+          state.passes = state.passes.filter(x => x.id !== del.dataset.deletePass);
+          saveState();
+          renderAll();
+          showToast('Pass removed');
+        }
+      });
+
+      // Christmas Morning Wax-Seal Unwrap Reveal
+      const UNWRAP_KEY = 'rachel_2027_unwrapped_v1';
+      const unwrapOverlay = document.getElementById('unwrap-overlay');
+
+      function showUnwrapOverlay() {
+        const name = state.settings.recipient || 'Rachel';
+        const titleEl = document.getElementById('unwrap-title');
+        if (titleEl) titleEl.textContent = 'For ' + name;
+        unwrapOverlay.classList.remove('hidden', 'opening');
+      }
+
+      function dismissUnwrap(withMagic) {
+        try { localStorage.setItem(UNWRAP_KEY, '1'); } catch (e) {}
+        if (withMagic) {
+          playChime('fanfare');
+          fireConfetti('mega');
+          if (!bgmPlaying) startBgm();
+        }
+        unwrapOverlay.classList.add('opening');
+        setTimeout(() => {
+          unwrapOverlay.classList.add('hidden');
+          unwrapOverlay.classList.remove('opening');
+          if (withMagic) {
+            setMascotMessage('Teddy', 'Merry Christmas, ' + (state.settings.recipient || 'Rachel') + '. Start with Devin\'s note or browse the 30 passes whenever you\'re ready.');
+          }
+        }, 560);
+      }
+
+      document.getElementById('btn-break-seal').addEventListener('click', () => dismissUnwrap(true));
+      document.getElementById('btn-skip-unwrap').addEventListener('click', () => dismissUnwrap(false));
+      document.getElementById('btn-replay-unwrap').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showUnwrapOverlay();
+      });
+
+      document.addEventListener('click', e => {
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          document.getElementById(closeBtn.dataset.closeModal).classList.add('hidden');
+          return;
+        }
+        ['modal-letter', 'modal-pass', 'modal-reset', 'modal-gacha', 'modal-omikuji'].forEach(id => {
+          if (e.target.id === id) document.getElementById(id).classList.add('hidden');
+        });
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          ['modal-letter', 'modal-pass', 'modal-reset', 'modal-gacha', 'modal-omikuji'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+          });
+        }
+      });
+
+      // Init theme & app
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'twilight') {
+          document.body.classList.add('twilight');
+          document.documentElement.classList.add('twilight');
+        }
+      } catch (e) {}
+
+      hydrateStaticIcons();
+      spawnAmbient();
+      renderAll();
+
+      // Show Christmas gift wax-seal reveal on very first visit
+      try {
+        if (!localStorage.getItem(UNWRAP_KEY)) showUnwrapOverlay();
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
