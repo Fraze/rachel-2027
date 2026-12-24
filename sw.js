@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rachel-2027-sanctuary-v7';
+const CACHE_NAME = 'im-loved-2027-v8';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

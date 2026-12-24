@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Rachel's 2027 Sanctuary",
-  "short_name": "Rachel 2027",
-  "description": "24 pre-planned 2027 passes for Rachel — sewing days, Yuan Spa, Seattle anime runs, and nights off from the kitchen.",
+  "name": "I'm Loved",
+  "short_name": "I'm Loved",
+  "description": "24 surprises crafted for 2027 — sewing days, Bellevue spa trips, Seattle anime runs, and nights off from the kitchen.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
