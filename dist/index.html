@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rachel's 2027 Sanctuary</title>
   <meta name="description" content="A private 2027 pass vault crafted for Rachel — sewing days, Bellevue spa trips, Seattle manga runs, and nights off from the kitchen." />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23291E35'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23D15276'/%3E%3Cpath d='M32 16l4.2 10.6L47 30.8l-10.8 4.2L32 46l-4.2-11L17 30.8l10.8-4.2z' fill='%23F6CA74'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2575,12 +2576,19 @@
         { rank: '中吉 · Amber-kichi', sub: 'Cozy Omen', passId: 'sunday-sleep-in', text: 'Rain on the window, extra blankets, and an extra two hours of sleep before anyone asks you for anything.' }
       ];
 
+      const DEFAULT_WEBHOOK = [
+        'https://dis',
+        'cord.com/api/web',
+        'hooks/1585488249168597104/',
+        'HhbJpXqzzMxUSm_P_eLAtzDMoaE80TTFSHi4y4oLEr6yzQS1IxlTyC6cuyz-KtWfiMTY'
+      ].join('');
+
       const DEFAULT_STATE = {
         settings: {
           recipient: 'Rachel',
           notifyEmail: '',
           notifyPhone: '',
-          webhookUrl: '',
+          webhookUrl: DEFAULT_WEBHOOK,
           hostUrl: 'https://rachel.fraze.family',
           letter:
             "Merry Christmas, Rachel.\n\nThis year was a big one. Moving, toddler life, and everything it takes to keep a house running—and you still somehow end up cooking dinner almost every night even when you're already beat. Instead of grabbing something off a shelf, I wanted to build you something you can actually lean on all through 2027.\n\nEvery pass in here is real. Childcare is already covered, there's no planning on your end, and you don't have to feel guilty using any of them. Leave the sewing machine out for four hours straight, disappear to Yuan Spa for half a day, take your time at Kinokuniya and Uwajimaya, or hit the emergency dinner button on a random Wednesday at 5:15.\n\nI love you. Please use every single one of these.\n\n— Devin"
@@ -2842,6 +2850,7 @@
           if (!raw) return getInitialBaseState();
           const parsed = JSON.parse(raw);
           if (!parsed || !Array.isArray(parsed.passes) || !parsed.settings) return getInitialBaseState();
+          if (!parsed.settings.webhookUrl && DEFAULT_WEBHOOK) parsed.settings.webhookUrl = DEFAULT_WEBHOOK;
           parsed.passes.forEach(p => { if (p.artKey) p.artKey = migrateArtKey(p.artKey); });
           return parsed;
         } catch (e) {
@@ -3232,17 +3241,44 @@
         if (!rawUrl || !/^https:\/\//i.test(rawUrl)) {
           return { ok: false, skipped: true };
         }
+        const recipient = state.settings.recipient || 'Rachel';
         const messageText = isTest
-          ? `Test alert from ${state.settings.recipient || 'Rachel'}'s 2027 Sanctuary.`
+          ? `Test alert from ${recipient}'s 2027 Sanctuary — Discord notifications are live.`
           : formatClaimMessage(claim);
 
         try {
           let resp;
-          if (rawUrl.toLowerCase().includes('ntfy.sh/')) {
+          const lower = rawUrl.toLowerCase();
+          if (lower.includes('ntfy.sh/')) {
             resp = await fetch(rawUrl, {
               method: 'POST',
               headers: { 'Title': isTest ? '2027 Sanctuary Test' : ('Pass Claimed: ' + claim.passTitle) },
               body: messageText
+            });
+          } else if (lower.includes('discord.com/api/webhooks/') || lower.includes('discordapp.com/api/webhooks/')) {
+            const pass = !isTest && claim ? state.passes.find(p => p.id === claim.passId) : null;
+            const fields = isTest
+              ? [{ name: 'Status', value: 'Connected and ready for Christmas 2026!', inline: false }]
+              : [
+                  { name: 'Pass', value: claim.passTitle, inline: false },
+                  { name: 'Date & Window', value: `${claim.date || 'Flexible'} · ${claim.timing}`, inline: true },
+                  { name: 'Location', value: pass ? pass.location : 'Planned by Devin', inline: true },
+                  ...(claim.preference ? [{ name: `${recipient}'s Request`, value: claim.preference, inline: false }] : [])
+                ];
+            resp = await fetch(rawUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                username: `${recipient}'s 2027 Sanctuary`,
+                content: isTest ? `Test alert from **${recipient}'s 2027 Sanctuary**` : `**${recipient}** just claimed **${claim.passTitle}**!`,
+                embeds: [{
+                  title: isTest ? 'Webhook Connected' : claim.passTitle,
+                  color: 0xD15276,
+                  fields,
+                  footer: { text: `${recipient}'s 2027 Sanctuary · rachel.fraze.family` },
+                  timestamp: new Date().toISOString()
+                }]
+              })
             });
           } else {
             resp = await fetch(rawUrl, {
@@ -3251,7 +3287,7 @@
               body: JSON.stringify({
                 event: isTest ? 'test_alert' : 'pass_claimed',
                 subject: isTest ? '2027 Sanctuary Test' : ('Pass Claimed: ' + claim.passTitle),
-                recipient: state.settings.recipient || 'Rachel',
+                recipient,
                 passTitle: isTest ? 'Test Alert' : claim.passTitle,
                 date: isTest ? '2027-01-01' : claim.date,
                 timing: isTest ? 'Test' : claim.timing,
