@@ -21,6 +21,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet" />
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    /* First visit: keep the gift wrapped from the very first paint, before the app script runs */
+    try {
+      if (!localStorage.getItem('im_loved_bow_unwrapped_v1') && !/studio/i.test(location.href) && !/^#restore=/.test(location.hash)) {
+        document.documentElement.classList.add('is-first-run');
+      }
+    } catch (e) {}
+  </script>
   <style>
     :root {
       color-scheme: light;
@@ -1743,6 +1751,152 @@
     }
     body.twilight .toast { background: #FAF3EB; color: #2D213B; }
 
+    /* ============================================================
+       FIRST RUN, HOME STATUS, CLAIM FLOW, KEEPSAKES, REDUCED MOTION
+       ============================================================ */
+    html.is-first-run .unwrap-overlay.hidden { display: flex !important; }
+    html.is-first-run body { overflow: hidden; }
+
+    /* 16px inputs: Android Chrome will not zoom the page when she taps into one */
+    .field-select, .field-input, .field-textarea { font-size: 1rem; }
+    .btn-sm, .palette-chip, .filter-pill { min-height: 40px; }
+
+    #home-status-area { display: flex; flex-direction: column; gap: 12px; }
+    #home-discovery-area { scroll-margin: 84px 0 calc(var(--bottom-nav-h) + 36px); }
+    #keepsakes-card { scroll-margin-top: 84px; }
+
+    .nudge-card {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 22px;
+      background: var(--honey-soft);
+      border: 2px solid rgba(242, 172, 59, 0.38);
+    }
+    .nudge-title { margin: 0; font-family: var(--font-bubble); font-size: 0.98rem; font-weight: 700; color: var(--ink); }
+    .nudge-actions { display: flex; gap: 8px; }
+
+    .link-btn {
+      min-height: 44px;
+      padding: 10px 8px;
+      font-family: var(--font-bubble);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .pass-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 16px; }
+
+    .claim-bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg-surface);
+      border-top: 2px solid var(--border);
+    }
+    .claim-bar-count { font-family: var(--font-bubble); font-size: 0.8rem; font-weight: 600; color: var(--ink-3); }
+
+    .when-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .when-chip {
+      flex: 1 1 auto;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 var(--card-lip);
+      font-family: var(--font-bubble);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .when-chip.is-on, .filter-pill.is-on {
+      background: var(--meadow-soft);
+      border-color: var(--meadow);
+      box-shadow: 0 3px 0 var(--meadow-lip);
+      color: var(--meadow-ink);
+    }
+    .date-fields { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px; margin-top: 10px; }
+
+    .pass-details { padding: 10px 14px; border-radius: 16px; background: var(--bg-soft); border: 2px solid var(--border); }
+    .pass-details summary { font-family: var(--font-bubble); font-size: 0.84rem; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+
+    .status-chip { text-align: left; line-height: 1.3; }
+    .notify-note {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 16px;
+      font-family: var(--font-bubble);
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .modal-close.modal-close-sticky {
+      position: sticky;
+      top: 10px;
+      right: auto;
+      display: flex;
+      width: 38px;
+      height: 38px;
+      margin: 0 12px -38px auto;
+    }
+
+    @media (max-width: 380px) {
+      .room-speech { font-size: 0.8rem; padding: 8px 12px; }
+    }
+
+    .decor-locked-note { margin: 10px 0 0; font-size: 0.8rem; font-weight: 700; color: var(--ink-3); text-align: center; }
+
+    .waiting-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .waiting-dot {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-soft);
+      border: 2px dashed var(--border-strong);
+      color: var(--honey-ink);
+      transition: transform 0.14s var(--ease-bounce);
+    }
+    .waiting-dot:active { transform: scale(0.9); }
+
+    .year-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      text-align: left;
+    }
+    .year-date { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+    .year-title { font-family: var(--font-bubble); font-size: 0.98rem; font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .year-memory { font-size: 0.88rem; font-weight: 600; font-style: italic; color: var(--ink-2); line-height: 1.5; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #ambient-layer { display: none; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
     @media print {
       body * { visibility: hidden !important; }
       #printable-reveal-card, #printable-reveal-card * { visibility: visible !important; }
@@ -1867,7 +2021,7 @@
 
           <div class="companion-headline">
             <h1 id="hero-heading" class="room-title">For your 2027, my love!</h1>
-            <p class="room-sub">24 surprises waiting · childcare &amp; logistics already covered</p>
+            <p id="hero-sub" class="room-sub">24 surprises waiting · I've got everything else</p>
           </div>
         </div>
 
@@ -1878,21 +2032,24 @@
         </div>
       </div>
 
+      <!-- What's coming up, "how was it?", install nudge, tonight's dinner shortcut -->
+      <div id="home-status-area" class="hidden"></div>
+
       <!-- Daily Mood Check-In (Way #1 to discover passes) -->
       <div class="plush-card">
-        <div class="section-head-row">
-          <div>
+        <div class="section-head-row" style="flex-wrap:nowrap; align-items:flex-start;">
+          <div style="min-width:0;">
             <h2 class="bubble-h2">How are you feeling right now?</h2>
-            <p class="sub-copy">Pick a mood to uncover matching surprises — or tap Spin below</p>
+            <p class="sub-copy">Pick a mood to see what fits, or tap Spin below</p>
           </div>
-          <button id="btn-clear-mood" type="button" class="btn btn-ghost btn-sm hidden">Clear</button>
+          <button id="btn-clear-mood" type="button" class="btn btn-ghost btn-sm" style="visibility:hidden; flex-shrink:0;">Clear</button>
         </div>
 
         <div id="mood-bar" class="vibe-grid" aria-label="Pick your current mood">
           <button type="button" data-mood="wiped" class="vibe-tile">
             <span class="vibe-face" style="color:var(--berry-ink);" data-icon="faceWiped"></span>
             <span class="vibe-name">Wiped Out</span>
-            <span class="vibe-sub">Zero effort</span>
+            <span class="vibe-sub">No effort</span>
           </button>
           <button type="button" data-mood="sew" class="vibe-tile">
             <span class="vibe-face" style="color:var(--meadow-ink);" data-icon="faceSew"></span>
@@ -1935,21 +2092,19 @@
           </div>
 
           <div>
-            <div class="section-head-row" style="margin-bottom:8px;">
-              <p class="field-label" style="margin:0;">Decorate Your Room</p>
-              <span class="sub-copy" style="margin:0; font-size:0.75rem;">Redeem surprises to unlock new items!</span>
-            </div>
+            <p class="field-label" style="margin-bottom:8px;">Decorate Your Room</p>
             <div id="decor-tray-grid" class="decor-grid"></div>
+            <p id="decor-locked-note" class="decor-locked-note"></p>
           </div>
         </div>
       </div>
 
-      <!-- 24 Surprises Collection (Redeemed + Sealed Empty Slots) -->
-      <div class="plush-card">
-        <div class="section-head-row" style="margin-bottom:4px;">
-          <div>
-            <h2 class="bubble-h2">Your 24 Surprises</h2>
-            <p id="slots-summary-copy" class="sub-copy">0 redeemed · 24 still waiting for you</p>
+      <!-- Keepsakes: every surprise she has used, then small gifts for what is still wrapped -->
+      <div id="keepsakes-card" class="plush-card">
+        <div class="section-head-row" style="margin-bottom:4px; flex-wrap:nowrap;">
+          <div style="min-width:0;">
+            <h2 class="bubble-h2">Your Keepsakes</h2>
+            <p id="slots-summary-copy" class="sub-copy">24 still wrapped</p>
           </div>
           <button id="btn-room-spin" type="button" class="btn btn-honey btn-sm">
             <span data-icon="sparkles"></span>
@@ -1962,10 +2117,24 @@
         </div>
 
         <div id="slots-grid" class="slots-grid"></div>
+        <div id="waiting-grid" class="waiting-grid" aria-label="Surprises still wrapped"></div>
+      </div>
+
+      <!-- Surprises she has already met, so she can go straight back to one -->
+      <div class="plush-card">
+        <div style="margin-bottom:12px;">
+          <h2 class="bubble-h2">Surprises You've Found</h2>
+          <p id="found-summary-copy" class="sub-copy"></p>
+        </div>
+        <div id="found-list" class="quick-picks-list"></div>
       </div>
 
       <!-- Quiet Keepsake Utilities tucked cleanly at bottom of My Room -->
       <div class="room-extras-row">
+        <button id="btn-open-year" type="button" class="btn btn-cream btn-sm hidden">
+          <span data-icon="scroll"></span>
+          <span>Look Back at Your Year</span>
+        </button>
         <button id="btn-replay-unwrap" type="button" class="btn btn-cream btn-sm">
           <span data-icon="gift"></span>
           <span>Replay Unwrap</span>
@@ -2003,22 +2172,12 @@
       <div class="studio-grid">
         <div class="plush-card" style="display:flex; flex-direction:column; gap:13px;">
           <h3 class="bubble-h2">Letter &amp; Notifications</h3>
-          <div class="two-col">
-            <div>
-              <label for="cfg-recipient" class="field-label">Pet Name / Greeting</label>
-              <input id="cfg-recipient" type="text" class="field-input" />
-            </div>
-            <div>
-              <label for="cfg-phone" class="field-label">Devin's Phone (one-tap SMS)</label>
-              <input id="cfg-phone" type="tel" placeholder="+1 206-555-0199" class="field-input" />
-            </div>
+          <div>
+            <label for="cfg-recipient" class="field-label">Pet Name / Greeting</label>
+            <input id="cfg-recipient" type="text" class="field-input" />
           </div>
           <div>
-            <label for="cfg-email" class="field-label">Devin's Email (optional fallback)</label>
-            <input id="cfg-email" type="email" placeholder="devin@fraze.family" class="field-input" />
-          </div>
-          <div>
-            <label for="cfg-webhook" class="field-label">Auto-Notify Webhook URL (Discord, ntfy.sh, Formspree)</label>
+            <label for="cfg-webhook" class="field-label">Where claims are sent (Discord webhook, ntfy.sh, Formspree)</label>
             <div style="display:flex; gap:8px;">
               <input id="cfg-webhook" type="url" placeholder="https://discord.com/api/webhooks/..." class="field-input" />
               <button id="btn-test-webhook" type="button" class="btn btn-cream btn-sm" style="flex-shrink:0;">Test</button>
@@ -2147,7 +2306,7 @@
       </div>
       <div id="vn-letter-box" class="letter-paper" title="Tap to reveal the full note immediately"></div>
       <div style="display:flex; justify-content:flex-end; margin-top:16px;">
-        <button data-close-modal="modal-letter" type="button" class="btn btn-meadow">Close</button>
+        <button id="btn-letter-close" data-close-modal="modal-letter" type="button" class="btn btn-meadow">Close</button>
       </div>
     </div>
   </div>
@@ -2156,7 +2315,7 @@
   <div id="modal-pass" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Surprise details">
     <div class="modal-panel">
       <div class="sheet-handle" aria-hidden="true"></div>
-      <button data-close-modal="modal-pass" type="button" class="modal-close" aria-label="Close">✕</button>
+      <button data-close-modal="modal-pass" type="button" class="modal-close modal-close-sticky" aria-label="Close">✕</button>
       <div id="modal-pass-content"></div>
     </div>
   </div>
@@ -2191,6 +2350,12 @@
       const STORAGE_KEY = 'im_loved_2027_v8';
       const THEME_KEY = 'im_loved_theme_mode';
       const UNWRAP_KEY = 'im_loved_bow_unwrapped_v1';
+      const PREFS_KEY = 'im_loved_prefs_v1';
+      const DINNER_PASS_ID = 'emergency-dinner-takeover';
+      const MODAL_IDS = ['modal-letter', 'modal-pass', 'modal-reset', 'modal-gacha'];
+      /* Every alert to Devin carries a restore link for her progress. Her "what do you want to
+         remember" notes stay on her phone unless this is true (the app then tells her so). */
+      const BACKUP_INCLUDES_NOTES = false;
 
       const ICONS = {
         home: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.8"/><path d="M9.5 21v-6a2.5 2.5 0 0 1 5 0v6"/></svg>',
@@ -2231,8 +2396,8 @@
           roomBg: ART.hero,
           quote: "All 24 surprises are yours for 2027, my love. Pick how you're feeling below or spin the golden capsule!",
           petLines: [
-            "Every time you redeem a surprise, a brand-new cozy piece unlocks for My Room!",
-            "No guilt allowed in here, my love. Childcare and logistics are already handled.",
+            "Try a new kind of surprise and something new turns up in My Room.",
+            "No guilt allowed in here, my love. Everything else is already taken care of.",
             "Not sure what sounds good? Hit the golden Spin orb at the bottom and let it surprise you.",
             "You do so much every single week. Let Devin take over tonight."
           ]
@@ -2244,7 +2409,7 @@
           roomBg: ART.spa,
           quote: "Hot pool, cedar sauna, cold rinse, repeat. Nobody is calling you to ask where the snacks are.",
           petLines: [
-            "Robe on, phone away, zero rushing back.",
+            "Robe on, phone away, nowhere to be.",
             "Winter rain is peak hot-pool season, my love."
           ]
         },
@@ -2256,7 +2421,7 @@
           quote: "Turn your alarm off. Sleep as late as you want — there's hot chamomile waiting when you come down.",
           petLines: [
             "Staying under the blanket for two extra hours counts as a very productive morning.",
-            "Hot herbal tea, zero obligations."
+            "Hot tea, nothing on the list."
           ]
         },
         {
@@ -2264,7 +2429,7 @@
           name: 'Squid',
           art: ART.anime,
           roomBg: ART.anime,
-          quote: "Three real anime pitches, hot ramen, zero scrolling through menus for twenty minutes. That's my promise.",
+          quote: "Three shows picked out, ramen hot, and no scrolling menus for twenty minutes. Promise.",
           petLines: [
             "Ramen, snacks, and bedtime already handled — you just claim the couch.",
             "Cozy slice-of-life, Ghibli rewatch, or something brand new."
@@ -2286,9 +2451,9 @@
           name: 'Caterpillars',
           art: ART.caterpillars,
           roomBg: ART.caterpillars,
-          quote: "Check My Room to decorate your cozy space and watch your 24 surprises fill up across 2027.",
+          quote: "Every surprise you use leaves a keepsake in My Room. We like watching it fill up.",
           petLines: [
-            "Every surprise you claim unlocks a keepsake slot AND a piece of room decor!",
+            "Psst — tap things in your room. Some of them do something.",
             "Try switching your room's wallpaper and rug colors in My Room."
           ]
         }
@@ -2318,10 +2483,10 @@
       ];
 
       const SQUISH_SECRETS = [
-        "Secret Cheer unlocked! Teddy decrees extra blankets and hot herbal tea tonight, my love.",
+        "Secret Cheer unlocked! Teddy decrees extra blankets and hot tea tonight, my love.",
         "10 squishes! The whole stuffie crew is doing a happy dance for you right now.",
         "15 squishes! Official reminder: you are deeply, endlessly loved.",
-        "20 squishes! Devin says go pick a surprise — zero guilt allowed."
+        "20 squishes! Devin says go pick a surprise — no guilt allowed."
       ];
 
       const CATEGORY_META = {
@@ -2335,7 +2500,7 @@
       const MOOD_CONFIG = {
         wiped: {
           title: 'Matched for a Wiped-Out Day',
-          sub: 'Zero planning, zero cooking — just rest, my love',
+          sub: 'No planning, no cooking — just rest',
           buddy: 'longdog',
           speech: "Long day, my love? You're officially off duty — pick one of these and sit back.",
           ids: ['emergency-dinner-takeover', 'sunday-sleep-in', 'yuan-spa-escape', 'rainy-day-solo-cafe']
@@ -2349,16 +2514,16 @@
         },
         out: {
           title: 'Matched for Getting Out',
-          sub: 'Childcare handled — zero rushing back',
+          sub: 'No clock to watch, nowhere to rush back to',
           buddy: 'oxy',
-          speech: "Fresh air and zero clock-watching, my love. Pick whichever escape sounds best.",
+          speech: "Fresh air and no clock-watching, my love. Pick whichever escape sounds best.",
           ids: ['yuan-spa-escape', 'kinokuniya-uwajimaya', 'eastside-fabric-run', 'rainy-day-solo-cafe', 'wildcard-pass']
         },
         cozy: {
           title: 'Matched for a Cozy Night In',
-          sub: 'Warm herbal tea, ramen, and zero dishes',
+          sub: 'Warm tea, ramen, and no dishes',
           buddy: 'squid',
-          speech: "Blankets on, hot food ready, and zero scrolling through streaming menus.",
+          speech: "Blankets on, hot food ready, and nobody scrolling menus for twenty minutes.",
           ids: ['curated-anime-night', 'emergency-dinner-takeover', 'sewing-sanctuary-4hr', 'sunday-sleep-in']
         }
       };
@@ -2374,8 +2539,6 @@
       const DEFAULT_STATE = {
         settings: {
           recipient: 'my love',
-          notifyEmail: '',
-          notifyPhone: '',
           webhookUrl: DEFAULT_WEBHOOK,
           hostUrl: 'https://rachel.fraze.family',
           letter:
@@ -2383,11 +2546,14 @@
         },
         room: {
           palette: 'sunroom',
-          placed: ['decor-lights']
+          placed: ['decor-lights'],
+          secretUnlocked: []
         },
         passes: [
           {
             id: 'yuan-spa-escape',
+            short: 'spa day',
+            calHours: 5,
             title: 'Bellevue Spa & Hydrotherapy Escape',
             category: 'Rest & Quiet',
             rarity: 'UR',
@@ -2400,13 +2566,15 @@
             remainingUses: 1,
             defaultTiming: 'Afternoon',
             tagline: 'Hot and cool hydrotherapy pools, dry cedar sauna, eucalyptus steam room with salt bar, tea lounge, and a full massage.',
-            handled: ['Childcare covered', 'Zero rushing back', 'Dinner waiting at home'],
+            handled: ['Childcare covered', 'No rushing back', 'Dinner waiting at home'],
             localTip: 'Yuan Spa Bellevue (1032 106th Ave NE) includes robes, slippers, Chinese tea in the quiet lounge, and the full hydrotherapy circuit.',
             quickPicks: ['60-min massage + hydrotherapy', '90-min massage + hydrotherapy', 'Hydrotherapy + ASMR Tranquility'],
             note: "You spend almost all week taking care of everyone else. Take a full half-day where nobody needs a single thing from you—soak, sit in the cedar sauna, drink tea in the lounge, and don't look at the clock."
           },
           {
             id: 'kinokuniya-uwajimaya',
+            short: 'Kinokuniya date',
+            calHours: 6,
             title: 'Kinokuniya & Uwajimaya Anime Date',
             category: 'Local Outings',
             rarity: 'UR',
@@ -2414,18 +2582,20 @@
             host: 'Squid',
             hostId: 'squid',
             duration: 'Afternoon + Dinner',
-            location: '525 S Weller St · Seattle ID',
+            location: '525 S Weller St · Chinatown–International District',
             totalUses: 1,
             remainingUses: 1,
             defaultTiming: 'Afternoon',
             tagline: 'Unhurried browsing through manga, art books, and Ghibli goods at Kinokuniya, followed by snacks and dinner at Uwajimaya.',
-            handled: ['Childcare pre-arranged', 'Driving & parking handled', 'Bookstore & snack budget'],
+            handled: ['Childcare pre-arranged', 'Driving & parking handled', 'The books and snacks are on me'],
             localTip: 'Kinokuniya is right inside Uwajimaya Village in the International District—plenty of time for stationery, manga, art books, and dinner nearby.',
             quickPicks: ['Art books + Uwajimaya snacks', 'Manga hunt + ramen dinner', 'Stationery & Ghibli browsing'],
             note: "No watching the clock and no rushing past the art book shelves because we have to get home. Pick out whatever catches your eye, raid the snack aisles at Uwajimaya, and we'll grab dinner after."
           },
           {
             id: 'eastside-fabric-run',
+            short: 'fabric run',
+            calHours: 4,
             title: 'Local Fabric & Notions Run',
             category: 'Sewing Sanctuary',
             rarity: 'UR',
@@ -2439,12 +2609,14 @@
             defaultTiming: 'Afternoon',
             tagline: 'A dedicated afternoon to visit Seattle or Eastside fabric shops and pick out yardage, patterns, and notions for your next project.',
             handled: ['Childcare covered', 'Herbal tea or boba stop', 'No clock-watching'],
-            localTip: 'Heads up: Pacific Fabrics (SODO) is open Tue–Sat 10–5; Wyldwood Creative (Renton) is closed Tuesdays and great for modern garment fabrics & indie patterns.',
+            localTip: "Wyldwood Creative in Renton is great for modern garment fabrics and indie patterns. I'll check everyone's hours before we lock a day.",
             quickPicks: ['Pacific Fabrics (SODO)', 'Wyldwood Creative (Renton)', 'Quality Sewing (Bellevue)', 'Hit two shops + boba'],
             note: "Pick whichever shop matches what you want to sew next—apparel yardage in SODO, indie garment fabrics at Wyldwood in Renton, or Quality Sewing in Bellevue. Take your time actually feeling the bolts."
           },
           {
             id: 'sewing-sanctuary-4hr',
+            short: 'sewing block',
+            calHours: 4,
             title: '4-Hour Uninterrupted Sewing Block',
             category: 'Sewing Sanctuary',
             rarity: 'SSR',
@@ -2464,6 +2636,8 @@
           },
           {
             id: 'emergency-dinner-takeover',
+            short: 'dinner takeover',
+            calHours: 3,
             title: 'Emergency Dinner Takeover + Kitchen Reset',
             category: 'Kitchen Off-Duty',
             rarity: 'SR',
@@ -2483,6 +2657,8 @@
           },
           {
             id: 'curated-anime-night',
+            short: 'anime night',
+            calHours: 3,
             title: 'Curated Anime Premiere Night',
             category: 'Anime Nights',
             rarity: 'SSR',
@@ -2502,6 +2678,9 @@
           },
           {
             id: 'sunday-sleep-in',
+            short: 'sleep-in',
+            calHours: 4,
+            calMorning: 7,
             title: 'Sunday Morning Sleep-In & Herbal Tea',
             category: 'Rest & Quiet',
             rarity: 'SR',
@@ -2521,6 +2700,9 @@
           },
           {
             id: 'project-finish-sprint',
+            short: 'project day',
+            calHours: 6,
+            calMorning: 10,
             title: 'Weekend "Project Finish Line" Sprint',
             category: 'Sewing Sanctuary',
             rarity: 'SSR',
@@ -2533,13 +2715,15 @@
             remainingUses: 2,
             defaultTiming: 'Morning',
             tagline: 'A six-hour Saturday or Sunday stretch to take a bigger sewing project from cut pieces all the way to finished.',
-            handled: ['Lunch & herbal tea delivered', 'Full-day childcare', 'Zero house chores'],
+            handled: ['Lunch & herbal tea delivered', 'Full-day childcare', 'No house chores'],
             localTip: 'Great for garments, lined bags, or quilts that need real uninterrupted momentum.',
             quickPicks: ['Saturday 10–4 sprint', 'Sunday 10–4 sprint', 'Lunch + hot herbal tea drops'],
             note: "Some projects just can't be finished in thirty-minute scraps. Six straight hours to get in the zone, leave pins everywhere, and actually cross the finish line."
           },
           {
             id: 'rainy-day-solo-cafe',
+            short: 'tea house time',
+            calHours: 3,
             title: 'Rainy-Day Tea House & Quiet Block',
             category: 'Rest & Quiet',
             rarity: 'SR',
@@ -2559,6 +2743,8 @@
           },
           {
             id: 'wildcard-pass',
+            short: 'wildcard day',
+            calHours: 3,
             title: 'The Wildcard "You Call It" Pass',
             category: 'Local Outings',
             rarity: 'UR',
@@ -2577,8 +2763,30 @@
             note: "We can't know in December what will sound best in July. Tell me what would make your week and consider it booked."
           }
         ],
-        claims: []
+        claims: [],
+        seen: [],
+        outbox: []
       };
+
+      /* A short note from Devin for each month of 2027 (index 0 = January). It greets her on
+         Home whenever nothing is coming up in the next week. Keep each under ~90 characters. */
+      const MONTHLY_NOTES = [
+        "New year, same deal: you rest, I handle it. Start with whichever one sounds best today.",
+        "It's February and I still like you most. Take a sewing day—I've got our girl.",
+        "Rain's still here. So is the tea house pass. Go sit somewhere warm for a while.",
+        "Whatever's half-finished on the sewing table deserves an afternoon. So do you.",
+        "You don't have to earn any of these. Pick one just because it's a Tuesday.",
+        "Halfway through the year. However many you've used, use one more this month.",
+        "We couldn't know in December what July would need. That's what the wildcard is for.",
+        "Long summer days with a toddler are a lot. Hand me dinner tonight.",
+        "New season. I'm still paying attention, and I still want you to have time that's yours.",
+        "Blanket weather. I'll bring three picks and the ramen—you bring the couch.",
+        "Thank you for everything you carry that nobody sees. I see it. Take a morning off.",
+        "Almost a full year. Use whatever's left—none of these were meant to be saved."
+      ];
+
+      /* Shown at the top of "Look back at your year" once every surprise has been used */
+      const FINALE_NOTE = "You used every single one. That's all I wanted from this gift. Thank you for letting me take care of you this year.\n\n— Devin";
 
       /* Full multi-section cozy compositions (~40 seconds before Sakura Lo-Fi loops!) */
       const BGM_TRACKS = [
@@ -2669,49 +2877,103 @@
 
       function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
+      function emptyRoom() {
+        return { palette: 'sunroom', placed: ['decor-lights'], secretUnlocked: [] };
+      }
+
+      function normalizeState(s) {
+        if (!s.room || typeof s.room !== 'object') s.room = emptyRoom();
+        if (!Array.isArray(s.room.placed)) s.room.placed = ['decor-lights'];
+        if (!Array.isArray(s.room.secretUnlocked)) s.room.secretUnlocked = [];
+        if (!Array.isArray(s.claims)) s.claims = [];
+        if (!Array.isArray(s.seen)) s.seen = [];
+        if (!Array.isArray(s.outbox)) s.outbox = [];
+        return s;
+      }
+
+      function recountRemainingUses(s) {
+        s.passes.forEach(p => {
+          const used = s.claims.filter(c => c.passId === p.id).length;
+          p.remainingUses = Math.max(0, (Number(p.totalUses) || 1) - used);
+        });
+      }
+
       function getInitialBaseState() {
         const bakedEl = document.getElementById('baked-config');
         if (bakedEl && bakedEl.textContent.trim()) {
           try {
             const baked = JSON.parse(bakedEl.textContent);
             if (baked && Array.isArray(baked.passes) && baked.settings) {
-              if (!baked.room) baked.room = { palette: 'sunroom', placed: ['decor-lights'], secretUnlocked: [] };
-              return baked;
+              baked.studioEdited = false;
+              return normalizeState(baked);
             }
           } catch (e) {}
         }
-        return clone(DEFAULT_STATE);
+        return normalizeState(clone(DEFAULT_STATE));
       }
 
+      /* The gift's content (surprises, letter, settings) always comes from this file, so a
+         redeploy reaches her phone. Only her progress (claims, room, what she has found) is
+         read from storage. A browser where Studio was used keeps its own edited copy.
+         NEVER rename STORAGE_KEY once she has opened the gift: it would hide her progress. */
       function loadState() {
+        const base = getInitialBaseState();
+        let stored = null;
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return getInitialBaseState();
-          const parsed = JSON.parse(raw);
-          if (!parsed || !Array.isArray(parsed.passes) || !parsed.settings) return getInitialBaseState();
-          if (!parsed.settings.webhookUrl && DEFAULT_WEBHOOK) parsed.settings.webhookUrl = DEFAULT_WEBHOOK;
-          if (!parsed.room) parsed.room = { palette: 'sunroom', placed: ['decor-lights'], secretUnlocked: [] };
-          if (!Array.isArray(parsed.room.secretUnlocked)) parsed.room.secretUnlocked = [];
-          return parsed;
-        } catch (e) {
-          return getInitialBaseState();
+          if (raw) stored = JSON.parse(raw);
+        } catch (e) { stored = null; }
+        if (!stored || !Array.isArray(stored.passes) || !stored.settings) return base;
+
+        normalizeState(stored);
+        if (stored.studioEdited) {
+          if (!stored.settings.webhookUrl && DEFAULT_WEBHOOK) stored.settings.webhookUrl = DEFAULT_WEBHOOK;
+          return stored;
         }
+
+        base.claims = stored.claims;
+        base.room = stored.room;
+        base.seen = stored.seen;
+        base.outbox = stored.outbox;
+        recountRemainingUses(base);
+        return base;
       }
 
       function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          return true;
+        } catch (e) {
+          return false;
+        }
       }
+
+      /* Small per-device preferences (sound, music, buddy, one-time prompts) */
+      function loadPrefs() {
+        try {
+          const p = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+          return p && typeof p === 'object' ? p : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function savePrefs() {
+        try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+      }
+
+      let prefs = loadPrefs();
 
       let state = loadState();
       let activeView = 'home';
-      let roomBuddyId = 'teddy';
+      let roomBuddyId = homeBuddyId();
       let activeMood = null;
-      let soundEnabled = true;
+      let soundEnabled = prefs.sfx !== false;
       let bgmPlaying = false;
-      let bgmTrackIndex = 0;
+      let bgmTrackIndex = BGM_TRACKS[prefs.track] ? prefs.track : 0;
       let bgmStep = 0;
       let bgmTimer = null;
-      let bgmVolume = 0.28;
+      let bgmVolume = typeof prefs.volume === 'number' ? Math.max(0.04, Math.min(0.7, prefs.volume)) : 0.28;
       let audioCtx = null;
       let bgmBus = null;
       let bgmMasterGain = null;
@@ -2722,6 +2984,12 @@
       let buddyPetIndices = {};
       let squishTapCount = 0;
       let deferredInstallPrompt = null;
+      let modalHistoryArmed = false;
+
+      /* The stuffie she last chose to keep her company */
+      function homeBuddyId() {
+        return SQUAD.some(s => s.id === prefs.buddy) ? prefs.buddy : 'teddy';
+      }
 
       function escapeHtml(str) {
         return String(str == null ? '' : str)
@@ -2755,15 +3023,93 @@
         return hash === '#studio' || params.has('studio') || params.get('view') === 'studio' || /\/studio\/?$/i.test(path);
       }
 
-      function nextWeekendDate2027() {
+      /* ============================================================
+         DATES — always the phone's local calendar day, never UTC
+         ============================================================ */
+      function pad2(n) { return String(n).padStart(2, '0'); }
+
+      function localYmd(d) {
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      }
+
+      function todayYmd() { return localYmd(new Date()); }
+
+      function isIsoDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
+
+      function parseYmd(s) {
+        const parts = String(s).split('-').map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      /* A gentle starting suggestion when she wants to pick the day herself:
+         the coming Saturday (Sunday for the sleep-in), never today or the past. */
+      function suggestedDateFor(pass) {
+        const d = new Date();
+        if (d.getFullYear() < 2027) d.setFullYear(2027, 0, 0);
+        const target = pass && pass.id === 'sunday-sleep-in' ? 0 : 6;
+        const add = ((target - d.getDay() + 7) % 7) || 7;
+        d.setDate(d.getDate() + add);
+        return localYmd(d);
+      }
+
+      function friendlyDate(ymd, absolute) {
+        if (!isIsoDate(ymd)) return '';
+        const d = parseYmd(ymd);
         const now = new Date();
-        const base = now.getFullYear() === 2027 ? new Date(now) : new Date(2027, 0, 9);
-        const daysToSat = (6 - base.getDay() + 7) % 7 || 7;
-        base.setDate(base.getDate() + (now.getFullYear() === 2027 ? daysToSat : 0));
-        const y = base.getFullYear();
-        const m = String(base.getMonth() + 1).padStart(2, '0');
-        const d = String(base.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
+        if (!absolute) {
+          if (ymd === todayYmd()) return 'Today';
+          const tomorrow = new Date();
+          tomorrow.setDate(tomorrow.getDate() + 1);
+          if (ymd === localYmd(tomorrow)) return 'Tomorrow';
+          const yesterday = new Date();
+          yesterday.setDate(yesterday.getDate() - 1);
+          if (ymd === localYmd(yesterday)) return 'Yesterday';
+        }
+        const opts = { weekday: 'short', month: 'short', day: 'numeric' };
+        if (absolute || d.getFullYear() !== now.getFullYear()) opts.year = 'numeric';
+        return d.toLocaleDateString('en-US', opts);
+      }
+
+      /* "Sat, Jan 9 · Afternoon" for her; a fully dated version for Devin's alert. */
+      function claimWhenText(claim, forDevin) {
+        if (!isIsoDate(claim.date)) return forDevin ? 'No day set — you pick' : "Devin's picking the day";
+        const day = friendlyDate(claim.date, forDevin);
+        let part = claim.timing || '';
+        if (/^any/i.test(part)) part = '';
+        if (part === 'Tonight' && !forDevin) {
+          if (claim.date === todayYmd()) return 'Tonight';
+          part = 'Evening';
+        }
+        return part ? `${day} · ${part}` : day;
+      }
+
+      function splitPlans() {
+        const today = todayYmd();
+        const open = state.claims.filter(c => c.status !== 'completed');
+        const byDate = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+        return {
+          past: open.filter(c => isIsoDate(c.date) && c.date < today).sort(byDate),
+          upcoming: open.filter(c => isIsoDate(c.date) && c.date >= today).sort(byDate),
+          floating: open.filter(c => !isIsoDate(c.date))
+        };
+      }
+
+      function remainingCount() {
+        return state.passes.reduce((s, p) => s + Math.max(0, Number(p.remainingUses) || 0), 0);
+      }
+
+      function shortName(passId) {
+        const p = state.passes.find(x => x.id === passId);
+        return (p && p.short) || 'surprise';
+      }
+
+      function markSeen(ids) {
+        let changed = false;
+        (ids || []).forEach(id => {
+          if (id && !state.seen.includes(id)) { state.seen.push(id); changed = true; }
+        });
+        if (changed) saveState();
+        return changed;
       }
 
       function getUnlockedDecorIds() {
@@ -3035,12 +3381,12 @@
         if (typeof window.confetti !== 'function') return;
         const colors = ['#45A87D', '#E46489', '#F2AC3B', '#7F6EC8', '#F8B0C6', '#FCE19C'];
         if (style === 'mega') {
-          window.confetti({ particleCount: 78, spread: 74, origin: { x: 0.24, y: 0.62 }, colors });
-          setTimeout(() => window.confetti({ particleCount: 78, spread: 74, origin: { x: 0.76, y: 0.62 }, colors }), 160);
+          window.confetti({ particleCount: 78, spread: 74, origin: { x: 0.24, y: 0.62 }, colors, disableForReducedMotion: true });
+          setTimeout(() => window.confetti({ particleCount: 78, spread: 74, origin: { x: 0.76, y: 0.62 }, colors, disableForReducedMotion: true }), 160);
         } else if (style === 'sparkle') {
-          window.confetti({ particleCount: 38, spread: 58, startVelocity: 26, origin: { y: 0.56 }, colors });
+          window.confetti({ particleCount: 38, spread: 58, startVelocity: 26, origin: { y: 0.56 }, colors, disableForReducedMotion: true });
         } else {
-          window.confetti({ particleCount: 54, spread: 68, origin: { y: 0.58 }, colors });
+          window.confetti({ particleCount: 54, spread: 68, origin: { y: 0.58 }, colors, disableForReducedMotion: true });
         }
       }
 
@@ -3064,7 +3410,7 @@
         }
       }
 
-      function showToast(msg) {
+      function showToast(msg, ms) {
         const stack = document.getElementById('toast-container');
         const el = document.createElement('div');
         el.className = 'toast';
@@ -3073,7 +3419,7 @@
         setTimeout(() => {
           el.style.opacity = '0';
           setTimeout(() => el.remove(), 250);
-        }, 2500);
+        }, ms || 2500);
       }
 
       function copyText(text, successMsg) {
@@ -3190,7 +3536,11 @@
         if (roomPetImg) { roomPetImg.src = buddy.art; roomPetImg.alt = buddy.name; }
         if (hint) hint.textContent = `Tap ${buddy.name} to give a squish`;
 
-        setRoomSpeech(buddy.name, customSpeech || buddy.quote);
+        const greeting = customSpeech ? null : defaultGreeting();
+        setRoomSpeech(
+          greeting && greeting.speaker ? greeting.speaker : buddy.name,
+          customSpeech || (greeting ? greeting.text : buddy.quote)
+        );
 
         const bar = document.getElementById('room-buddy-bar');
         if (bar) {
@@ -3203,29 +3553,137 @@
         }
       }
 
+      /* What the buddy says when nothing else is going on: an upcoming plan first,
+         then this month's note from Devin. Null means the buddy's own welcome line. */
+      function defaultGreeting() {
+        const { upcoming } = splitPlans();
+        const weekOut = new Date();
+        weekOut.setDate(weekOut.getDate() + 7);
+        const soon = upcoming.find(c => c.date <= localYmd(weekOut));
+        if (soon) {
+          const day = friendlyDate(soon.date);
+          const whenTxt = day === 'Today' ? (soon.timing === 'Tonight' ? 'tonight' : 'today')
+            : day === 'Tomorrow' ? 'tomorrow' : 'on ' + day;  // upcoming only, so never "Yesterday"
+          return { text: `Your ${shortName(soon.passId)} is ${whenTxt}. Devin's on it — you just show up.` };
+        }
+        if (state.claims.length > 0 && remainingCount() === 0) {
+          return { text: 'You used every single one, my love. That was the whole idea.' };
+        }
+        const now = new Date();
+        if (now.getFullYear() >= 2027 && MONTHLY_NOTES[now.getMonth()]) {
+          return { speaker: 'From Devin', text: MONTHLY_NOTES[now.getMonth()] };
+        }
+        return null;
+      }
+
+      function planRow(claim, title, meta, pill) {
+        const pass = state.passes.find(p => p.id === claim.passId);
+        return `
+          <button type="button" data-open-claim="${escapeHtml(claim.id)}" class="goal-row">
+            <img src="${pass ? getPassArt(pass) : ART.teddy}" alt="" class="goal-thumb" />
+            <div class="goal-info">
+              <p class="goal-title">${escapeHtml(title)}</p>
+              <p class="goal-meta">${escapeHtml(meta)}</p>
+            </div>
+            <span class="goal-go-pill">${escapeHtml(pill)}</span>
+          </button>`;
+      }
+
+      /* Home, above the moods: install nudge, what's coming up, "how was it?", dinner shortcut */
+      function renderHomeStatus() {
+        const area = document.getElementById('home-status-area');
+        if (!area) return;
+        const parts = [];
+
+        // Offered once she has something worth keeping (or has come back), never on the first look
+        const settledIn = state.claims.length > 0 || (prefs.visits || 0) >= 2;
+        if (deferredInstallPrompt && !isRunningStandalone() && !prefs.installDismissed && settledIn) {
+          parts.push(`
+            <div class="nudge-card">
+              <div style="min-width:0; flex:1 1 100%;">
+                <p class="nudge-title">Keep me on your home screen</p>
+                <p class="sub-copy" style="margin:2px 0 0;">One tap, and your surprises are always right there.</p>
+              </div>
+              <div class="nudge-actions">
+                <button type="button" data-home-action="install" class="btn btn-honey btn-sm">Add it</button>
+                <button type="button" data-home-action="install-later" class="btn btn-ghost btn-sm">Not now</button>
+              </div>
+            </div>`);
+        }
+
+        const { past, upcoming, floating } = splitPlans();
+        const rows = [];
+        // Ask about the most recent one only, and stop asking after two weeks
+        const twoWeeksAgo = new Date();
+        twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
+        const recent = past.filter(c => c.date >= localYmd(twoWeeksAgo)).slice(-1);
+        recent.forEach(c => rows.push(planRow(c, `How was your ${shortName(c.passId)}?`, friendlyDate(c.date), 'Tell me')));
+        const ahead = upcoming.concat(floating);
+        ahead.slice(0, 3).forEach(c => rows.push(planRow(c, c.passTitle, claimWhenText(c), 'View')));
+        if (rows.length) {
+          const extra = Math.max(0, ahead.length - 3);
+          parts.push(`
+            <div class="plush-card">
+              <h2 class="bubble-h2" style="margin-bottom:10px;">${ahead.length ? 'Coming up' : 'One to remember'}</h2>
+              <div class="quick-picks-list">${rows.join('')}</div>
+              ${extra ? `<p class="sub-copy" style="margin-top:10px; text-align:center;">and ${extra} more in My Room</p>` : ''}
+            </div>`);
+        }
+
+        const dinner = state.passes.find(p => p.id === DINNER_PASS_ID);
+        const hour = new Date().getHours();
+        const dinnerTonight = state.claims.some(c => c.passId === DINNER_PASS_ID && c.date === todayYmd());
+        if (dinner && dinner.remainingUses > 0 && hour >= 15 && hour < 21 && !dinnerTonight) {
+          parts.push(`
+            <button type="button" data-home-action="dinner" class="goal-row">
+              <img src="${getPassArt(dinner)}" alt="" class="goal-thumb" />
+              <div class="goal-info">
+                <p class="goal-title">Don't feel like cooking?</p>
+                <p class="goal-meta">Hand tonight's dinner to Devin · ${dinner.remainingUses} left</p>
+              </div>
+              <span class="goal-go-pill">Tonight</span>
+            </button>`);
+        }
+
+        area.innerHTML = parts.join('');
+        area.classList.toggle('hidden', parts.length === 0);
+      }
+
       function renderHomeDiscovery() {
+        renderHomeStatus();
+
         document.querySelectorAll('#mood-bar [data-mood]').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.mood === activeMood);
         });
         const clearBtn = document.getElementById('btn-clear-mood');
-        if (clearBtn) clearBtn.classList.toggle('hidden', !activeMood);
+        if (clearBtn) clearBtn.style.visibility = activeMood ? 'visible' : 'hidden';
 
         const area = document.getElementById('home-discovery-area');
         if (!area) return;
+        const remaining = remainingCount();
 
-        if (!activeMood || !MOOD_CONFIG[activeMood]) {
-          const remaining = state.passes.reduce((s, p) => s + Math.max(0, Number(p.remainingUses) || 0), 0);
+        if (remaining === 0 && state.claims.length > 0) {
           area.innerHTML = `
             <div class="mystery-invite-card">
-              <p class="bubble-h2" style="font-size:1.15rem;">${remaining} surprises are waiting for you</p>
-              <p class="sub-copy" style="max-width:360px; margin:0;">Tap a mood above to uncover matching picks, or spin the capsule machine for a total surprise.</p>
-              <button id="btn-home-spin-cta" type="button" class="btn btn-honey" style="margin-top:4px;">
+              <p class="bubble-h2" style="font-size:1.15rem;">You used all ${state.claims.length}.</p>
+              <p class="sub-copy" style="max-width:360px; margin:0;">Every one of them is kept in My Room, with whatever you wrote down along the way.</p>
+              <button type="button" data-home-action="year" class="btn btn-berry" style="margin-top:4px;">Look back at your year</button>
+            </div>`;
+          return;
+        }
+
+        if (!activeMood || !MOOD_CONFIG[activeMood]) {
+          const dinner = state.passes.find(p => p.id === DINNER_PASS_ID);
+          area.innerHTML = `
+            <div class="mystery-invite-card">
+              <p class="bubble-h2" style="font-size:1.15rem;">${remaining} ${remaining === 1 ? 'surprise is' : 'surprises are'} waiting for you</p>
+              <p class="sub-copy" style="max-width:360px; margin:0;">Tap a mood above to see what fits, or spin the capsule machine and let it choose.</p>
+              <button type="button" data-home-action="spin" class="btn btn-honey" style="margin-top:4px;">
                 ${ICONS.sparkles}
                 <span>Spin for a Surprise</span>
               </button>
-            </div>
-          `;
-          document.getElementById('btn-home-spin-cta').addEventListener('click', () => launchGacha());
+              ${dinner && dinner.remainingUses > 0 ? `<button type="button" data-home-action="dinner" class="link-btn">Rough evening? Hand dinner to Devin tonight</button>` : ''}
+            </div>`;
           return;
         }
 
@@ -3237,12 +3695,10 @@
         if (matches.length === 0) {
           area.innerHTML = `
             <div class="mystery-invite-card">
-              <p class="bubble-h2" style="font-size:1.12rem;">You've redeemed all of these!</p>
-              <p class="sub-copy" style="margin:0;">Try another mood above or spin the golden capsule for a different surprise.</p>
-              <button id="btn-home-spin-cta" type="button" class="btn btn-honey btn-sm" style="margin-top:4px;">Spin for a Surprise</button>
-            </div>
-          `;
-          document.getElementById('btn-home-spin-cta').addEventListener('click', () => launchGacha());
+              <p class="bubble-h2" style="font-size:1.12rem;">You've used all of these!</p>
+              <p class="sub-copy" style="margin:0;">Try another mood above, or spin for something different.</p>
+              <button type="button" data-home-action="spin" class="btn btn-honey btn-sm" style="margin-top:4px;">Spin for a Surprise</button>
+            </div>`;
           return;
         }
 
@@ -3257,7 +3713,7 @@
             <div class="quick-picks-list">
               ${matches.map(p => `
                 <button type="button" data-open-pass="${escapeHtml(p.id)}" class="goal-row">
-                  <img src="${getPassArt(p)}" alt="${escapeHtml(p.title)}" class="goal-thumb" />
+                  <img src="${getPassArt(p)}" alt="" class="goal-thumb" />
                   <div class="goal-info">
                     <p class="goal-title">${escapeHtml(p.title)}</p>
                     <p class="goal-meta">${escapeHtml(p.duration)} · ${escapeHtml(p.remainingUses)} left</p>
@@ -3503,21 +3959,11 @@
           `).join('');
         }
 
+        // Decor tray: only what she has; the rest is one quiet line, not rows of locked tiles
         const tray = document.getElementById('decor-tray-grid');
         if (tray) {
-          const orderedDecor = [...visibleDecor].sort((a, b) => Number(unlocked.has(b.id)) - Number(unlocked.has(a.id)));
-          tray.innerHTML = orderedDecor.map(item => {
-            const isUnlocked = unlocked.has(item.id);
-            const isPlaced = isUnlocked && placed.has(item.id);
-            if (!isUnlocked) {
-              return `
-                <div class="decor-tile is-locked" title="Unlocks when you redeem a surprise">
-                  <span class="decor-emoji" style="filter:grayscale(1) opacity(0.45);">🎁</span>
-                  <span class="decor-name">Mystery Item</span>
-                  <span class="decor-status">Redeem to unlock</span>
-                </div>
-              `;
-            }
+          tray.innerHTML = visibleDecor.filter(item => unlocked.has(item.id)).map(item => {
+            const isPlaced = placed.has(item.id);
             return `
               <button type="button" data-toggle-decor="${escapeHtml(item.id)}" class="decor-tile ${isPlaced ? 'is-placed' : ''}">
                 <span class="decor-emoji">${item.icon}</span>
@@ -3527,48 +3973,78 @@
             `;
           }).join('');
         }
+        const lockedNote = document.getElementById('decor-locked-note');
+        if (lockedNote) {
+          const lockedCount = visibleDecor.length - visibleDecor.filter(item => unlocked.has(item.id)).length;
+          lockedNote.textContent = lockedCount > 0
+            ? `🎁 ${lockedCount} more ${lockedCount === 1 ? 'is' : 'are'} tucked inside surprises you haven't tried yet`
+            : 'You found every one of them.';
+        }
 
-        // 24 Keepsake Slots (Redeemed first + Sealed Mystery Slots)
+        // Keepsakes: what she has used (newest first), then small gifts for what is still wrapped
         const totalSlots = getTotalPossiblePasses();
         const claimedCount = state.claims.length;
         const leftCount = Math.max(0, totalSlots - claimedCount);
         const pct = totalSlots > 0 ? Math.max(5, Math.min(100, Math.round((claimedCount / totalSlots) * 100))) : 5;
 
-        document.getElementById('slots-summary-copy').textContent = `${claimedCount} redeemed · ${leftCount} still waiting for you`;
+        document.getElementById('slots-summary-copy').textContent = claimedCount === 0
+          ? `${leftCount} still wrapped · your first one lands here`
+          : leftCount === 0 ? `All ${claimedCount} used` : `${claimedCount} used · ${leftCount} still wrapped`;
         document.getElementById('hud-xp-bar').style.width = pct + '%';
 
         const slotsGrid = document.getElementById('slots-grid');
         const sortedClaims = [...state.claims].sort((a, b) => b.createdAt - a.createdAt);
-        const cells = [];
-
-        sortedClaims.forEach((c, idx) => {
+        slotsGrid.innerHTML = sortedClaims.map(c => {
           const pass = state.passes.find(p => p.id === c.passId);
           const thumb = pass ? getPassArt(pass) : ART.teddy;
           const isDone = c.status === 'completed';
-          cells.push(`
+          const pill = isDone ? 'Done' : isIsoDate(c.date) ? 'Booked' : 'Picking a day';
+          return `
             <button type="button" data-open-claim="${escapeHtml(c.id)}" class="slot-tile is-unlocked ${isDone ? 'is-done' : ''}">
-              <img src="${thumb}" alt="${escapeHtml(c.passTitle)}" class="slot-img" />
+              <img src="${thumb}" alt="" class="slot-img" />
               <div class="slot-scrim"></div>
-              <span class="slot-status-pill">${isDone ? 'Done' : 'Booked'}</span>
+              <span class="slot-status-pill">${pill}</span>
               <div class="slot-unlocked-body">
                 <p class="slot-unlocked-title">${escapeHtml(c.passTitle)}</p>
-                <p class="slot-unlocked-date">${escapeHtml(c.date || 'Flexible')}</p>
+                <p class="slot-unlocked-date">${escapeHtml(isIsoDate(c.date) ? friendlyDate(c.date) : "Devin's picking")}</p>
               </div>
-            </button>
-          `);
-        });
+            </button>`;
+        }).join('');
+        slotsGrid.classList.toggle('hidden', sortedClaims.length === 0);
 
-        for (let i = sortedClaims.length; i < totalSlots; i++) {
-          cells.push(`
-            <button type="button" data-empty-slot="${i + 1}" class="slot-tile" aria-label="Unopened surprise ${i + 1}">
-              <span class="slot-num">#${i + 1}</span>
-              <span class="slot-gift-icon">${ICONS.gift}</span>
-              <span class="slot-mystery-lbl">Waiting</span>
-            </button>
-          `);
+        const waitingGrid = document.getElementById('waiting-grid');
+        if (waitingGrid) {
+          const dots = [];
+          for (let i = 0; i < leftCount; i++) {
+            dots.push(`<button type="button" data-empty-slot="${i + 1}" class="waiting-dot" aria-label="A surprise still wrapped">${ICONS.gift}</button>`);
+          }
+          waitingGrid.innerHTML = dots.join('');
+          waitingGrid.classList.toggle('hidden', leftCount === 0);
         }
 
-        slotsGrid.innerHTML = cells.join('');
+        // Surprises she has already come across, so she can go straight back to one
+        const foundList = document.getElementById('found-list');
+        if (foundList) {
+          const found = state.passes.filter(p => state.seen.includes(p.id) || state.claims.some(c => c.passId === p.id));
+          const hidden = state.passes.length - found.length;
+          document.getElementById('found-summary-copy').textContent = found.length === 0
+            ? 'Spin or pick a mood on Home — each one you meet is kept here.'
+            : hidden > 0 ? `${found.length} found · ${hidden} you haven't met yet` : 'You have met every one.';
+          foundList.innerHTML = found.map(p => `
+            <button type="button" data-open-pass="${escapeHtml(p.id)}" class="goal-row">
+              <img src="${getPassArt(p)}" alt="" class="goal-thumb" />
+              <div class="goal-info">
+                <p class="goal-title">${escapeHtml(p.title)}</p>
+                <p class="goal-meta">${p.remainingUses > 0 ? `${escapeHtml(p.remainingUses)} of ${escapeHtml(p.totalUses)} left` : 'All used'}</p>
+              </div>
+              <span class="goal-go-pill">Open</span>
+            </button>
+          `).join('');
+          foundList.classList.toggle('hidden', found.length === 0);
+        }
+
+        const yearBtn = document.getElementById('btn-open-year');
+        if (yearBtn) yearBtn.classList.toggle('hidden', state.claims.length === 0);
       }
 
       /* ============================================================
@@ -3582,6 +4058,14 @@
         document.getElementById('print-card-url').textContent = normalizeUrl(state.settings.hostUrl);
         const printCount = document.getElementById('print-card-count');
         if (printCount) printCount.textContent = `${totalPossible} Surprises · Good All 2027`;
+
+        const heroSub = document.getElementById('hero-sub');
+        if (heroSub) {
+          const left = remainingCount();
+          heroSub.textContent = left === 0 && state.claims.length > 0
+            ? 'Every one used · that was the whole idea'
+            : `${left} ${left === 1 ? 'surprise' : 'surprises'} waiting · I've got everything else`;
+        }
 
         const badge = document.getElementById('nav-claimed-badge');
         if (state.claims.length > 0) {
@@ -3614,14 +4098,14 @@
             return;
           } catch (e) {}
         }
-        box.innerHTML = '<span style="font-size:0.65rem; font-weight:700; color:#8E7FA2;">QR Ready</span>';
+        box.innerHTML = '<span style="font-size:0.6rem; font-weight:700; color:#8E7FA2; text-align:center;">QR not loaded yet</span>';
       }
+
+      /* The QR library loads after this script, so draw it again once everything has arrived */
+      window.addEventListener('load', renderRevealQR);
 
       function renderStudio() {
         document.getElementById('cfg-recipient').value = state.settings.recipient || '';
-        const phoneEl = document.getElementById('cfg-phone');
-        if (phoneEl) phoneEl.value = state.settings.notifyPhone || '';
-        document.getElementById('cfg-email').value = state.settings.notifyEmail || '';
         document.getElementById('cfg-webhook').value = state.settings.webhookUrl || '';
         document.getElementById('cfg-letter').value = state.settings.letter || '';
         document.getElementById('cfg-host-url').value = state.settings.hostUrl || '';
@@ -3645,67 +4129,124 @@
         `).join('');
       }
 
-      function formatClaimMessage(claim) {
-        return [
-          `Surprise claimed: ${claim.passTitle}`,
-          `Date: ${claim.date || 'Flexible'} (${claim.timing})`,
-          claim.preference ? `Note: ${claim.preference}` : null,
-          `— Sent from I'm Loved (2027)`
-        ].filter(Boolean).join('\n');
+      /* ============================================================
+         TELLING DEVIN — every claim is sent automatically and
+         retried in the background until it lands. She never has to
+         text, copy or forward anything.
+         ============================================================ */
+      function b64urlEncode(bytes) {
+        let s = '';
+        for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+        return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       }
 
-      async function sendAutomaticNotification(claim, isTest) {
+      function b64urlDecode(str) {
+        const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      async function pipeBytes(bytes, transform) {
+        const stream = new Blob([bytes]).stream().pipeThrough(transform);
+        return new Uint8Array(await new Response(stream).arrayBuffer());
+      }
+
+      /* A compact snapshot of her progress. It rides along on every alert to Devin, so if
+         her phone is ever replaced or wiped, Devin can send her a link that restores everything. */
+      async function encodeBackup(withMemories) {
+        const snap = {
+          v: 1,
+          c: state.claims.map(c => [
+            c.id, c.passId, state.passes.some(p => p.id === c.passId) ? '' : c.passTitle,
+            isIsoDate(c.date) ? c.date : '', c.timing || '',
+            c.preference || '', c.status === 'completed' ? 1 : 0, c.createdAt || 0,
+            withMemories ? (c.memory || '') : ''
+          ]),
+          r: { p: state.room.palette, d: state.room.placed, s: state.room.secretUnlocked },
+          s: state.seen
+        };
+        let bytes = new TextEncoder().encode(JSON.stringify(snap));
+        let tag = 'j';
+        if (typeof CompressionStream === 'function') {
+          try { bytes = await pipeBytes(bytes, new CompressionStream('deflate-raw')); tag = 'z'; } catch (e) {}
+        }
+        return tag + b64urlEncode(bytes);
+      }
+
+      async function buildRestoreUrl() {
+        const base = normalizeUrl(state.settings.hostUrl).replace(/[#?].*$/, '').replace(/\/+$/, '') + '/#restore=';
+        let url = base + await encodeBackup(BACKUP_INCLUDES_NOTES);
+        if (url.length > 3600 && BACKUP_INCLUDES_NOTES) url = base + await encodeBackup(false);
+        return url.length > 3600 ? '' : url;
+      }
+
+      async function decodeBackup(code) {
+        let bytes = b64urlDecode(code.slice(1));
+        if (code[0] === 'z') bytes = await pipeBytes(bytes, new DecompressionStream('deflate-raw'));
+        const snap = JSON.parse(new TextDecoder().decode(bytes));
+        if (!snap || snap.v !== 1 || !Array.isArray(snap.c)) throw new Error('bad backup');
+        const str = (v, max) => String(v == null ? '' : v).slice(0, max);
+        const room = snap.r || {};
+        return {
+          claims: snap.c.filter(Array.isArray).slice(0, 200).map(row => ({
+            id: str(row[0], 60) || ('claim_' + Math.random().toString(36).slice(2)),
+            passId: str(row[1], 80),
+            passTitle: str(row[2], 160) || (state.passes.find(p => p.id === row[1]) || {}).title || 'A surprise',
+            date: isIsoDate(row[3]) ? row[3] : '',
+            timing: str(row[4], 40),
+            preference: str(row[5], 600),
+            status: row[6] ? 'completed' : 'scheduled',
+            createdAt: Number(row[7]) || Date.now(),
+            memory: str(row[8], 2000),
+            notify: 'sent'
+          })),
+          room: {
+            palette: str(room.p, 40) || 'sunroom',
+            placed: Array.isArray(room.d) ? room.d.map(x => str(x, 60)) : ['decor-lights'],
+            secretUnlocked: Array.isArray(room.s) ? room.s.map(x => str(x, 60)) : []
+          },
+          seen: Array.isArray(snap.s) ? snap.s.map(x => str(x, 80)) : []
+        };
+      }
+
+      /* msg: { kind, title, content, fields, text, color, silent } */
+      async function postToDevin(msg) {
         const rawUrl = String(state.settings.webhookUrl || '').trim();
         if (!rawUrl || !/^https:\/\//i.test(rawUrl)) return { ok: false, skipped: true };
-        const messageText = isTest
-          ? `Test alert from I'm Loved — Discord notifications are live.`
-          : formatClaimMessage(claim);
-
+        const lower = rawUrl.toLowerCase();
+        const signal = (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(15000) : undefined;
         try {
           let resp;
-          const lower = rawUrl.toLowerCase();
           if (lower.includes('ntfy.sh/')) {
-            resp = await fetch(rawUrl, {
-              method: 'POST',
-              headers: { 'Title': isTest ? "I'm Loved Test" : ('Surprise Claimed: ' + claim.passTitle) },
-              body: messageText
-            });
+            resp = await fetch(rawUrl, { method: 'POST', signal, headers: { 'Title': "I'm Loved" }, body: msg.text || msg.title });
           } else if (lower.includes('discord.com/api/webhooks/') || lower.includes('discordapp.com/api/webhooks/')) {
-            const pass = !isTest && claim ? state.passes.find(p => p.id === claim.passId) : null;
-            const fields = isTest
-              ? [{ name: 'Status', value: 'Connected and ready for Christmas 2026!', inline: false }]
-              : [
-                  { name: 'Surprise', value: claim.passTitle, inline: false },
-                  { name: 'Date & Window', value: `${claim.date || 'Flexible'} · ${claim.timing}`, inline: true },
-                  { name: 'Location', value: pass ? pass.location : 'Planned by Devin', inline: true },
-                  ...(claim.preference ? [{ name: 'Request', value: claim.preference, inline: false }] : [])
-                ];
-            resp = await fetch(rawUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                username: "I'm Loved",
-                content: isTest ? `Test alert from **I'm Loved**` : `She just claimed **${claim.passTitle}**!`,
-                embeds: [{
-                  title: isTest ? 'Webhook Connected' : claim.passTitle,
-                  color: 0xE46489,
-                  fields,
-                  footer: { text: "I'm Loved · rachel.fraze.family" },
-                  timestamp: new Date().toISOString()
-                }]
-              })
-            });
+            const embed = {
+              title: String(msg.title || "I'm Loved").slice(0, 250),
+              color: msg.color || 0xE46489,
+              fields: msg.fields || [],
+              footer: { text: "I'm Loved · rachel.fraze.family" },
+              timestamp: new Date().toISOString()
+            };
+            if (msg.kind !== 'test') {
+              let restoreUrl = '';
+              try { restoreUrl = await buildRestoreUrl(); } catch (e) {}
+              if (restoreUrl) {
+                embed.description = restoreUrl.length <= 1500
+                  ? `[Backup of her app as of now](${restoreUrl}). If her phone ever loses its progress, send her this link.`
+                  : 'Backup of her app as of now. If her phone ever loses its progress, send her this link:\n```' + restoreUrl + '```';
+              }
+            }
+            const body = { username: "I'm Loved", content: String(msg.content || '').slice(0, 1900), embeds: [embed] };
+            if (msg.silent) body.flags = 4096;
+            resp = await fetch(rawUrl, { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
           } else {
             resp = await fetch(rawUrl, {
               method: 'POST',
+              signal,
               headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify({
-                event: isTest ? 'test_alert' : 'pass_claimed',
-                subject: isTest ? "I'm Loved Test" : ('Surprise Claimed: ' + claim.passTitle),
-                message: messageText,
-                content: messageText,
-                text: messageText
-              })
+              body: JSON.stringify({ event: msg.kind, subject: msg.title, message: msg.text, content: msg.text, text: msg.text })
             });
           }
           return resp.ok ? { ok: true } : { ok: false, reason: 'HTTP ' + resp.status };
@@ -3713,6 +4254,132 @@
           return { ok: false, reason: 'Could not reach webhook' };
         }
       }
+
+      function messageForClaim(claim) {
+        const pass = state.passes.find(p => p.id === claim.passId);
+        const when = claimWhenText(claim, true);
+        const total = getTotalPossiblePasses();
+        const fields = [
+          { name: 'When', value: when, inline: true },
+          { name: 'Where', value: (pass && pass.location) || 'Planned by you', inline: true }
+        ];
+        if (claim.preference) fields.push({ name: 'She asked for', value: String(claim.preference).slice(0, 900), inline: false });
+        fields.push({
+          name: 'Tally',
+          value: `${pass ? `${pass.remainingUses} of ${pass.totalUses} of these left · ` : ''}${state.claims.length} of ${total} used so far`,
+          inline: false
+        });
+        const content = isIsoDate(claim.date)
+          ? `💝 She just claimed **${claim.passTitle}** for **${when}**.`
+          : `💝 She just claimed **${claim.passTitle}** and would like you to pick the day.`;
+        return {
+          kind: 'claim',
+          title: claim.passTitle,
+          content,
+          fields,
+          text: `She claimed: ${claim.passTitle}\nWhen: ${when}${claim.preference ? '\nShe asked for: ' + claim.preference : ''}`
+        };
+      }
+
+      const sendingClaimIds = new Set();
+      let retryTimer = null;
+      let retryDelay = 20000;
+      let flushing = false;
+
+      function notifyLabel(claim) {
+        if (claim.notify !== 'pending') {
+          return { cls: 'status-done', text: 'Devin knows ✓', long: "Devin knows. It's all handled from here." };
+        }
+        if (!claim.notifyTried) {
+          return { cls: 'status-scheduled', text: 'Telling Devin…', long: 'Telling Devin…' };
+        }
+        // Something for today cannot wait: say so after a few minutes instead of a few hours
+        const patience = claim.date === todayYmd() ? 3 * 60 * 1000 : 6 * 3600 * 1000;
+        if (Date.now() - (claim.createdAt || 0) > patience) {
+          const stale = "This one hasn't reached Devin yet. Worth a mention in person.";
+          return { cls: 'status-scheduled', text: stale, long: stale };
+        }
+        return {
+          cls: 'status-scheduled',
+          text: 'Getting word to Devin…',
+          long: 'Saved. Still getting word to Devin. It keeps trying whenever this app is open.'
+        };
+      }
+
+      function updateNotifyUI(claim) {
+        const label = notifyLabel(claim);
+        document.querySelectorAll('[data-notify-for]').forEach(el => {
+          if (el.dataset.notifyFor !== claim.id) return;
+          el.classList.remove('status-done', 'status-scheduled');
+          el.classList.add(label.cls);
+          el.textContent = el.dataset.long ? label.long : label.text;
+        });
+      }
+
+      function hasUndelivered() {
+        return state.claims.some(c => c.notify === 'pending') || state.outbox.length > 0;
+      }
+
+      function scheduleRetry() {
+        if (retryTimer) return;
+        retryTimer = setTimeout(() => {
+          retryTimer = null;
+          retryDelay = Math.min(retryDelay * 2, 300000);
+          flushOutbox();
+        }, retryDelay);
+      }
+
+      async function deliverClaim(claim) {
+        if (!claim || claim.notify !== 'pending' || sendingClaimIds.has(claim.id)) return;
+        sendingClaimIds.add(claim.id);
+        const res = await postToDevin(messageForClaim(claim));
+        sendingClaimIds.delete(claim.id);
+        const live = state.claims.find(c => c.id === claim.id);
+        if (live) {
+          if (res.ok) {
+            live.notify = 'sent';
+            live.notifiedAt = Date.now();
+          } else {
+            live.notifyTried = true;
+          }
+          saveState();
+          updateNotifyUI(live);
+          if (activeView === 'home') renderHomeStatus();
+        }
+        if (!res.ok) scheduleRetry();
+      }
+
+      /* Sends anything Devin has not received yet: claims first (oldest first), then notices */
+      async function flushOutbox() {
+        if (flushing) return;
+        flushing = true;
+        try {
+          const pending = state.claims.filter(c => c.notify === 'pending').reverse();
+          for (const c of pending) await deliverClaim(c);
+          while (state.outbox.length && !state.claims.some(c => c.notify === 'pending')) {
+            const notice = state.outbox[0];
+            const res = await postToDevin(notice);
+            if (!res.ok) break;
+            state.outbox = state.outbox.filter(n => n.id !== notice.id);
+            saveState();
+          }
+        } finally {
+          flushing = false;
+        }
+        if (hasUndelivered()) scheduleRetry();
+        else retryDelay = 20000;
+      }
+
+      function queueNotice(msg) {
+        state.outbox.push(Object.assign({ id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) }, msg));
+        saveState();
+        flushOutbox();
+      }
+
+      window.addEventListener('online', () => { retryDelay = 20000; flushOutbox(); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && hasUndelivered()) { retryDelay = 20000; flushOutbox(); }
+      });
 
       /* ============================================================
          NO-REPEAT GACHA CAPSULE MACHINE WITH EXTENDED BUILDUP (~2.5s)
@@ -3722,6 +4389,7 @@
         gachaTimers = [];
       }
 
+      /* Surprises she has not met yet come up first; after that, no repeats until the deck runs out */
       function pickNextGachaPass(available) {
         if (available.length <= 1) {
           lastGachaPassId = available[0] ? available[0].id : null;
@@ -3730,11 +4398,15 @@
         const availIds = new Set(available.map(p => p.id));
         gachaDeck = gachaDeck.filter(id => availIds.has(id));
         if (gachaDeck.length === 0) {
-          gachaDeck = available.map(p => p.id);
-          for (let i = gachaDeck.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [gachaDeck[i], gachaDeck[j]] = [gachaDeck[j], gachaDeck[i]];
-          }
+          const shuffle = arr => {
+            for (let i = arr.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+          };
+          const ids = available.map(p => p.id);
+          gachaDeck = shuffle(ids.filter(id => !state.seen.includes(id))).concat(shuffle(ids.filter(id => state.seen.includes(id))));
           if (gachaDeck[0] === lastGachaPassId && gachaDeck.length > 1) {
             const swapIdx = 1 + Math.floor(Math.random() * (gachaDeck.length - 1));
             [gachaDeck[0], gachaDeck[swapIdx]] = [gachaDeck[swapIdx], gachaDeck[0]];
@@ -3748,7 +4420,8 @@
       function launchGacha() {
         const available = state.passes.filter(p => p.remainingUses > 0);
         if (!available.length) {
-          showToast('All 24 surprises have been redeemed! Check My Room.');
+          if (state.claims.length) openYearModal();
+          else showToast('Nothing left to spin for right now.');
           return;
         }
         const pick = pickNextGachaPass(available);
@@ -3799,18 +4472,21 @@
         gachaTimers.push(setTimeout(() => {
           playChime('fanfare');
           fireConfetti('mega');
+          const firstMeeting = !state.seen.includes(pick.id);
+          markSeen([pick.id]);
           const decor = getDecorForPass(pick.id);
+          const decorIsNew = decor && !getUnlockedDecorIds().has(decor.id);
           stage.innerHTML = `
             <div style="display:flex; flex-direction:column; gap:14px; animation:popIn 0.28s var(--ease-bounce);">
-              <p style="margin:0; font-family:var(--font-bubble); font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--meadow-ink);">Surprise Unlocked · Host: ${escapeHtml(pick.host || 'Teddy')}</p>
-              <img src="${getPassArt(pick)}" alt="${escapeHtml(pick.title)}" style="width:100%; height:186px; border-radius:20px; object-fit:cover; border:2.5px solid var(--border-strong);" />
+              <p style="margin:0; font-family:var(--font-bubble); font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--meadow-ink);">${firstMeeting ? 'A new one' : 'This one again'} · from ${escapeHtml(pick.host || 'Teddy')}</p>
+              <img src="${getPassArt(pick)}" alt="" style="width:100%; height:186px; border-radius:20px; object-fit:cover; border:2.5px solid var(--border-strong);" />
               <div>
                 <h3 class="bubble-h2" style="font-size:1.28rem;">${escapeHtml(pick.title)}</h3>
                 <p style="margin:4px 0 0; font-size:0.82rem; font-weight:700; color:var(--ink-3);">${escapeHtml(pick.duration)} · ${escapeHtml(pick.location)}</p>
-                ${decor ? `<p style="margin:6px 0 0; font-family:var(--font-bubble); font-size:0.78rem; color:var(--berry-ink);">Redeeming unlocks ${decor.icon} ${escapeHtml(decor.name)} for My Room</p>` : ''}
+                ${decorIsNew ? `<p style="margin:6px 0 0; font-family:var(--font-bubble); font-size:0.78rem; color:var(--berry-ink);">Comes with ${decor.icon} ${escapeHtml(decor.name)} for My Room</p>` : ''}
               </div>
               <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-                <button id="btn-gacha-open" type="button" class="btn btn-meadow">Open &amp; Claim</button>
+                <button id="btn-gacha-open" type="button" class="btn btn-meadow">Take a Look</button>
                 <button id="btn-gacha-respin" type="button" class="btn btn-honey">Spin Again</button>
               </div>
             </div>`;
@@ -3825,18 +4501,25 @@
       /* ============================================================
          MODALS: LETTER, PASS CLAIM, REDEEMED KEEPSAKE
          ============================================================ */
-      function openLetter() {
+      function openLetter(opts) {
+        const first = !!(opts && opts.first);
         const modal = document.getElementById('modal-letter');
         const body = document.getElementById('vn-letter-box');
+        const closeBtn = document.getElementById('btn-letter-close');
         const fullText = state.settings.letter || '';
         if (typewriterTimer) clearInterval(typewriterTimer);
         body.textContent = '';
+        if (closeBtn) closeBtn.textContent = first ? 'See what I made you' : 'Close';
         modal.classList.remove('hidden');
-        playChime('fanfare');
+        modal.querySelector('.modal-panel').scrollTop = 0;
+        playChime(first ? 'mood' : 'fanfare');
+        if (!prefs.letterSeen) { prefs.letterSeen = true; savePrefs(); }
 
+        // The first reading types out slowly enough to read along; tap to show it all
+        const step = first ? 2 : 5;
         let idx = 0;
         typewriterTimer = setInterval(() => {
-          idx += 5;
+          idx += step;
           if (idx >= fullText.length) {
             body.textContent = fullText;
             clearInterval(typewriterTimer);
@@ -3847,261 +4530,440 @@
         }, 15);
       }
 
+      function closePassModal() {
+        document.getElementById('modal-pass').classList.add('hidden');
+      }
+
+      function showPassModal() {
+        const modal = document.getElementById('modal-pass');
+        modal.classList.remove('hidden');
+        modal.querySelector('.modal-panel').scrollTop = 0;
+      }
+
+      function passHeaderHtml(artSrc, title, subline, chipHtml) {
+        return `
+          <div style="position:relative; height:172px; overflow:hidden; border-radius:24px 24px 0 0;">
+            <img src="${artSrc}" alt="" style="width:100%; height:100%; object-fit:cover;" />
+            <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(30,19,43,0.18), rgba(30,19,43,0.74));"></div>
+            <div style="position:absolute; bottom:14px; left:18px; right:18px; color:#FFFDF8;">
+              ${chipHtml || ''}
+              <h3 style="margin:2px 0; font-family:var(--font-bubble); font-size:1.32rem; font-weight:700; line-height:1.15; text-shadow:0 2px 6px rgba(0,0,0,0.4);">${escapeHtml(title)}</h3>
+              <p id="pass-header-sub" style="margin:0; font-size:0.8rem; font-weight:700; opacity:0.94;">${escapeHtml(subline)}</p>
+            </div>
+          </div>`;
+      }
+
+      /* A surprise she has already claimed: when it is, whether Devin knows, and her memory of it */
       function openClaimKeepsakeModal(claimId) {
         const claim = state.claims.find(c => c.id === claimId);
         if (!claim) return;
         const pass = state.passes.find(p => p.id === claim.passId);
         const artSrc = pass ? getPassArt(pass) : ART.teddy;
-        const decor = getDecorForPass(claim.passId);
         const isDone = claim.status === 'completed';
-        const msg = formatClaimMessage(claim);
-        const cleanPhone = String(state.settings.notifyPhone || '').replace(/[^\d+]/g, '');
-        const smsHref = cleanPhone
-          ? `sms:${encodeURIComponent(cleanPhone)}?&body=${encodeURIComponent(msg)}`
-          : `sms:?&body=${encodeURIComponent(msg)}`;
+        const hasDate = isIsoDate(claim.date);
+        const calUrl = isDone ? '' : calendarUrlForClaim(claim);
+        const label = notifyLabel(claim);
+        const partOptions = ['Any time', 'Morning', 'Afternoon', 'Evening'];
+        if (claim.timing === 'Tonight') partOptions.push('Tonight');
+        const currentPart = partOptions.includes(claim.timing) ? claim.timing : 'Any time';
+        const chip = `<span class="status-chip ${isDone ? 'status-done' : 'status-scheduled'}" style="margin-bottom:6px;">${isDone ? 'Done' : hasDate ? 'Booked' : 'Picking a day'}</span>`;
 
         const container = document.getElementById('modal-pass-content');
         container.innerHTML = `
           <div>
-            <div style="position:relative; height:172px; overflow:hidden; border-radius:24px 24px 0 0;">
-              <img src="${artSrc}" alt="${escapeHtml(claim.passTitle)}" style="width:100%; height:100%; object-fit:cover;" />
-              <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(30,19,43,0.18), rgba(30,19,43,0.74));"></div>
-              <div style="position:absolute; bottom:14px; left:18px; right:18px; color:#FFFDF8;">
-                <span class="status-chip ${isDone ? 'status-done' : 'status-scheduled'}" style="margin-bottom:6px;">${isDone ? 'Completed' : 'Booked'}</span>
-                <h3 style="margin:2px 0; font-family:var(--font-bubble); font-size:1.3rem; font-weight:700; line-height:1.15;">${escapeHtml(claim.passTitle)}</h3>
-                <p style="margin:0; font-size:0.8rem; font-weight:700; opacity:0.94;">${escapeHtml(claim.date || 'Flexible')} · ${escapeHtml(claim.timing)}</p>
-              </div>
-            </div>
-            <div style="padding:18px 20px 24px; display:flex; flex-direction:column; gap:13px;">
-              ${decor ? `<p style="margin:0; padding:10px 14px; border-radius:16px; background:var(--meadow-soft); color:var(--meadow-ink); font-family:var(--font-bubble); font-size:0.84rem; font-weight:600;">Unlocked ${decor.icon} ${escapeHtml(decor.name)} in My Room</p>` : ''}
-              ${claim.preference ? `<p style="margin:0; font-size:0.88rem; font-weight:600; color:var(--ink-2);"><strong>Your request:</strong> ${escapeHtml(claim.preference)}</p>` : ''}
+            ${passHeaderHtml(artSrc, claim.passTitle, claimWhenText(claim), chip)}
+            <div class="pass-body">
+              <div><span data-notify-for="${escapeHtml(claim.id)}" class="status-chip ${label.cls}">${escapeHtml(label.text)}</span></div>
+              ${claim.preference ? `<p style="margin:0; font-size:0.88rem; font-weight:600; color:var(--ink-2);"><strong>You asked for:</strong> ${escapeHtml(claim.preference)}</p>` : ''}
+              ${isDone ? '' : `
               <div>
-                <label class="field-label" for="modal-memory-input">2027 Memory Note</label>
-                <div style="display:flex; gap:8px;">
-                  <input id="modal-memory-input" type="text" value="${escapeHtml(claim.memory || '')}" placeholder="Jot down what you sewed, ate, watched, or loved..." class="field-input" />
-                  <button id="btn-modal-save-mem" type="button" class="btn btn-meadow btn-sm" style="flex-shrink:0;">Save</button>
+                <label class="field-label" for="keep-date">${hasDate ? 'The day' : 'Know the day already? Add it here'}</label>
+                <div class="date-fields" style="margin-top:0;">
+                  <input id="keep-date" type="date" value="${hasDate ? claim.date : ''}" class="field-input" />
+                  <select id="keep-part" class="field-select" aria-label="Part of the day">
+                    ${partOptions.map(t => `<option value="${escapeHtml(t)}" ${t === currentPart ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+                  </select>
                 </div>
+              </div>`}
+              <div>
+                <label class="field-label" for="modal-memory-input">What do you want to remember?</label>
+                <textarea id="modal-memory-input" rows="3" class="field-textarea" placeholder="What you sewed, ate, watched, or loved…">${escapeHtml(claim.memory || '')}</textarea>
+                <p id="memory-saved-tag" class="sub-copy" style="margin:4px 0 0; min-height:1.2em; font-size:0.74rem;">${BACKUP_INCLUDES_NOTES ? 'Devin keeps a backup copy of these, so they are never lost.' : 'Just for you. This stays on your phone.'}</p>
               </div>
-              <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:6px; border-top:2px dashed var(--border);">
-                <a href="${smsHref}" class="btn btn-berry btn-sm">Text Devin</a>
-                <button id="btn-modal-ics" type="button" class="btn btn-honey btn-sm">Add to Cal</button>
-                <button id="btn-modal-copy" type="button" class="btn btn-cream btn-sm">${ICONS.copy}<span>Copy</span></button>
-                <button id="btn-modal-done" type="button" class="btn btn-meadow btn-sm">${ICONS.check}<span>${isDone ? 'Reopen' : 'Mark Done'}</span></button>
-                <button id="btn-modal-release" type="button" class="btn btn-ghost btn-sm" title="Return surprise" aria-label="Return surprise">${ICONS.trash}</button>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                ${isDone
+                  ? `<button id="btn-modal-done" type="button" class="btn btn-cream btn-sm">Not done yet</button>`
+                  : `<button id="btn-modal-done" type="button" class="btn btn-meadow btn-sm">${ICONS.check}<span>Mark done</span></button>`}
+                ${calUrl ? `<a href="${escapeHtml(calUrl)}" target="_blank" rel="noopener" class="btn btn-honey btn-sm">Add to calendar</a>` : ''}
+              </div>
+              <div id="return-zone" style="text-align:center; padding-top:6px; border-top:2px dashed var(--border);">
+                <button id="btn-modal-release" type="button" class="link-btn">Give this one back</button>
               </div>
             </div>
           </div>
         `;
+        showPassModal();
 
-        document.getElementById('modal-pass').classList.remove('hidden');
-
-        document.getElementById('btn-modal-save-mem').addEventListener('click', () => {
-          claim.memory = document.getElementById('modal-memory-input').value.trim();
-          saveState();
-          playChime('pop');
-          showToast('Memory saved!');
+        const memInput = document.getElementById('modal-memory-input');
+        const memTag = document.getElementById('memory-saved-tag');
+        let memTimer = null;
+        const saveMemory = () => {
+          if (memTimer) { clearTimeout(memTimer); memTimer = null; }
+          const val = memInput.value.trim();
+          if (val === (claim.memory || '')) return;
+          claim.memory = val;
+          memTag.textContent = saveState() ? 'Saved ✓' : "Couldn't save on this phone — storage is full.";
+        };
+        memInput.addEventListener('input', () => {
+          memTag.textContent = '';
+          if (memTimer) clearTimeout(memTimer);
+          memTimer = setTimeout(saveMemory, 600);
         });
-        document.getElementById('btn-modal-ics').addEventListener('click', () => downloadClaimICS(claim));
-        document.getElementById('btn-modal-copy').addEventListener('click', () => copyText(msg, 'Copied message for Devin'));
+        memInput.addEventListener('blur', saveMemory);
+
+        const dateInput = document.getElementById('keep-date');
+        const partInput = document.getElementById('keep-part');
+        const onDayChange = () => {
+          saveMemory();
+          const newDate = isIsoDate(dateInput.value) ? dateInput.value : '';
+          const newPart = partInput.value;
+          if (newDate === (isIsoDate(claim.date) ? claim.date : '') && newPart === currentPart) return;
+          claim.date = newDate;
+          claim.timing = newPart;
+          saveState();
+          renderAll();
+          if (roomBuddyId === 'teddy' && !activeMood) renderCompanionWindow();
+          // If the claim itself has not reached Devin yet, it will carry the new day when it does
+          if (claim.notify !== 'pending') {
+            const when = claimWhenText(claim, true);
+            queueNotice({
+              kind: 'date',
+              silent: true,
+              title: claim.passTitle,
+              color: 0xF2AC3B,
+              content: newDate
+                ? `📅 The day for **${claim.passTitle}** is now **${when}**.`
+                : `📅 She cleared the day for **${claim.passTitle}**. Back to you picking.`,
+              text: `${claim.passTitle}: ${when}`
+            });
+          }
+          openClaimKeepsakeModal(claim.id);
+        };
+        if (dateInput) dateInput.addEventListener('change', onDayChange);
+        if (partInput) partInput.addEventListener('change', () => { if (isIsoDate(dateInput.value)) onDayChange(); });
+
         document.getElementById('btn-modal-done').addEventListener('click', () => {
+          saveMemory();
           claim.status = claim.status === 'completed' ? 'scheduled' : 'completed';
           saveState();
           renderAll();
+          if (roomBuddyId === 'teddy' && !activeMood) renderCompanionWindow();
           if (claim.status === 'completed') { playChime('fanfare'); fireConfetti('normal'); }
           openClaimKeepsakeModal(claim.id);
         });
+
+        // Giving one back always asks first, and Devin hears about it
         document.getElementById('btn-modal-release').addEventListener('click', () => {
-          const idx = state.claims.findIndex(c => c.id === claim.id);
-          if (idx !== -1) {
+          saveMemory();
+          const zone = document.getElementById('return-zone');
+          zone.innerHTML = `
+            <p style="margin:0 0 10px; font-size:0.86rem; font-weight:700; color:var(--ink-2);">
+              Give back “${escapeHtml(claim.passTitle)}”? It goes back with your other surprises and Devin gets a heads-up.${claim.memory ? ' The note you wrote here will be removed.' : ''}
+            </p>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+              <button id="btn-release-yes" type="button" class="btn btn-berry btn-sm">Yes, give it back</button>
+              <button id="btn-release-no" type="button" class="btn btn-cream btn-sm">Keep it</button>
+            </div>`;
+          zone.scrollIntoView({ block: 'nearest' });
+          document.getElementById('btn-release-no').addEventListener('click', () => openClaimKeepsakeModal(claim.id));
+          document.getElementById('btn-release-yes').addEventListener('click', () => {
+            const idx = state.claims.findIndex(c => c.id === claim.id);
+            if (idx === -1) return;
+            const devinHeard = claim.notify !== 'pending' || sendingClaimIds.has(claim.id);
+            const when = claimWhenText(claim, true);
             state.claims.splice(idx, 1);
             if (pass) pass.remainingUses = Math.min(pass.totalUses, pass.remainingUses + 1);
             saveState();
+            if (devinHeard) {
+              queueNotice({
+                kind: 'return',
+                title: claim.passTitle,
+                color: 0x8E7FA2,
+                content: `↩️ She handed back **${claim.passTitle}**${isIsoDate(claim.date) ? ` (it was ${when})` : ''}. Nothing to plan for that one now.`,
+                text: `She handed back: ${claim.passTitle}`
+              });
+            }
             renderAll();
-            document.getElementById('modal-pass').classList.add('hidden');
-            showToast('Returned surprise to your 2027 pool');
-          }
+            if (roomBuddyId === 'teddy' && !activeMood) renderCompanionWindow();
+            closePassModal();
+            showToast("It's back whenever you want it.");
+          });
         });
       }
 
-      function openPassModal(passId, recentClaim) {
+      /* Shown right after she claims: it's hers, and whether Devin knows yet */
+      function showClaimConfirmation(pass, claim, newDecor) {
+        const container = document.getElementById('modal-pass-content');
+        const label = notifyLabel(claim);
+        const calUrl = calendarUrlForClaim(claim);
+        container.innerHTML = `
+          <div style="padding:26px 22px 26px; text-align:center; display:flex; flex-direction:column; gap:14px;">
+            <img src="${getPassArt(pass)}" alt="" style="width:84px; height:84px; object-fit:cover; border-radius:24px; margin:0 auto; border:2.5px solid var(--honey); box-shadow:0 4px 0 var(--honey-lip);" />
+            <div>
+              <p style="margin:0; font-family:var(--font-bubble); font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--meadow-ink);">It's yours</p>
+              <h3 class="bubble-h2" style="font-size:1.38rem; margin-top:4px;">${escapeHtml(pass.title)}</h3>
+              <p style="margin:4px 0 0; font-size:0.9rem; font-weight:700; color:var(--ink-2);">${escapeHtml(claimWhenText(claim))}</p>
+              ${newDecor ? `<p style="margin:8px 0 0; font-family:var(--font-bubble); font-size:0.88rem; color:var(--berry-ink);">New for your room: ${newDecor.icon} ${escapeHtml(newDecor.name)}</p>` : ''}
+            </div>
+            <div><span data-notify-for="${escapeHtml(claim.id)}" data-long="1" class="notify-note ${label.cls}">${escapeHtml(label.long)}</span></div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
+              <button id="btn-go-my-room" type="button" class="btn btn-meadow btn-sm">See it in My Room</button>
+              ${calUrl ? `<a href="${escapeHtml(calUrl)}" target="_blank" rel="noopener" class="btn btn-honey btn-sm">Add to calendar</a>` : ''}
+            </div>
+          </div>`;
+        showPassModal();
+        document.getElementById('btn-go-my-room').addEventListener('click', () => {
+          closePassModal();
+          switchView('room', { noScroll: true });
+          const card = document.getElementById('keepsakes-card');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      /* A surprise she can claim. She either names a day or hands the planning to Devin. */
+      function openPassModal(passId) {
         const pass = state.passes.find(p => p.id === passId);
         if (!pass) return;
+        markSeen([pass.id]);
         const container = document.getElementById('modal-pass-content');
-        const artSrc = getPassArt(pass);
         const decor = getDecorForPass(pass.id);
-
-        if (recentClaim) {
-          const msg = formatClaimMessage(recentClaim);
-          const cleanPhone = String(state.settings.notifyPhone || '').replace(/[^\d+]/g, '');
-          const smsHref = cleanPhone
-            ? `sms:${encodeURIComponent(cleanPhone)}?&body=${encodeURIComponent(msg)}`
-            : `sms:?&body=${encodeURIComponent(msg)}`;
-          const mailtoHref = state.settings.notifyEmail
-            ? `mailto:${encodeURIComponent(state.settings.notifyEmail)}?subject=${encodeURIComponent('2027 Surprise Claimed: ' + pass.title)}&body=${encodeURIComponent(msg)}`
-            : '';
-
-          container.innerHTML = `
-            <div style="padding:24px 22px 26px; text-align:center; display:flex; flex-direction:column; gap:15px;">
-              <img src="${ART.teddy}" alt="Teddy" style="width:76px; height:76px; border-radius:24px; margin:0 auto; border:2.5px solid var(--honey); box-shadow:0 4px 0 var(--honey-lip);" />
-              <div>
-                <p style="margin:0; font-family:var(--font-bubble); font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--meadow-ink);">Booked &amp; Added to My Room!</p>
-                <h3 class="bubble-h2" style="font-size:1.38rem; margin-top:4px;">${escapeHtml(pass.title)}</h3>
-                <p style="margin:4px 0 0; font-size:0.88rem; font-weight:700; color:var(--ink-2);">${escapeHtml(recentClaim.date)} (${escapeHtml(recentClaim.timing)})</p>
-                ${decor ? `<p style="margin:8px 0 0; font-family:var(--font-bubble); font-size:0.88rem; color:var(--berry-ink);">New Room Decor Unlocked: ${decor.icon} ${escapeHtml(decor.name)}!</p>` : ''}
-                <div id="webhook-status-pill" style="display:none; margin-top:10px;"></div>
-              </div>
-              <div class="note-box" style="text-align:left;">
-                <p style="margin:0 0 6px; font-family:var(--font-bubble); font-size:0.74rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--honey-ink);">Message for Devin</p>
-                <pre style="margin:0; white-space:pre-wrap; font-family:var(--font-sans); font-size:0.86rem; font-weight:600; color:var(--ink);">${escapeHtml(msg)}</pre>
-              </div>
-              <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px;">
-                <a href="${smsHref}" class="btn btn-meadow btn-sm">Text Devin</a>
-                <button id="btn-copy-recent-claim" type="button" class="btn btn-cream btn-sm">${ICONS.copy}<span>Copy</span></button>
-                <button id="btn-ics-recent-claim" type="button" class="btn btn-honey btn-sm">Add to Cal</button>
-                ${mailtoHref ? `<a href="${mailtoHref}" class="btn btn-cream btn-sm">${ICONS.mail}<span>Email</span></a>` : ''}
-                <button id="btn-go-my-room" type="button" class="btn btn-berry btn-sm">See in My Room</button>
-              </div>
-            </div>`;
-          document.getElementById('modal-pass').classList.remove('hidden');
-          document.getElementById('btn-copy-recent-claim').addEventListener('click', () => copyText(msg, 'Copied message for Devin'));
-          document.getElementById('btn-ics-recent-claim').addEventListener('click', () => downloadClaimICS(recentClaim));
-          document.getElementById('btn-go-my-room').addEventListener('click', () => {
-            document.getElementById('modal-pass').classList.add('hidden');
-            switchView('room');
-          });
-          return;
-        }
-
+        const isDinner = pass.id === DINNER_PASS_ID;
         const depleted = pass.remainingUses <= 0;
-        const defaultDate = pass.id === 'emergency-dinner-takeover' && new Date().getFullYear() === 2027
-          ? new Date().toISOString().slice(0, 10)
-          : nextWeekendDate2027();
-        const defTiming = pass.defaultTiming || 'Anytime / Devin Picks';
-        const timings = ['Anytime / Devin Picks', 'Tonight', 'Morning', 'Afternoon', 'Evening'];
+
+        const whenOptions = isDinner
+          ? [['tonight', 'Tonight'], ['date', 'Another day'], ['devin', 'Devin, you pick']]
+          : [['devin', 'Devin, you pick'], ['date', 'I have a day in mind']];
+        const whenHints = {
+          tonight: 'Devin hears about it right now.',
+          devin: 'Devin finds a good day and checks it with you.',
+          date: ''
+        };
+        let whenMode = whenOptions[0][0];
+        const picked = new Set();
+        const partOptions = ['Any time', 'Morning', 'Afternoon', 'Evening'];
+        const defaultPart = partOptions.includes(pass.defaultTiming) ? pass.defaultTiming : (isDinner ? 'Evening' : 'Any time');
+
         const quickPicksHtml = Array.isArray(pass.quickPicks) && pass.quickPicks.length
-          ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;">
-              ${pass.quickPicks.map(q => `<button type="button" data-quick-pick="${escapeHtml(q)}" class="filter-pill">+ ${escapeHtml(q)}</button>`).join('')}
+          ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+              ${pass.quickPicks.map(q => `<button type="button" data-quick-pick="${escapeHtml(q)}" class="filter-pill" aria-pressed="false">${escapeHtml(q)}</button>`).join('')}
             </div>`
           : '';
-        const localTipHtml = pass.localTip
-          ? `<p style="margin:0; padding:11px 14px; border-radius:16px; background:var(--bg-soft); border:2px solid var(--border); font-size:0.82rem; font-weight:600; color:var(--ink-2); line-height:1.48;"><strong style="color:var(--ink);">Good to know:</strong> ${escapeHtml(pass.localTip)}</p>`
+        const detailsHtml = pass.localTip
+          ? `<details class="pass-details">
+              <summary>Good to know</summary>
+              <p style="margin:8px 0 0; font-size:0.84rem; font-weight:600; color:var(--ink-2); line-height:1.5;">${escapeHtml(pass.localTip)}</p>
+            </details>`
           : '';
 
         container.innerHTML = `
-          <div>
-            <div style="position:relative; height:176px; overflow:hidden; border-radius:24px 24px 0 0;">
-              <img src="${artSrc}" alt="${escapeHtml(pass.title)}" style="width:100%; height:100%; object-fit:cover;" />
-              <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(30,19,43,0.18), rgba(30,19,43,0.74));"></div>
-              <div style="position:absolute; bottom:14px; left:18px; right:18px; color:#FFFDF8;">
-                <h3 style="margin:2px 0; font-family:var(--font-bubble); font-size:1.35rem; font-weight:700; line-height:1.15; text-shadow:0 2px 6px rgba(0,0,0,0.4);">${escapeHtml(pass.title)}</h3>
-                <p style="margin:0; font-size:0.78rem; font-weight:700; opacity:0.94;">${escapeHtml(pass.duration)} · ${escapeHtml(pass.location)}</p>
-              </div>
-            </div>
-            <div style="padding:18px 20px 24px; display:flex; flex-direction:column; gap:13px;">
+          <form id="claim-pass-form" class="pass-form">
+            ${passHeaderHtml(getPassArt(pass), pass.title, `${pass.duration} · ${pass.location}`)}
+            <div class="pass-body">
               <p style="margin:0; font-size:0.89rem; font-weight:600; color:var(--ink-2);">${escapeHtml(pass.tagline)}</p>
               <div class="note-box">
-                <p style="margin:0 0 4px; font-family:var(--font-bubble); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--honey-ink);">Note from Devin</p>
+                <p style="margin:0 0 4px; font-family:var(--font-bubble); font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--honey-ink);">From Devin</p>
                 <p style="margin:0; font-size:0.92rem; font-weight:700; font-style:italic; color:var(--ink); line-height:1.52;">"${escapeHtml(pass.note)}"</p>
               </div>
-              ${localTipHtml}
-              <div>
-                <p style="margin:0 0 6px; font-family:var(--font-bubble); font-size:0.74rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-3);">Already Handled</p>
-                <div class="handled-list">
-                  ${(pass.handled || []).map(h => `<span class="handled-pill">✓ ${escapeHtml(h)}</span>`).join('')}
-                </div>
+              <div class="handled-list">
+                ${(pass.handled || []).map(h => `<span class="handled-pill">✓ ${escapeHtml(h)}</span>`).join('')}
               </div>
+              ${detailsHtml}
               ${depleted
-                ? `<div style="padding:13px; border-radius:16px; background:var(--bg-soft); text-align:center; font-size:0.86rem; font-weight:700; color:var(--ink-2);">You've redeemed all of these! Check <strong>My Room</strong> to view them.</div>`
-                : `<form id="claim-pass-form" style="padding-top:12px; border-top:2px dashed var(--border-strong); display:flex; flex-direction:column; gap:11px;">
-                    <div class="two-col">
-                      <div>
-                        <label for="claim-date" class="field-label">Target Date</label>
-                        <input id="claim-date" type="date" value="${defaultDate}" class="field-input" />
-                      </div>
-                      <div>
-                        <label for="claim-timing" class="field-label">Time Window</label>
-                        <select id="claim-timing" class="field-select">
-                          ${timings.map(t => `<option value="${escapeHtml(t)}" ${t === defTiming ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
-                        </select>
-                      </div>
+                ? `<div style="padding:13px; border-radius:16px; background:var(--bg-soft); text-align:center; font-size:0.86rem; font-weight:700; color:var(--ink-2);">You've used all of these. They're kept in <strong>My Room</strong>.</div>`
+                : `<div style="padding-top:12px; border-top:2px dashed var(--border-strong);">
+                    <p class="field-label">When would you like it?</p>
+                    <div id="when-row" class="when-row">
+                      ${whenOptions.map(([value, text]) => `<button type="button" data-when="${value}" class="when-chip ${value === whenMode ? 'is-on' : ''}" aria-pressed="${value === whenMode}">${escapeHtml(text)}</button>`).join('')}
                     </div>
-                    <div>
-                      <label for="claim-pref" class="field-label">Optional request (tap an idea or type your own)</label>
-                      <input id="claim-pref" type="text" placeholder="e.g., Chamomile tea, ramen, or a specific shop" class="field-input" />
-                      ${quickPicksHtml}
+                    <div id="claim-date-fields" class="date-fields hidden">
+                      <input id="claim-date" type="date" min="${todayYmd()}" value="${suggestedDateFor(pass)}" class="field-input" aria-label="Day" />
+                      <select id="claim-timing" class="field-select" aria-label="Part of the day">
+                        ${partOptions.map(t => `<option value="${escapeHtml(t)}" ${t === defaultPart ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+                      </select>
                     </div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-top:4px;">
-                      <span style="font-family:var(--font-bubble); font-size:0.84rem; font-weight:700; color:var(--ink-3);">${pass.remainingUses} of ${pass.totalUses} left</span>
-                      <button type="submit" class="btn btn-meadow">Claim This Surprise</button>
-                    </div>
-                  </form>`}
+                    <p id="when-hint" class="sub-copy" style="margin-top:8px; min-height:1.3em;">${escapeHtml(whenHints[whenMode])}</p>
+                  </div>
+                  <div>
+                    <p class="field-label">Anything you'd like? <span style="font-weight:500; color:var(--ink-3);">Optional</span></p>
+                    ${quickPicksHtml}
+                    <input id="claim-pref" type="text" maxlength="300" enterkeyhint="done" placeholder="Or say it in your own words" class="field-input" />
+                  </div>`}
             </div>
-          </div>`;
+            ${depleted ? '' : `
+            <div class="claim-bar">
+              <span class="claim-bar-count">${escapeHtml(pass.remainingUses)} of ${escapeHtml(pass.totalUses)} left</span>
+              <button id="btn-claim-submit" type="submit" class="btn btn-meadow">Claim This Surprise</button>
+            </div>`}
+          </form>`;
+        showPassModal();
+        if (depleted) return;
 
-        document.getElementById('modal-pass').classList.remove('hidden');
+        const form = document.getElementById('claim-pass-form');
+        const dateFields = document.getElementById('claim-date-fields');
+        const hint = document.getElementById('when-hint');
 
-        container.querySelectorAll('[data-quick-pick]').forEach(chip => {
+        document.getElementById('when-row').addEventListener('click', e => {
+          const btn = e.target.closest('[data-when]');
+          if (!btn) return;
+          whenMode = btn.dataset.when;
+          form.querySelectorAll('[data-when]').forEach(b => {
+            const on = b.dataset.when === whenMode;
+            b.classList.toggle('is-on', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+          dateFields.classList.toggle('hidden', whenMode !== 'date');
+          hint.textContent = whenHints[whenMode] || '';
+          playChime('tab');
+        });
+
+        // Idea chips toggle on and off; they never open the keyboard
+        form.querySelectorAll('[data-quick-pick]').forEach(chip => {
           chip.addEventListener('click', () => {
-            const inp = document.getElementById('claim-pref');
-            if (!inp) return;
-            inp.value = chip.dataset.quickPick;
-            inp.focus();
-            playChime('pop');
+            const value = chip.dataset.quickPick;
+            const on = !picked.has(value);
+            if (on) picked.add(value); else picked.delete(value);
+            chip.classList.toggle('is-on', on);
+            chip.setAttribute('aria-pressed', String(on));
+            playChime('tab');
           });
         });
 
-        const form = document.getElementById('claim-pass-form');
-        if (form) {
-          form.addEventListener('submit', e => {
-            e.preventDefault();
-            const dateVal = document.getElementById('claim-date').value;
-            const timingVal = document.getElementById('claim-timing').value;
-            const prefVal = document.getElementById('claim-pref').value.trim();
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const submitBtn = document.getElementById('btn-claim-submit');
+          if (submitBtn.disabled || pass.remainingUses <= 0) return;
+          submitBtn.disabled = true;
 
-            pass.remainingUses = Math.max(0, pass.remainingUses - 1);
-            const newClaim = {
-              id: 'claim_' + Date.now(),
-              passId: pass.id,
-              passTitle: pass.title,
-              date: dateVal || 'Flexible Date',
-              timing: timingVal,
-              preference: prefVal,
-              status: 'scheduled',
-              createdAt: Date.now()
-            };
-            state.claims.unshift(newClaim);
+          let dateVal = '';
+          let timingVal = '';
+          if (whenMode === 'tonight') {
+            dateVal = todayYmd();
+            timingVal = 'Tonight';
+          } else if (whenMode === 'date' && isIsoDate(document.getElementById('claim-date').value)) {
+            dateVal = document.getElementById('claim-date').value;
+            timingVal = document.getElementById('claim-timing').value;
+          }
+          const typed = document.getElementById('claim-pref').value.trim();
+          const prefVal = [...picked].concat(typed ? [typed] : []).join(' · ');
+          const decorIsNew = !!decor && !getUnlockedDecorIds().has(decor.id);
 
-            // Auto-place unlocked room decor!
-            if (decor) {
-              if (!state.room) state.room = { palette: 'sunroom', placed: ['decor-lights'] };
-              if (!state.room.placed.includes(decor.id)) state.room.placed.push(decor.id);
-            }
+          pass.remainingUses = Math.max(0, pass.remainingUses - 1);
+          const newClaim = {
+            id: 'claim_' + Date.now(),
+            passId: pass.id,
+            passTitle: pass.title,
+            date: dateVal,
+            timing: timingVal,
+            preference: prefVal,
+            status: 'scheduled',
+            createdAt: Date.now(),
+            notify: 'pending'
+          };
+          state.claims.unshift(newClaim);
 
-            saveState();
-            renderAll();
-            renderCompanionWindow(`Booked! "${pass.title}" is officially on the calendar${decor ? ' and ' + decor.name + ' is now in My Room!' : '!'}`);
-            playChime('fanfare');
-            fireConfetti('mega');
-            openPassModal(pass.id, newClaim);
+          // Only a first-time decoration is placed and celebrated; repeats leave her room as she set it
+          if (decorIsNew && !state.room.placed.includes(decor.id)) state.room.placed.push(decor.id);
 
-            const pill = document.getElementById('webhook-status-pill');
-            if (state.settings.webhookUrl && /^https:\/\//i.test(state.settings.webhookUrl) && pill) {
-              pill.style.display = 'inline-flex';
-              pill.className = 'status-chip status-scheduled';
-              pill.textContent = 'Notifying Devin...';
-              sendAutomaticNotification(newClaim, false).then(res => {
-                if (!document.getElementById('webhook-status-pill')) return;
-                if (res.ok) {
-                  pill.className = 'status-chip status-done';
-                  pill.textContent = 'Devin was notified automatically!';
-                } else {
-                  pill.className = 'status-chip status-scheduled';
-                  pill.textContent = 'Auto-alert offline — use Text or Copy below';
-                }
-              });
-            }
-          });
+          saveState();
+          activeMood = null;
+          roomBuddyId = homeBuddyId();
+          renderAll();
+          renderCompanionWindow("It's yours! Devin's on it.");
+          playChime('fanfare');
+          fireConfetti('mega');
+          showClaimConfirmation(pass, newClaim, decorIsNew ? decor : null);
+          deliverClaim(newClaim);
+        });
+      }
+
+      /* Her year, read back: every keepsake in order with what she wrote */
+      function openYearModal() {
+        const container = document.getElementById('modal-pass-content');
+        const ordered = [...state.claims].sort((a, b) => {
+          const ka = isIsoDate(a.date) ? a.date : localYmd(new Date(a.createdAt || 0));
+          const kb = isIsoDate(b.date) ? b.date : localYmd(new Date(b.createdAt || 0));
+          return ka < kb ? -1 : ka > kb ? 1 : 0;
+        });
+        const allUsed = remainingCount() === 0 && ordered.length > 0;
+        container.innerHTML = `
+          <div class="pass-body" style="padding-top:26px;">
+            <div>
+              <p style="margin:0; font-family:var(--font-bubble); font-size:0.72rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--berry-ink);">${ordered.length} ${ordered.length === 1 ? 'keepsake' : 'keepsakes'}</p>
+              <h3 class="bubble-h2" style="font-size:1.45rem;">${allUsed ? 'Your year' : 'Your year so far'}</h3>
+            </div>
+            ${allUsed ? `<div class="note-box"><p style="margin:0; font-size:0.95rem; font-weight:700; font-style:italic; color:var(--ink); line-height:1.55; white-space:pre-wrap;">${escapeHtml(FINALE_NOTE)}</p></div>` : ''}
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${ordered.map(c => `
+                <button type="button" data-open-claim="${escapeHtml(c.id)}" class="year-item">
+                  <span class="year-date">${escapeHtml(isIsoDate(c.date) ? friendlyDate(c.date, true) : 'Day not set')}</span>
+                  <span class="year-title">${escapeHtml(c.passTitle)}</span>
+                  ${c.memory ? `<span class="year-memory">“${escapeHtml(c.memory)}”</span>` : ''}
+                </button>`).join('')}
+            </div>
+          </div>`;
+        showPassModal();
+        container.querySelectorAll('[data-open-claim]').forEach(btn => {
+          btn.addEventListener('click', () => openClaimKeepsakeModal(btn.dataset.openClaim));
+        });
+      }
+
+      /* Devin can send a link that puts her progress back (new phone, cleared data) */
+      async function maybeRestoreFromLink() {
+        const match = /^#restore=([A-Za-z0-9_-]+)$/.exec(window.location.hash || '');
+        if (!match) return;
+        // Take the code out of the address bar straight away so it is never replayed
+        try { window.history.replaceState(null, '', window.location.pathname); } catch (e) {}
+        let snap;
+        try {
+          snap = await decodeBackup(match[1]);
+        } catch (e) {
+          showToast("That link didn't work. Ask Devin for a fresh one.", 4200);
+          return;
         }
+        const here = state.claims.length;
+        const container = document.getElementById('modal-pass-content');
+        container.innerHTML = `
+          <div class="pass-body" style="padding-top:28px; text-align:center;">
+            <img src="${ART.teddy}" alt="" style="width:76px; height:76px; border-radius:24px; margin:0 auto; border:2.5px solid var(--honey); box-shadow:0 4px 0 var(--honey-lip);" />
+            <h3 class="bubble-h2" style="font-size:1.35rem;">Bring your surprises back?</h3>
+            <p style="margin:0; font-size:0.9rem; font-weight:600; color:var(--ink-2);">
+              This puts back ${snap.claims.length} ${snap.claims.length === 1 ? 'keepsake' : 'keepsakes'} and your room from the copy Devin kept.${here ? ` It replaces the ${here} on this phone now.` : ''}
+            </p>
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+              <button id="btn-restore-yes" type="button" class="btn btn-meadow">Yes, bring them back</button>
+              <button id="btn-restore-no" type="button" class="btn btn-cream">Not now</button>
+            </div>
+          </div>`;
+        showPassModal();
+        document.getElementById('btn-restore-no').addEventListener('click', closePassModal);
+        document.getElementById('btn-restore-yes').addEventListener('click', () => {
+          state.claims = snap.claims;
+          state.room = snap.room;
+          state.seen = snap.seen;
+          state.outbox = [];
+          normalizeState(state);
+          recountRemainingUses(state);
+          saveState();
+          try { localStorage.setItem(UNWRAP_KEY, '1'); } catch (e) {}
+          prefs.letterSeen = true;
+          savePrefs();
+          renderAll();
+          renderCompanionWindow();
+          closePassModal();
+          playChime('fanfare');
+          fireConfetti('normal');
+          showToast('Everything is back where it was.');
+        });
       }
 
       /* ============================================================
@@ -4146,6 +5008,7 @@
         const standalone = isRunningStandalone();
         if (topBtn) topBtn.classList.toggle('hidden', standalone || !deferredInstallPrompt);
         if (lbl) lbl.textContent = standalone ? 'App Installed' : (deferredInstallPrompt ? 'Install "I\'m Loved"' : 'Add to Home Screen');
+        renderHomeStatus();
       }
 
       async function triggerInstallApp() {
@@ -4157,7 +5020,10 @@
           deferredInstallPrompt.prompt();
           try {
             const choice = await deferredInstallPrompt.userChoice;
-            if (choice && choice.outcome === 'accepted') showToast('Installing I\'m Loved!');
+            if (choice && choice.outcome === 'accepted') {
+              showToast('Installing I\'m Loved!');
+              if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+            }
           } catch (e) {}
           deferredInstallPrompt = null;
           updateInstallUI();
@@ -4180,46 +5046,46 @@
         showToast('Installed I\'m Loved!');
       });
 
-      function downloadClaimICS(claim) {
+      /* Opens Google Calendar with the event filled in (she is on a Pixel). Only offered
+         once a day is set; "Any time" becomes an all-day event. */
+      function calendarUrlForClaim(claim) {
+        if (!isIsoDate(claim.date)) return '';
         const pass = state.passes.find(p => p.id === claim.passId);
-        const rawDate = (claim.date && /^\d{4}-\d{2}-\d{2}$/.test(claim.date)) ? claim.date : nextWeekendDate2027();
-        const ymd = rawDate.replace(/-/g, '');
-        const startHour =
-          claim.timing === 'Morning' ? '090000' :
-          claim.timing === 'Afternoon' ? '130000' :
-          claim.timing === 'Evening' || claim.timing === 'Tonight' ? '180000' : '100000';
-        const endHour =
-          claim.timing === 'Morning' ? '120000' :
-          claim.timing === 'Afternoon' ? '170000' :
-          claim.timing === 'Evening' || claim.timing === 'Tonight' ? '210000' : '140000';
-        const loc = pass ? pass.location : "I'm Loved";
-        const desc = [
+        const compact = ymd => ymd.replace(/-/g, '');
+        const hours = (pass && Number(pass.calHours)) || 3;
+        const startByPart = {
+          Morning: (pass && Number(pass.calMorning)) || 9,
+          Afternoon: 13,
+          Evening: 18,
+          Tonight: 17.5
+        };
+        const start = startByPart[claim.timing];
+        let dates;
+        if (start == null) {
+          const next = parseYmd(claim.date);
+          next.setDate(next.getDate() + 1);
+          dates = compact(claim.date) + '/' + compact(localYmd(next));
+        } else {
+          const stamp = h => {
+            const d = parseYmd(claim.date);
+            d.setMinutes(Math.round(h * 60));
+            return compact(localYmd(d)) + 'T' + pad2(d.getHours()) + pad2(d.getMinutes()) + '00';
+          };
+          dates = stamp(start) + '/' + stamp(start + hours);
+        }
+        const details = [
           pass ? pass.tagline : '',
-          claim.preference ? ('Request: ' + claim.preference) : '',
-          'Childcare & logistics handled by Devin.'
-        ].filter(Boolean).join('\\n').replace(/,/g, '\\,');
-        const ics = [
-          'BEGIN:VCALENDAR',
-          'VERSION:2.0',
-          'PRODID:-//Im Loved 2027//EN',
-          'BEGIN:VEVENT',
-          'UID:' + claim.id + '@rachel.fraze.family',
-          'DTSTART:' + ymd + 'T' + startHour,
-          'DTEND:' + ymd + 'T' + endHour,
-          'SUMMARY:' + String(claim.passTitle || '2027 Surprise').replace(/,/g, '\\,'),
-          'LOCATION:' + String(loc).replace(/,/g, '\\,'),
-          'DESCRIPTION:' + desc,
-          'END:VEVENT',
-          'END:VCALENDAR'
-        ].join('\r\n');
-        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = (claim.passId || 'surprise') + '-' + ymd + '.ics';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-        showToast('Downloaded calendar invite (.ics)');
+          claim.preference ? 'I asked for: ' + claim.preference : '',
+          'Planned and handled by Devin.'
+        ].filter(Boolean).join('\n\n');
+        const params = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: claim.passTitle || 'A surprise from Devin',
+          dates,
+          details,
+          location: pass ? pass.location : ''
+        });
+        return 'https://calendar.google.com/calendar/render?' + params.toString();
       }
 
       /* ============================================================
@@ -4281,25 +5147,35 @@
           audioMenuBtn.setAttribute('aria-expanded', 'false');
         }
       });
+      // Her sound choices are remembered on this phone
       document.getElementById('btn-bgm-play-toggle').addEventListener('click', () => {
         if (bgmPlaying) { stopBgm(); showToast('Music paused'); }
         else { startBgm(); showToast('Playing: ' + BGM_TRACKS[bgmTrackIndex].name); }
+        prefs.music = bgmPlaying;
+        savePrefs();
       });
       document.getElementById('track-list').addEventListener('click', e => {
         const btn = e.target.closest('[data-track-idx]');
         if (!btn) return;
         bgmTrackIndex = Number(btn.dataset.trackIdx);
         startBgm();
+        prefs.track = bgmTrackIndex;
+        prefs.music = true;
+        savePrefs();
         showToast('Playing: ' + BGM_TRACKS[bgmTrackIndex].name);
       });
       document.getElementById('btn-sfx-toggle').addEventListener('click', () => {
         soundEnabled = !soundEnabled;
+        prefs.sfx = soundEnabled;
+        savePrefs();
         updateAudioUI();
         if (soundEnabled) playChime('decorPlace');
       });
       document.getElementById('bgm-volume').addEventListener('input', e => {
         bgmVolume = Math.max(0.04, Math.min(0.7, parseFloat(e.target.value) || 0.28));
         if (bgmMasterGain && audioCtx) bgmMasterGain.gain.setTargetAtTime(bgmVolume, audioCtx.currentTime, 0.05);
+        prefs.volume = bgmVolume;
+        savePrefs();
       });
 
       // 5-Tap Secret Super-Cheer + Hidden Heart Cushion Unlock!
@@ -4358,12 +5234,12 @@
       // Hidden Easter Egg: Tap anywhere on My Room window or placed furniture!
       const ROOM_ITEM_REACTIONS = {
         'decor-lights': { sfx: 'windowMagic', msg: '✨ Fairy lights twinkling softly!' },
-        'decor-heart-pillow': { sfx: 'superCheer', msg: '💖 Secret Heart Cushion — extra cozy!' },
+        'decor-heart-pillow': { sfx: 'superCheer', msg: '💖 You found the secret one. You are so loved.' },
         'decor-sewing': { sfx: 'stitch', msg: '🧵 Stitch-stitch-stitch! Ready for a sewing day.' },
         'decor-fabric': { sfx: 'decorPlace', msg: '🧶 Fresh bolts of fabric waiting for your next project.' },
         'decor-spools': { sfx: 'palette', msg: '🎀 Rainbow thread rack — every color in reach.' },
         'decor-spa': { sfx: 'bowl', msg: '🕯️ Cedar & eucalyptus spa vibes...' },
-        'decor-tea': { sfx: 'bowl', msg: '🫖 Hot chamomile herbal tea, zero caffeine.' },
+        'decor-tea': { sfx: 'bowl', msg: '🫖 Hot chamomile, no caffeine.' },
         'decor-quilt': { sfx: 'mood', msg: '☁️ Cloud quilt fluffed for a guilt-free sleep-in.' },
         'decor-ramen': { sfx: 'decorPlace', msg: '🍜 Long Dog says: no cooking tonight!' },
         'decor-anime': { sfx: 'windowMagic', msg: '🌙 Starlight projector glowing for anime night!' },
@@ -4380,7 +5256,15 @@
           if (info) {
             playChime(info.sfx);
             spawnScreenSparkles(e.clientX, e.clientY, 8);
-            showToast(info.msg);
+            // The room remembers: a decoration she earned shows what she wrote about that day
+            const decor = ROOM_DECOR.find(d => d.id === itemEl.dataset.roomItem);
+            const remembered = decor && decor.passId ? state.claims.find(c => c.passId === decor.passId && c.memory) : null;
+            if (remembered) {
+              const note = remembered.memory.length > 90 ? remembered.memory.slice(0, 88).trimEnd() + '…' : remembered.memory;
+              showToast(`${decor.icon} “${note}”`, 4200);
+            } else {
+              showToast(info.msg);
+            }
             if (itemEl.dataset.roomItem === 'decor-heart-pillow') fireConfetti('sparkle');
           }
           return;
@@ -4404,9 +5288,14 @@
         const btn = e.target.closest('[data-room-buddy]');
         if (!btn) return;
         roomBuddyId = btn.dataset.roomBuddy;
+        prefs.buddy = roomBuddyId;
+        savePrefs();
+        activeMood = null;
         playChime('pet', 1);
         spawnScreenSparkles(e.clientX, e.clientY, 5);
-        renderCompanionWindow();
+        const chosen = SQUAD.find(s => s.id === roomBuddyId);
+        renderCompanionWindow(chosen && chosen.id !== 'teddy' ? chosen.quote : undefined);
+        renderHomeDiscovery();
       });
 
       // Mood Check-In
@@ -4421,24 +5310,57 @@
           roomBuddyId = MOOD_CONFIG[activeMood].buddy;
           renderCompanionWindow(MOOD_CONFIG[activeMood].speech);
         } else {
+          roomBuddyId = homeBuddyId();
           renderCompanionWindow();
         }
         renderHomeDiscovery();
+        // Bring the matches into view so the tap visibly does something on a phone
+        if (activeMood) document.getElementById('home-discovery-area').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
 
       document.getElementById('btn-clear-mood').addEventListener('click', () => {
         activeMood = null;
+        roomBuddyId = homeBuddyId();
         playChime('tab');
         renderCompanionWindow();
         renderHomeDiscovery();
       });
 
-      document.getElementById('home-discovery-area').addEventListener('click', e => {
-        const btn = e.target.closest('[data-open-pass]');
-        if (!btn) return;
-        playChime('decorPlace');
-        openPassModal(btn.dataset.openPass);
-      });
+      function handleHomeAreaClick(e) {
+        const claimBtn = e.target.closest('[data-open-claim]');
+        if (claimBtn) {
+          playChime('decorPlace');
+          openClaimKeepsakeModal(claimBtn.dataset.openClaim);
+          return;
+        }
+        const passBtn = e.target.closest('[data-open-pass]');
+        if (passBtn) {
+          playChime('decorPlace');
+          openPassModal(passBtn.dataset.openPass);
+          return;
+        }
+        const actionBtn = e.target.closest('[data-home-action]');
+        if (!actionBtn) return;
+        const action = actionBtn.dataset.homeAction;
+        if (action === 'spin') {
+          spawnScreenSparkles(e.clientX, e.clientY, 7);
+          launchGacha();
+        } else if (action === 'dinner') {
+          playChime('decorPlace');
+          openPassModal(DINNER_PASS_ID);
+        } else if (action === 'year') {
+          playChime('decorPlace');
+          openYearModal();
+        } else if (action === 'install') {
+          triggerInstallApp();
+        } else if (action === 'install-later') {
+          prefs.installDismissed = true;
+          savePrefs();
+          renderHomeStatus();
+        }
+      }
+      document.getElementById('home-status-area').addEventListener('click', handleHomeAreaClick);
+      document.getElementById('home-discovery-area').addEventListener('click', handleHomeAreaClick);
 
       // My Room Palette, Decor Toggle & 24 Slots Interaction
       document.getElementById('room-palette-row').addEventListener('click', e => {
@@ -4477,18 +5399,30 @@
           openClaimKeepsakeModal(claimBtn.dataset.openClaim);
           return;
         }
-        const emptyBtn = e.target.closest('[data-empty-slot]');
-        if (emptyBtn) {
-          spawnScreenSparkles(e.clientX, e.clientY, 7);
-          launchGacha();
-        }
+      });
+
+      document.getElementById('waiting-grid').addEventListener('click', e => {
+        if (!e.target.closest('[data-empty-slot]')) return;
+        spawnScreenSparkles(e.clientX, e.clientY, 7);
+        launchGacha();
+      });
+
+      document.getElementById('found-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-open-pass]');
+        if (!btn) return;
+        playChime('decorPlace');
+        openPassModal(btn.dataset.openPass);
+      });
+
+      document.getElementById('btn-open-year').addEventListener('click', () => {
+        playChime('decorPlace');
+        openYearModal();
       });
 
       // Hidden Studio Handlers
       document.getElementById('btn-save-settings').addEventListener('click', () => {
         state.settings.recipient = document.getElementById('cfg-recipient').value.trim() || 'my love';
-        state.settings.notifyPhone = (document.getElementById('cfg-phone')?.value || '').trim();
-        state.settings.notifyEmail = document.getElementById('cfg-email').value.trim();
+        state.studioEdited = true;
         state.settings.webhookUrl = document.getElementById('cfg-webhook').value.trim();
         state.settings.letter = document.getElementById('cfg-letter').value.trim() || DEFAULT_STATE.settings.letter;
         state.settings.hostUrl = document.getElementById('cfg-host-url').value.trim() || 'https://rachel.fraze.family';
@@ -4499,12 +5433,20 @@
 
       document.getElementById('cfg-host-url').addEventListener('input', e => {
         state.settings.hostUrl = e.target.value.trim();
+        state.studioEdited = true;
         document.getElementById('print-card-url').textContent = normalizeUrl(state.settings.hostUrl);
         renderRevealQR();
         saveState();
       });
 
-      document.getElementById('btn-print-card').addEventListener('click', () => window.print());
+      document.getElementById('btn-print-card').addEventListener('click', () => {
+        renderRevealQR();
+        if (!document.querySelector('#reveal-qr-box img, #reveal-qr-box canvas')) {
+          showToast("The QR code hasn't loaded. Check your connection and reload before printing.", 4200);
+          return;
+        }
+        setTimeout(() => window.print(), 200);
+      });
       document.getElementById('btn-export-json').addEventListener('click', () => copyText(JSON.stringify(state, null, 2), 'Copied JSON backup'));
 
       document.getElementById('input-import-json').addEventListener('change', e => {
@@ -4515,9 +5457,8 @@
           try {
             const parsed = JSON.parse(String(reader.result || ''));
             if (parsed && Array.isArray(parsed.passes) && parsed.settings) {
-              state = parsed;
-              if (!state.room) state.room = { palette: 'sunroom', placed: ['decor-lights'], secretUnlocked: [] };
-              if (!Array.isArray(state.room.secretUnlocked)) state.room.secretUnlocked = [];
+              state = normalizeState(parsed);
+              state.studioEdited = true;
               saveState();
               renderAll();
               showToast('Backup restored!');
@@ -4533,21 +5474,30 @@
       });
 
       document.getElementById('btn-test-webhook').addEventListener('click', async () => {
-        state.settings.webhookUrl = document.getElementById('cfg-webhook').value.trim();
-        saveState();
+        const typedUrl = document.getElementById('cfg-webhook').value.trim();
+        if (typedUrl !== state.settings.webhookUrl) {
+          state.settings.webhookUrl = typedUrl;
+          state.studioEdited = true;
+          saveState();
+        }
         if (!state.settings.webhookUrl || !/^https:\/\//i.test(state.settings.webhookUrl)) {
           showToast('Enter an https:// webhook URL first');
           return;
         }
         showToast('Sending test...');
-        const res = await sendAutomaticNotification(null, true);
+        const res = await postToDevin({
+          kind: 'test',
+          title: 'Webhook Connected',
+          content: "Test alert from **I'm Loved**",
+          fields: [{ name: 'Status', value: 'Connected. Her claims will land here.', inline: false }],
+          text: "Test alert from I'm Loved. Her claims will land here."
+        });
         showToast(res.ok ? 'Test delivered!' : 'Webhook error: ' + (res.reason || 'check URL'));
       });
 
       document.getElementById('btn-download-html').addEventListener('click', () => {
         state.settings.recipient = document.getElementById('cfg-recipient').value.trim() || 'my love';
-        state.settings.notifyPhone = (document.getElementById('cfg-phone')?.value || '').trim();
-        state.settings.notifyEmail = document.getElementById('cfg-email').value.trim();
+        state.studioEdited = true;
         state.settings.webhookUrl = document.getElementById('cfg-webhook').value.trim();
         state.settings.letter = document.getElementById('cfg-letter').value.trim() || DEFAULT_STATE.settings.letter;
         state.settings.hostUrl = document.getElementById('cfg-host-url').value.trim() || 'https://rachel.fraze.family';
@@ -4555,11 +5505,17 @@
 
         const bakedState = clone(state);
         bakedState.claims = [];
+        bakedState.seen = [];
+        bakedState.outbox = [];
+        bakedState.room = emptyRoom();
+        delete bakedState.studioEdited;
+        recountRemainingUses(bakedState);
         const safeJson = JSON.stringify(bakedState).replace(/<\//g, '<\\/');
         const docClone = document.documentElement.cloneNode(true);
+        docClone.classList.remove('is-first-run');
         const oldBaked = docClone.querySelector('#baked-config');
         if (oldBaked) oldBaked.remove();
-        ['ambient-layer', 'toast-container', 'reveal-qr-box', 'home-discovery-area', 'slots-grid', 'decor-tray-grid', 'room-svg-mount'].forEach(id => {
+        ['ambient-layer', 'toast-container', 'reveal-qr-box', 'home-status-area', 'home-discovery-area', 'slots-grid', 'waiting-grid', 'found-list', 'decor-tray-grid', 'room-svg-mount', 'modal-pass-content', 'gacha-stage'].forEach(id => {
           const el = docClone.querySelector('#' + id);
           if (el) el.innerHTML = '';
         });
@@ -4590,7 +5546,7 @@
 
       document.getElementById('btn-reset-defaults').addEventListener('click', () => document.getElementById('modal-reset').classList.remove('hidden'));
       document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-        state = clone(DEFAULT_STATE);
+        state = normalizeState(clone(DEFAULT_STATE));
         saveState();
         document.getElementById('modal-reset').classList.add('hidden');
         renderAll();
@@ -4621,6 +5577,7 @@
           handled: ['Childcare covered', 'Logistics handled by Devin'],
           note
         });
+        state.studioEdited = true;
         saveState();
         e.target.reset();
         document.getElementById('new-uses').value = '1';
@@ -4632,12 +5589,13 @@
         const bump = e.target.closest('[data-bump-use]');
         if (bump) {
           const p = state.passes.find(x => x.id === bump.dataset.bumpUse);
-          if (p) { p.totalUses += 1; p.remainingUses += 1; saveState(); renderAll(); showToast('+1 use added'); }
+          if (p) { p.totalUses += 1; p.remainingUses += 1; state.studioEdited = true; saveState(); renderAll(); showToast('+1 use added'); }
           return;
         }
         const del = e.target.closest('[data-delete-pass]');
         if (del) {
           state.passes = state.passes.filter(x => x.id !== del.dataset.deletePass);
+          state.studioEdited = true;
           saveState();
           renderAll();
           showToast('Removed surprise');
@@ -4658,8 +5616,9 @@
         if (unwrapAnimating) return;
         unwrapAnimating = true;
         try { localStorage.setItem(UNWRAP_KEY, '1'); } catch (e) {}
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
         playChime('unwrap');
-        if (!bgmPlaying) startBgm();
+        if (!bgmPlaying && prefs.music !== false) startBgm();
         unwrapOverlay.classList.add('is-unwrapping');
         setTimeout(() => { fireConfetti('mega'); }, 340);
         setTimeout(() => {
@@ -4667,6 +5626,8 @@
           unwrapOverlay.classList.remove('is-unwrapping');
           document.body.classList.remove('is-wrapped');
           unwrapAnimating = false;
+          // The very first thing she reads is Devin's letter
+          if (!prefs.letterSeen) setTimeout(() => openLetter({ first: true }), 420);
         }, 1180);
       }
 
@@ -4685,12 +5646,37 @@
           document.getElementById(id).classList.add('hidden');
           return;
         }
-        ['modal-letter', 'modal-pass', 'modal-reset', 'modal-gacha'].forEach(id => {
+        MODAL_IDS.forEach(id => {
           if (e.target.id === id) {
             if (id === 'modal-gacha') clearGachaTimers();
             document.getElementById(id).classList.add('hidden');
           }
         });
+      });
+
+      // Android back gesture: closes whatever sheet is open rather than leaving the app
+      function anyModalOpen() {
+        return MODAL_IDS.some(id => !document.getElementById(id).classList.contains('hidden'));
+      }
+      const modalObserver = new MutationObserver(() => {
+        const open = anyModalOpen();
+        if (open && !modalHistoryArmed) {
+          modalHistoryArmed = true;
+          try { window.history.pushState({ imLovedModal: true }, ''); } catch (e) {}
+        } else if (!open && modalHistoryArmed) {
+          modalHistoryArmed = false;
+          if (window.history.state && window.history.state.imLovedModal) window.history.back();
+        }
+      });
+      MODAL_IDS.forEach(id => {
+        modalObserver.observe(document.getElementById(id), { attributes: true, attributeFilter: ['class'] });
+      });
+      window.addEventListener('popstate', () => {
+        if (!modalHistoryArmed) return;
+        if (window.history.state && window.history.state.imLovedModal) return;
+        modalHistoryArmed = false;
+        clearGachaTimers();
+        MODAL_IDS.forEach(id => document.getElementById(id).classList.add('hidden'));
       });
 
       document.addEventListener('keydown', e => {
@@ -4704,6 +5690,10 @@
 
       // Listen for /studio hash changes
       window.addEventListener('hashchange', () => {
+        if (/^#restore=/.test(window.location.hash || '')) {
+          maybeRestoreFromLink();
+          return;
+        }
         if (isStudioRoute()) {
           unwrapOverlay.classList.add('hidden');
           document.body.classList.remove('is-wrapped');
@@ -4728,18 +5718,28 @@
         }
       } catch (e) {}
 
+      prefs.visits = (prefs.visits || 0) + 1;
+      savePrefs();
+
       hydrateStaticIcons();
       spawnAmbient();
+      document.getElementById('bgm-volume').value = String(bgmVolume);
       renderCompanionWindow();
 
+      const openedFromRestoreLink = /^#restore=/.test(window.location.hash || '');
       if (isStudioRoute()) {
         switchView('studio', { keepUrl: true, noScroll: true });
       } else {
         switchView('home', { keepUrl: true, noScroll: true });
         try {
-          if (!localStorage.getItem(UNWRAP_KEY)) showUnwrapOverlay();
+          if (!openedFromRestoreLink && !localStorage.getItem(UNWRAP_KEY)) showUnwrapOverlay();
         } catch (e) {}
       }
+      document.documentElement.classList.remove('is-first-run');
+      if (openedFromRestoreLink) maybeRestoreFromLink();
+
+      // Anything Devin has not received yet goes out as soon as the app is open again
+      setTimeout(flushOutbox, 2500);
     })();
   </script>
 </body>

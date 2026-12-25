@@ -1,8 +1,15 @@
-const CACHE_NAME = 'im-loved-2027-v9';
-const PRECACHE_ASSETS = [
+const CACHE_NAME = 'im-loved-2027-v10';
+
+// The app itself. If any of these fail to cache, the install fails and the browser
+// tries again on the next visit, instead of leaving a half-working offline copy.
+const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
+  './manifest.webmanifest'
+];
+
+// Pictures and icons: cached one by one, so a single miss never blocks the rest.
+const EXTRA_ASSETS = [
   './favicon.ico',
   './assets/favicon-32.png',
   './assets/apple-touch-icon.png',
@@ -21,7 +28,10 @@ const PRECACHE_ASSETS = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE_ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then(async cache => {
+      await cache.addAll(CORE_ASSETS);
+      await Promise.all(EXTRA_ASSETS.map(url => cache.add(url).catch(() => {})));
+    })
   );
   self.skipWaiting();
 });
